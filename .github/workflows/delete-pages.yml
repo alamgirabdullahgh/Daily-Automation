@@ -1,0 +1,69 @@
+name: Delete all Blogger pages (with backup)
+
+# ব্লগের সব পেজ (live ও draft) আগে pages-backup ব্রাঞ্চে ব্যাকআপ রেখে তারপর মোছে।
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout token branch
+        uses: actions/checkout@v4
+        with:
+          ref: token-result
+          path: tr
+
+      - name: Backup then delete pages
+        env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOG_ID: "8664097481732164438"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, sys, subprocess, urllib.request, urllib.parse, urllib.error
+
+          def call(url, data=None, method=None, headers=None):
+              req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+
+          res = json.load(open("tr/result.json"))
+          body = urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CSEC"],
+                 "refresh_token": res["refresh_token"], "grant_type": "refresh_token"}).encode()
+          st, out = call("https://oauth2.googleapis.com/token", data=body)
+          j = json.loads(out)
+          if "access_token" not in j: sys.exit("access token পাওয়া যায়নি: %s" % j.get("error"))
+          auth = {"Authorization": "Bearer " + j["access_token"]}
+          base = "https://www.googleapis.com/blogger/v3/blogs/%s/pages" % os.environ["BLOG_ID"]
+
+          st, out = call(base + "?fetchBodies=true&status=live&status=draft", headers=auth)
+          if st != 200: sys.exit("তালিকা পাওয়া যায়নি HTTP %s: %r" % (st, out[:300]))
+          pages = json.loads(out).get("items", [])
+          print("মোট পেজ:", len(pages))
+          for p in pages: print(" -", p.get("title"), p.get("url"), p.get("status"))
+
+          os.makedirs("bk", exist_ok=True)
+          json.dump(pages, open("bk/pages-backup.json", "w"), ensure_ascii=False, indent=1)
+          def sh(*a): subprocess.run(a, cwd="bk", check=True)
+          sh("git", "init", "-q"); sh("git", "checkout", "-q", "-b", "pages-backup")
+          sh("git", "config", "user.name", "github-actions"); sh("git", "config", "user.email", "github-actions@users.noreply.github.com")
+          sh("git", "add", "pages-backup.json"); sh("git", "commit", "-q", "-m", "pages backup")
+          url = "https://x-access-token:%s@github.com/%s.git" % (os.environ["GH_TOKEN"], os.environ["GITHUB_REPOSITORY"])
+          sh("git", "push", "-q", "-f", url, "pages-backup")
+          print("ব্যাকআপ রাখা হয়েছে: pages-backup ব্রাঞ্চ")
+
+          for p in pages:
+              st, out = call(base + "/" + p["id"], method="DELETE", headers=auth)
+              print("মোছা", p.get("title"), "->", st, out[:200] if st not in (200, 204) else "")
+              if st not in (200, 204): sys.exit(1)
+          print("সব পেজ মোছা হয়েছে")
+          PY

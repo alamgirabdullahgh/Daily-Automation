@@ -6,8 +6,7 @@ name: Sync Daily Ruqyah app to Blogger
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 2 * * *"   # প্রতিদিন ঢাকার সময় সকাল ৮:৩০
+  # প্রতিদিনের স্বয়ংক্রিয় চালানো বন্ধ: পেজ মুছে ফেলার পর আবার তৈরি হওয়া ঠেকাতে
 
 permissions:
   contents: read
