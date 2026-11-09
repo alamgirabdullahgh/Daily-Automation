@@ -1,0 +1,25 @@
+name: Probe OAuth setup
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/key.json" 2>&1 | tail -1
+          gcloud config set project my-agent-514201 2>&1 | tail -1
+      - name: Enable IAP API
+        run: gcloud services enable iap.googleapis.com 2>&1 | tail -3
+      - name: List OAuth brands
+        run: gcloud iap oauth-brands list 2>&1 | tail -8 || true
+      - name: Try create brand
+        run: gcloud iap oauth-brands create --application_title="Daily Agent" --support_email="claude-automation@my-agent-514201.iam.gserviceaccount.com" 2>&1 | tail -8 || true
+      - name: Cleanup
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.json"
