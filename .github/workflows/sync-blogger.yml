@@ -1,0 +1,93 @@
+name: Sync Daily Ruqyah app to Blogger
+
+# Blogger-এ "Daily Ruqyah অ্যাপ" নামে একটি পেজ তৈরি/আপডেট করে।
+# পেজের ভেতরে GitHub Pages-এ চলা লাইভ অ্যাপ দেখা যায়, তাই অ্যাপ আপডেট হলে ব্লগেও নিজে থেকে নতুন রূপ আসে।
+# টোকেন পড়া হয় token-result ব্রাঞ্চের result.json থেকে (প্রাইভেট রিপোজিটরি)।
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * *"   # প্রতিদিন ঢাকার সময় সকাল ৮:৩০
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout token branch
+        uses: actions/checkout@v4
+        with:
+          ref: token-result
+          path: tr
+
+      - name: Publish app page to Blogger
+        env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOG_ID: "8664097481732164438"
+          APP_URL: "https://alamgirabdullahgh.github.io/daily-ruqyah/"
+          PAGE_TITLE: "Daily Ruqyah অ্যাপ"
+        run: |
+          python3 - <<'PY'
+          import os, json, sys, urllib.request, urllib.parse, urllib.error
+
+          def die(msg):
+              print("ERROR:", msg)
+              sys.exit(1)
+
+          def call(url, data=None, method=None, headers=None):
+              req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+
+          # 1) অ্যাপ লাইভ আছে কিনা
+          st, _ = call(os.environ["APP_URL"])
+          if st != 200:
+              die(f"অ্যাপের লিংক চালু নেই (HTTP {st}). daily-ruqyah রিপোর Settings > Pages চালু করুন: " + os.environ["APP_URL"])
+
+          # 2) refresh token থেকে access token
+          res = json.load(open("tr/result.json"))
+          rt = res.get("refresh_token")
+          if not rt:
+              die("result.json-এ refresh_token নেই")
+          body = urllib.parse.urlencode({
+              "client_id": os.environ["CID"], "client_secret": os.environ["CSEC"],
+              "refresh_token": rt, "grant_type": "refresh_token"}).encode()
+          st, out = call("https://oauth2.googleapis.com/token", data=body)
+          j = json.loads(out)
+          if st != 200 or "access_token" not in j:
+              die(f"access token পাওয়া যায়নি: {j.get('error')} {j.get('error_description','')}")
+          auth = {"Authorization": "Bearer " + j["access_token"], "Content-Type": "application/json"}
+
+          # 3) পেজের কনটেন্ট (পুরো-পর্দা iframe)
+          app = os.environ["APP_URL"]
+          html = (
+              '<style>.post-outer,.post-body{max-width:100%!important}'
+              '#drq{width:100%;height:92vh;border:0;border-radius:8px;display:block}</style>'
+              f'<iframe id="drq" src="{app}" title="Daily Ruqyah" allow="clipboard-write; geolocation; autoplay"></iframe>'
+              f'<p style="text-align:center;font-size:13px"><a href="{app}" target="_blank" rel="noopener">অ্যাপটি আলাদা ট্যাবে খুলুন</a></p>'
+          )
+          payload = json.dumps({"title": os.environ["PAGE_TITLE"], "content": html}).encode()
+          base = f"https://www.googleapis.com/blogger/v3/blogs/{os.environ['BLOG_ID']}/pages"
+
+          # 4) আগের পেজ থাকলে আপডেট, নইলে নতুন
+          st, out = call(base + "?fetchBodies=false&status=live&status=draft", headers=auth)
+          if st != 200:
+              die(f"পেজ তালিকা পাওয়া যায়নি (HTTP {st}): {out[:300]!r}")
+          pages = json.loads(out).get("items", [])
+          existing = next((p for p in pages if p.get("title") == os.environ["PAGE_TITLE"]), None)
+          if existing:
+              st, out = call(f"{base}/{existing['id']}", data=payload, method="PUT", headers=auth)
+              action = "আপডেট"
+          else:
+              st, out = call(base, data=payload, method="POST", headers=auth)
+              action = "তৈরি"
+          if st not in (200, 201):
+              die(f"পেজ {action} ব্যর্থ (HTTP {st}): {out[:300]!r}")
+          print(f"পেজ {action} হয়েছে:", json.loads(out).get("url"))
+          PY
