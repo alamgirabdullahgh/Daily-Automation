@@ -1,0 +1,25 @@
+name: Setup Google Cloud
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login with service account
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/key.json"
+          PROJECT=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['project_id'])" "$RUNNER_TEMP/key.json")
+          gcloud config set project "$PROJECT"
+          echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
+      - name: Enable Blogger API
+        run: gcloud services enable blogger.googleapis.com
+      - name: Show enabled APIs
+        run: gcloud services list --enabled --format="value(config.name)" | sort
+      - name: Remove key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.json"
