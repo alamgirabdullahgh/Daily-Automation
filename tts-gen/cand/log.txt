@@ -1,13 +1,15 @@
-audio files in repo: 58
+audio files in repo: 58 নমুনা: [('subakko.zip', 'Data/subakko.zip'), ('test-00000-of-00005.parquet', 'data/test-00000-of-00005.parquet')]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  15%|█▌        | 2/13 [00:00<00:00, 17.66it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:00<00:00, 52.28it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:18<00:00, 52.28it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:24<00:02,  2.89s/it]Fetching 13 files: 100%|██████████| 13/13 [00:37<00:00,  4.35s/it]Fetching 13 files: 100%|██████████| 13/13 [00:37<00:00,  2.92s/it]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 33243.45it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 16758.14it/s]
-TNM22_MESBA কোনো ক্লিপ মেলেনি
-TNM15_SAAD কোনো ক্লিপ মেলেনি
-TNM06_RASHED কোনো ক্লিপ মেলেনি
-TNM12_RAFID কোনো ক্লিপ মেলেনি
-TNM33_POLLOB কোনো ক্লিপ মেলেনি
-TNM16_SIDDIK কোনো ক্লিপ মেলেনি
-TNM18_RASEL কোনো ক্লিপ মেলেনি
-TNM32_TUHIN কোনো ক্লিপ মেলেনি
+সারি: {'TNM33_POLLOB': 353, 'TNM06_RASHED': 136, 'TNM22_MESBA': 1294, 'TNM12_RAFID': 151, 'TNM18_RASEL': 290, 'TNM15_SAAD': 327, 'TNM16_SIDDIK': 227, 'TNM32_TUHIN': 193} নমুনা: [('/subakko/L2_speakers/wav/L39/TNM33_POLLOB_page_1-2_1.00_Labeled_by_Tomal-01.wav', '০১ কথোপকথন তুই নাকি আরব দেশে যাচ্ছিস বাদশা কিছু বলে না বোন তার হাত ধরে আবার বলে সত্যি'), ('/subakko/part2/wav2/b12/TNM06_RASHED_P_25_26_S_2-13.wav', 'এই বিশ্বকাপ জয়ের পর থেকেই মূলত পাকাপোক্তভাবে ভক্তদের মনে জায়গা করে নিয়েছেন ম্যারাডোনা')]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  38%|███▊      | 5/13 [00:00<00:00, 49.71it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:00<00:00, 10.83it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:17<00:00, 10.83it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:26<00:03,  3.40s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  4.71s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  2.93s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 25602.46it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 8143.38it/s]
+নামানো ব্যর্থ: /subakko/part4/wav4/d1/TNM22_MESBA_p_14_16_S_2-04.wav ValueError("Invalid filename '/subakko/part4/wav4/d1/TNM22_MESBA_p_14_16_S_2-04.wav': cannot be an absolute, drive-relative or UNC path. Please ask the repository owner to rename this file.")
+TNM22_MESBA কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM15_SAAD কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM06_RASHED কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM12_RAFID কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM33_POLLOB কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM16_SIDDIK কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM18_RASEL কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+TNM32_TUHIN কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
