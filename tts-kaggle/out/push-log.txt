@@ -1,1 +1,1 @@
-Kernel push error: Your account is too new to run notebooks. Please try again later.
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/alamgirabdullah/tts-bn-job
