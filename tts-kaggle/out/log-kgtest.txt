@@ -1,0 +1,25 @@
+[{"stream_name":"stderr","time":10.539494678,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":10.539532822,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":59.908842208,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":59.908875811,"data":"  m = re.match('([su]([0-9]{1,2})p?) \\(([0-9]{1,2}) bit\\)$', token)\n"}
+,{"stream_name":"stderr","time":59.908884235,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":59.908889462,"data":"  m2 = re.match('([su]([0-9]{1,2})p?)( \\(default\\))?$', token)\n"}
+,{"stream_name":"stderr","time":59.908919443,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":59.908931245,"data":"  elif re.match('(flt)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":59.909024873999996,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":59.909047442,"data":"  elif re.match('(dbl)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stdout","time":60.189139718,"data":"device: cuda | parts: 2\n"}
+,{"stream_name":"stderr","time":60.587685988,"data":"\rFetching 13 files:   0%|          | 0/13 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":78.962017598,"data":"\rFetching 13 files:   8%|▊         | 1/13 [00:00\u003c00:02,  4.98it/s]\rFetching 13 files:  62%|██████▏   | 8/13 [00:00\u003c00:00, 30.66it/s]\rFetching 13 files:  92%|█████████▏| 12/13 [00:18\u003c00:01,  1.95s/it]\rFetching 13 files: 100%|██████████| 13/13 [00:18\u003c00:00,  1.42s/it]\n"}
+,{"stream_name":"stderr","time":80.229846038,"data":"\rLoading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\rLoading weights:  21%|██▏       | 67/313 [00:00\u003c00:00, 649.04it/s]\rLoading weights:  43%|████▎     | 135/313 [00:00\u003c00:00, 661.94it/s]\rLoading weights:  65%|██████▍   | 202/313 [00:00\u003c00:00, 656.06it/s]\rLoading weights:  86%|████████▌ | 268/313 [00:00\u003c00:00, 654.45it/s]\rLoading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 657.78it/s]\n"}
+,{"stream_name":"stderr","time":81.832235558,"data":"\rLoading weights:   0%|          | 0/527 [00:00\u003c?, ?it/s]\rLoading weights:  37%|███▋      | 196/527 [00:00\u003c00:00, 1799.46it/s]\rLoading weights:  71%|███████▏  | 376/527 [00:00\u003c00:00, 1475.46it/s]\rLoading weights: 100%|██████████| 527/527 [00:00\u003c00:00, 1441.36it/s]\rLoading weights: 100%|██████████| 527/527 [00:00\u003c00:00, 1479.45it/s]\n"}
+,{"stream_name":"stdout","time":98.263553686,"data":"1/2 1.5s audio in 16.4s\n"}
+,{"stream_name":"stdout","time":104.21495707,"data":"2/2 0.9s audio in 6.0s\n"}
+,{"stream_name":"stdout","time":105.670777045,"data":"DONE\n"}
+,{"stream_name":"stderr","time":118.603485136,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":118.603516906,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":118.949854351,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":118.949899078,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":119.798859333,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":121.199033157,"data":"[NbConvertApp] Writing 389882 bytes to __results__.html\n"}
+]
