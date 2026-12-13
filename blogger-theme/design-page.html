@@ -21,7 +21,10 @@
 .bk-shelf .bk-cov{box-shadow:none}
 .bk-shelf .bk-cov img{object-fit:fill}
 .bk-shelf .bk-pg img{object-fit:contain;object-position:top}
+.bk-shelf>:only-child{margin:0 auto}
 .bk-foot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 14px}
+.bk-buy .bk-p{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,255,.55);font-size:18px}
+.bk-buy s{font-size:13px;opacity:.75;font-weight:500}
 .bk-foot .bk-buy{min-width:58%;padding:10px 24px}
 </style>
 <script type="text/x-bk">(function(){var n="Modabbir Abdul Kahhar",img="https://cdn.jsdelivr.net/gh/alamgirabdullahgh/modabbir-books-images@4010b929547a7ccb60bb7881b8f5a52426be7a48/logo.png";
@@ -53,8 +56,7 @@ function card(b){
  h+='</div><div class="bk-shelf"><a class="bk-cov" href="'+esc(u)+'"><img src="'+esc(cov)+'" alt="'+esc(t)+'" loading="lazy"></a>';
  toc.forEach(function(s,i){h+='<div class="bk-pg"><img src="'+esc(s)+'" alt="'+esc(t)+" সূচিপত্র "+bn(i+1)+'" loading="lazy"></div>'});
  h+='</div><div class="bk-foot">';
- if(pr)h+='<div class="bk-pr"><b>'+esc(pr.textContent.trim())+'</b>'+(old?"<s>"+esc(old.textContent.trim())+"</s>":"")+"</div>";
- h+='<a class="bk-buy" target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent(msg)+'">'+WAI+'কিনুন</a></div>';
+ h+='<a class="bk-buy" target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent(msg)+'">'+WAI+'কিনুন'+(pr?'<b class="bk-p">'+esc(pr.textContent.trim())+'</b>':"")+(pr&&old?"<s>"+esc(old.textContent.trim())+"</s>":"")+'</a></div>';
  var a=document.createElement("article");a.className="bk-card";a.setAttribute("data-t",t);a.innerHTML=h;
  var st=a.querySelector(".bk-shelf"),bs=a.querySelectorAll(".bk-nav button");
  if(bs.length){
