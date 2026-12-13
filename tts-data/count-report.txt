@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tsv files: ['Data/test.tsv', 'Data/train.tsv', 'Data/validation.tsv']
+Data/test.tsv header: ['file_name', 'transcription']
+Data/train.tsv header: ['file_name', 'transcription']
+Data/validation.tsv header: ['file_name', 'transcription']
+total clips: 77618 speakers: 121
+male speakers: 42 clips: 28590 | female speakers: 46 clips: 45123
+top male speakers (clips, transcript chars):
+TNM22_MESBA 3726 450721
+TNM04_ 2047 286456
+TNM15_SAAD 1516 193206
+TNM06_RASHED 1354 205960
+TNM12_ 1274 177392
+TNM12_RAFID 1244 187676
+TNM33_POLLOB 1060 126083
+TNM16_SIDDIK 1047 141322
+TNM18_RASEL 996 123292
+TNM32_TUHIN 942 127330
+TNM08_ 899 131824
+TNM06_ 822 131534
