@@ -1,0 +1,41 @@
+name: TTS - Kaggle-এ প্যাকেজ ও মডেল একবার জমা (এককালীন)
+run-name: TTS prep
+on:
+  workflow_dispatch:
+concurrency:
+  group: tts-prep
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q kaggle six
+      - name: Push and wait
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p /tmp/p tts-kaggle/out && cp tts-kaggle/prep_body.py /tmp/p/prep.py
+          python3 -c "import json,os;u=os.environ['KAGGLE_USERNAME'];json.dump({'id':f'{u}/tts-prep','title':'tts-prep','code_file':'prep.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':False,'enable_internet':True,'dataset_sources':[],'competition_sources':[],'kernel_sources':[]},open('/tmp/p/kernel-metadata.json','w'))"
+          set +e
+          kaggle kernels push -p /tmp/p > tts-kaggle/out/prep-push.txt 2>&1; sed -i 's/KGAT_[0-9a-f]*/***/g' tts-kaggle/out/prep-push.txt; cat tts-kaggle/out/prep-push.txt
+          grep -qi 'error\|too new\|denied\|invalid' tts-kaggle/out/prep-push.txt && exit 1
+          for i in $(seq 1 180); do
+            S=$(kaggle kernels status "$KAGGLE_USERNAME/tts-prep" 2>&1); echo "$S"
+            case "$S" in *COMPLETE*) break;; *ERROR*|*CANCEL*|*'not found'*|*Forbidden*) break;; esac
+            sleep 20
+          done
+          echo "$S" > tts-kaggle/out/prep-status.txt
+          kaggle kernels output "$KAGGLE_USERNAME/tts-prep" -p /tmp/po >/dev/null 2>&1; cp /tmp/po/*.log tts-kaggle/out/prep-kernel-log.txt 2>/dev/null || true
+          case "$S" in *COMPLETE*) ;; *) exit 1;; esac
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-kaggle/out && git commit -m "prep ফল" && (git pull -q --rebase; git push) || true
