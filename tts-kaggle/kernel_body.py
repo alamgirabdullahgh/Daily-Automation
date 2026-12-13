@@ -1,12 +1,30 @@
-import os, re, subprocess, sys, time, base64, json
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'omnivoice', 'soundfile'], check=False)
+import os, re, subprocess, sys, time, base64, json, shutil
+T0 = time.time()
+def _prep():
+    """জমা-রাখা প্যাকেজ ও মডেল থাকলে সেখান থেকে নেয়; না থাকলে আগের মতো নামায়"""
+    root = None
+    for d, ds, fs in os.walk('/kaggle/input'):
+        if os.path.basename(d) == 'wheels' and os.path.exists(os.path.join(os.path.dirname(d), 'changed.json')): root = os.path.dirname(d); break
+    if root:
+        try:
+            pk = json.load(open(root + '/changed.json'))
+            r = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--no-index', '--find-links', root + '/wheels'] + pk + ['soundfile'], capture_output=True, text=True)
+            if r.returncode == 0 and os.path.isdir(root + '/hf'):
+                shutil.copytree(root + '/hf', '/kaggle/working/hf', dirs_exist_ok=True)
+                os.environ['HF_HOME'] = '/kaggle/working/hf'; os.environ['HF_HUB_OFFLINE'] = '1'
+                print('জমা-রাখা প্যাকেজ ও মডেল থেকে', f'{time.time()-T0:.0f}s', flush=True); return
+            print('জমা-রাখা পথ ব্যর্থ, অনলাইনে নামাচ্ছি:', r.stderr[-200:], flush=True)
+        except Exception as e: print('জমা-রাখা পথ ব্যর্থ:', repr(e)[:200], flush=True)
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'omnivoice', 'soundfile'], check=False)
+    print('অনলাইনে নামানো', f'{time.time()-T0:.0f}s', flush=True)
+_prep()
 import torch, numpy as np, soundfile as sf
 from omnivoice import OmniVoice
 open('/kaggle/working/ref.mp3', 'wb').write(base64.b64decode(REF_B64))
 ref = '/kaggle/working/ref.mp3'
 parts = [p.strip() for p in re.split(r'(?<=[।?!\n])', TEXT) if p.strip()]
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-print('device:', dev, '| parts:', len(parts), flush=True)
+print('device:', dev, '| parts:', len(parts), f'{time.time()-T0:.0f}s', flush=True)
 model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float32)
 sr = 24000; chunks = []
 for i, p in enumerate(parts, 1):

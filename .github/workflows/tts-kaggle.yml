@@ -58,9 +58,13 @@ jobs:
           head = f"TEXT = {os.environ['TEXT']!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\nPAUSE_END = float({os.environ.get('PAUSE_END') or 0.5})\nPAUSE_Q = float({os.environ.get('PAUSE_Q') or 0.6})\n"
           open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + open('tts-kaggle/kernel_body.py', encoding='utf-8').read())
           u = os.environ['KAGGLE_USERNAME']
+          import subprocess
+          st = subprocess.run(['kaggle', 'kernels', 'status', f'{u}/tts-prep'], capture_output=True, text=True).stdout
+          KS = [f'{u}/tts-prep'] if 'COMPLETE' in st else []
+          print('prep কাজ:', KS or 'নেই (অনলাইনে নামাবে)')
           json.dump({"id": f"{u}/tts-bn-job", "title": "tts-bn-job", "code_file": "run.py", "language": "python",
                      "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-                     "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open('/tmp/k/kernel-metadata.json', 'w'))
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": KS}, open('/tmp/k/kernel-metadata.json', 'w'))
           PY
           mkdir -p tts-kaggle/out
           set +e
