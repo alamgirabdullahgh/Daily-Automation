@@ -1,15 +1,30 @@
-audio files in repo: 58 নমুনা: [('subakko.zip', 'Data/subakko.zip'), ('test-00000-of-00005.parquet', 'data/test-00000-of-00005.parquet')]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-সারি: {'TNM33_POLLOB': 353, 'TNM06_RASHED': 136, 'TNM22_MESBA': 1294, 'TNM12_RAFID': 151, 'TNM18_RASEL': 290, 'TNM15_SAAD': 327, 'TNM16_SIDDIK': 227, 'TNM32_TUHIN': 193} নমুনা: [('/subakko/L2_speakers/wav/L39/TNM33_POLLOB_page_1-2_1.00_Labeled_by_Tomal-01.wav', '০১ কথোপকথন তুই নাকি আরব দেশে যাচ্ছিস বাদশা কিছু বলে না বোন তার হাত ধরে আবার বলে সত্যি'), ('/subakko/part2/wav2/b12/TNM06_RASHED_P_25_26_S_2-13.wav', 'এই বিশ্বকাপ জয়ের পর থেকেই মূলত পাকাপোক্তভাবে ভক্তদের মনে জায়গা করে নিয়েছেন ম্যারাডোনা')]
-Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  38%|███▊      | 5/13 [00:00<00:00, 49.71it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:00<00:00, 10.83it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:17<00:00, 10.83it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:26<00:03,  3.40s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  4.71s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  2.93s/it]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 25602.46it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 8143.38it/s]
-নামানো ব্যর্থ: /subakko/part4/wav4/d1/TNM22_MESBA_p_14_16_S_2-04.wav ValueError("Invalid filename '/subakko/part4/wav4/d1/TNM22_MESBA_p_14_16_S_2-04.wav': cannot be an absolute, drive-relative or UNC path. Please ask the repository owner to rename this file.")
-TNM22_MESBA কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM15_SAAD কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM06_RASHED কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM12_RAFID কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM33_POLLOB কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM16_SIDDIK কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM18_RASEL কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
-TNM32_TUHIN কোনো ক্লিপ মেলেনি; দৈর্ঘ্য: []
+কলাম: ['audio', 'transcription', 'file_path']
+পাওয়া: TNM22_MESBA 5.5s
+পাওয়া: TNM33_POLLOB 8.1s
+পাওয়া: TNM32_TUHIN 7.9s
+পাওয়া: TNM12_RAFID 6.7s
+পাওয়া: TNM16_SIDDIK 6.5s
+পাওয়া: TNM18_RASEL 7.6s
+পাওয়া: TNM15_SAAD 7.8s
+পাওয়া: TNM06_RASHED 5.8s
+মোট দেখা: 4728 পাওয়া: ['TNM22_MESBA', 'TNM33_POLLOB', 'TNM32_TUHIN', 'TNM12_RAFID', 'TNM16_SIDDIK', 'TNM18_RASEL', 'TNM15_SAAD', 'TNM06_RASHED']
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  15%|█▌        | 2/13 [00:00<00:00, 19.61it/s]Fetching 13 files:  69%|██████▉   | 9/13 [00:00<00:00, 48.28it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:10<00:00, 48.28it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:25<00:02,  2.83s/it]Fetching 13 files: 100%|██████████| 13/13 [00:33<00:00,  3.63s/it]Fetching 13 files: 100%|██████████| 13/13 [00:33<00:00,  2.60s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 8285.74it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 9046.81it/s]
+TNM22_MESBA রেফারেন্স 5.5s | তারপর চার মাস তিনি ছিলেন কেন্দ্রীয় গোয়েন্দা সংস্থার তত্বাবধানে এক নিরাপদ জায়গায়
+TNM22_MESBA ক্লোন 3.9s অডিও, 262s লেগেছে
+TNM15_SAAD রেফারেন্স 7.8s | প্রথমআলো পোর্টাল হতে সংগৃহীত  লিখেছেন নুহিয়াতুল ইসলাম প্রকাশের সময় ১৪জুন ২০১৮ রাত ৮টা ১২ মিনিট
+TNM15_SAAD ক্লোন 4.0s অডিও, 330s লেগেছে
+TNM06_RASHED রেফারেন্স 5.8s | ৯০ মিনিট ১২০ মিনিট বড়জোর টাইব্রেকার ব্যস ৩২ দল নিয়ে শুরু
+TNM06_RASHED ক্লোন 4.7s অডিও, 275s লেগেছে
+TNM12_RAFID রেফারেন্স 6.7s | ম্যান্ডেলা একবারও বড়াই করেননি ম্যান্ডেলা সব সময় খুব অনমনীয় স্বভাবের ছিলেন রোবেন দ্বীপে তাঁর ঘনিষ্ঠ সহযোগীসহ
+TNM12_RAFID ক্লোন 3.6s অডিও, 304s লেগেছে
+TNM33_POLLOB রেফারেন্স 8.1s | এশিয়ার বহুদেশের সঙ্গেই বাংলাদেশের রয়েছে চমৎকার বন্ধুত্বপূর্ণ সম্পর্ক শিক্ষা সাহিত্য সংস্কৃতি বানিজ্য শিল্প
+TNM33_POLLOB ক্লোন 4.5s অডিও, 350s লেগেছে
+TNM16_SIDDIK রেফারেন্স 6.5s | অন্যান্য বৃহৎ সড়ক সেতু হচ্ছে মুন্সিগঞ্জ জেলার গজারিয়া উপজেলায় মেঘনা নদীর উপর জাপান বাংলাদেশ মৈত্রী সেতু
+TNM16_SIDDIK ক্লোন 3.8s অডিও, 308s লেগেছে
+TNM18_RASEL রেফারেন্স 7.6s | সে হাত ছিনিয়ে নিলে তবু তার ভাই খেলার জন্যে টানাটানি করতে লাগলে তাকে এক থাপ্পড় বসিয়ে দিলে
+TNM18_RASEL ক্লোন 5.2s অডিও, 344s লেগেছে
+TNM32_TUHIN রেফারেন্স 7.9s | ২ দুই অঙ্কের যেকোনো সংখ্যার অঙ্ক দুইটির স্থান পরিবর্তন কর বড় সংখ্যাটি থেকে ছোট সংখ্যাটি বিয়োগ করে
+TNM32_TUHIN ক্লোন 4.2s অডিও, 331s লেগেছে
