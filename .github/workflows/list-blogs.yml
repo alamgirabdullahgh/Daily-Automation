@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   list:
@@ -32,9 +32,20 @@ jobs:
           print("refresh_token আছে:", bool(rt))
           st, j = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CSEC"], "refresh_token": rt, "grant_type": "refresh_token"}).encode())
           print("token HTTP", st, j.get("error",""), j.get("scope",""))
-          if st != 200: raise SystemExit(1)
+          out = {"token_http": st, "token_error": j.get("error",""), "scope": j.get("scope",""), "blogs": []}
+          if st != 200:
+              json.dump(out, open("blogs.json","w"), ensure_ascii=False, indent=1); raise SystemExit(0)
           st, b = call("https://www.googleapis.com/blogger/v3/users/self/blogs", headers={"Authorization": "Bearer " + j["access_token"]})
           print("blogs HTTP", st)
+          out["blogs_http"] = st
+          if st != 200: out["blogs_error"] = json.dumps(b)[:400]
+          for x in b.get("items", []): out["blogs"].append({"id": x.get("id"), "name": x.get("name"), "url": x.get("url"), "pages": x.get("pages",{}).get("totalItems"), "posts": x.get("posts",{}).get("totalItems")})
+          json.dump(out, open("blogs.json","w"), ensure_ascii=False, indent=1)
           for x in b.get("items", []): print("BLOG", x.get("id"), "|", x.get("name"), "|", x.get("url"), "| pages:", x.get("pages",{}).get("totalItems"), "| posts:", x.get("posts",{}).get("totalItems"))
           if st != 200: print(json.dumps(b)[:400])
           PY
+      - name: Save result to branch
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan blogs-result; git rm -rf . -q 2>/dev/null || true; rm -rf tr
+          git add blogs.json; git commit -q -m "blogs list"; git push -f origin blogs-result
