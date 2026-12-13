@@ -1,0 +1,84 @@
+[{"stream_name":"stdout","time":17.705976139,"data":"জমা-রাখা প্যাকেজ ও মডেল থেকে 16s\n"}
+,{"stream_name":"stderr","time":67.327739763,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":67.327767525,"data":"  m = re.match('([su]([0-9]{1,2})p?) \\(([0-9]{1,2}) bit\\)$', token)\n"}
+,{"stream_name":"stderr","time":67.327771523,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":67.327774654,"data":"  m2 = re.match('([su]([0-9]{1,2})p?)( \\(default\\))?$', token)\n"}
+,{"stream_name":"stderr","time":67.327845471,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":67.327853369,"data":"  elif re.match('(flt)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":67.327876829,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":67.327880963,"data":"  elif re.match('(dbl)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stdout","time":67.603499537,"data":"device: cuda | parts: 3 66s\n"}
+,{"stream_name":"stderr","time":67.64538939,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":67.646890222,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/_snapshot_download.py\", line 277, in snapshot_download\n"}
+,{"stream_name":"stderr","time":67.646909416,"data":"    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)\n"}
+,{"stream_name":"stderr","time":67.646914842,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 89, in _inner_fn\n"}
+,{"stream_name":"stderr","time":67.646919693,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":67.646924007,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py\", line 3643, in repo_info\n"}
+,{"stream_name":"stderr","time":67.646928559,"data":"    return method(\n"}
+,{"stream_name":"stderr","time":67.646933234,"data":"        repo_id,\n"}
+,{"stream_name":"stderr","time":67.646938258,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":67.646943243,"data":"        files_metadata=files_metadata,\n"}
+,{"stream_name":"stderr","time":67.646948248,"data":"    )\n"}
+,{"stream_name":"stderr","time":67.646953114,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 89, in _inner_fn\n"}
+,{"stream_name":"stderr","time":67.64695771,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":67.6469621,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py\", line 3322, in model_info\n"}
+,{"stream_name":"stderr","time":67.646966844,"data":"    r = get_session().get(path, headers=headers, timeout=timeout, params=params)\n"}
+,{"stream_name":"stderr","time":67.64697151,"data":"  File \"/usr/local/lib/python3.13/dist-packages/httpx/_client.py\", line 1053, in get\n"}
+,{"stream_name":"stderr","time":67.646975949,"data":"    return self.request(\n"}
+,{"stream_name":"stderr","time":67.64698016,"data":"           ~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":67.646984356,"data":"        \"GET\",\n"}
+,{"stream_name":"stderr","time":67.646988711,"data":"        ^^^^^^\n"}
+,{"stream_name":"stderr","time":67.646992986,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":67.646997298,"data":"        extensions=extensions,\n"}
+,{"stream_name":"stderr","time":67.647013747,"data":"        ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":67.647017404,"data":"    )\n"}
+,{"stream_name":"stderr","time":67.647020806,"data":"    ^\n"}
+,{"stream_name":"stderr","time":67.64702432,"data":"  File \"/usr/local/lib/python3.13/dist-packages/httpx/_client.py\", line 825, in request\n"}
+,{"stream_name":"stderr","time":67.647028161,"data":"    return self.send(request, auth=auth, follow_redirects=follow_redirects)\n"}
+,{"stream_name":"stderr","time":67.64703195,"data":"           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":67.647035447,"data":"  File \"/usr/local/lib/python3.13/dist-packages/httpx/_client.py\", line 914, in send\n"}
+,{"stream_name":"stderr","time":67.647039064,"data":"    response = self._send_handling_auth(\n"}
+,{"stream_name":"stderr","time":67.647042554,"data":"        request,\n"}
+,{"stream_name":"stderr","time":67.647045909,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":67.64704943,"data":"        history=[],\n"}
+,{"stream_name":"stderr","time":67.647052736,"data":"    )\n"}
+,{"stream_name":"stderr","time":67.64705593,"data":"  File \"/usr/local/lib/python3.13/dist-packages/httpx/_client.py\", line 942, in _send_handling_auth\n"}
+,{"stream_name":"stderr","time":67.647059532,"data":"    response = self._send_handling_redirects(\n"}
+,{"stream_name":"stderr","time":67.647062955,"data":"        request,\n"}
+,{"stream_name":"stderr","time":67.647066338,"data":"        follow_redirects=follow_redirects,\n"}
+,{"stream_name":"stderr","time":67.647070258,"data":"        history=history,\n"}
+,{"stream_name":"stderr","time":67.64707361,"data":"    )\n"}
+,{"stream_name":"stderr","time":67.647077054,"data":"  File \"/usr/local/lib/python3.13/dist-packages/httpx/_client.py\", line 977, in _send_handling_redirects\n"}
+,{"stream_name":"stderr","time":67.647080839,"data":"    hook(request)\n"}
+,{"stream_name":"stderr","time":67.647084276,"data":"    ~~~~^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":67.647088536,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py\", line 284, in hf_request_event_hook\n"}
+,{"stream_name":"stderr","time":67.647092573,"data":"    raise OfflineModeIsEnabled(\n"}
+,{"stream_name":"stderr","time":67.647096306,"data":"        f\"Cannot reach {request.url}: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.\"\n"}
+,{"stream_name":"stderr","time":67.647100408,"data":"    )\n"}
+,{"stream_name":"stderr","time":67.647103941,"data":"huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/api/models/k2-fsa/OmniVoice/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.\n"}
+,{"stream_name":"stderr","time":67.647121734,"data":"\n"}
+,{"stream_name":"stderr","time":67.647125343,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":67.647128786,"data":"\n"}
+,{"stream_name":"stderr","time":67.647132216,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":67.647763006,"data":"  File \"/kaggle/src/script.py\", line 33, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":67.647780842,"data":"    model = OmniVoice.from_pretrained(\"k2-fsa/OmniVoice\", device_map=dev, dtype=torch.float32)\n"}
+,{"stream_name":"stderr","time":67.647785593,"data":"  File \"/usr/local/lib/python3.13/dist-packages/omnivoice/models/omnivoice.py\", line 345, in from_pretrained\n"}
+,{"stream_name":"stderr","time":67.647797782,"data":"    resolved_path = _resolve_model_path(pretrained_model_name_or_path)\n"}
+,{"stream_name":"stderr","time":67.647801473,"data":"  File \"/usr/local/lib/python3.13/dist-packages/omnivoice/models/omnivoice.py\", line 275, in _resolve_model_path\n"}
+,{"stream_name":"stderr","time":67.647804832,"data":"    return snapshot_download(name_or_path)\n"}
+,{"stream_name":"stderr","time":67.64780828,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 89, in _inner_fn\n"}
+,{"stream_name":"stderr","time":67.647812088,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":67.647815502,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py\", line 266, in _inner\n"}
+,{"stream_name":"stderr","time":67.647819011,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":67.647822214,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/_snapshot_download.py\", line 369, in snapshot_download\n"}
+,{"stream_name":"stderr","time":67.647825859,"data":"    raise LocalEntryNotFoundError(\n"}
+,{"stream_name":"stderr","time":67.64782911,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":67.647832598,"data":"    ) from api_call_error\n"}
+,{"stream_name":"stderr","time":67.647836454,"data":"huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, set 'HF_HUB_OFFLINE=0' as environment variable.\n"}
+,{"stream_name":"stderr","time":75.580907335,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":75.580937676,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":75.912776357,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":75.912800708,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":76.749200263,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":78.059333352,"data":"[NbConvertApp] Writing 398065 bytes to __results__.html\n"}
+]
