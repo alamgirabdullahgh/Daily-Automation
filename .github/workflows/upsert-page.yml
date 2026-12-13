@@ -7,6 +7,7 @@ on:
       blog_id: {required: true}
       title: {required: true}
       content_b64: {required: true}
+      kind: {default: pages}
 
 jobs:
   page:
@@ -22,6 +23,7 @@ jobs:
           BLOG: ${{ inputs.blog_id }}
           TITLE: ${{ inputs.title }}
           B64: ${{ inputs.content_b64 }}
+          KIND: ${{ inputs.kind }}
         run: |
           python3 - <<'PY'
           import os,json,base64,urllib.request,urllib.parse
@@ -31,8 +33,8 @@ jobs:
           rt=json.load(open('tr/result.json'))['refresh_token']
           t=call('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'client_id':e['CID'],'client_secret':e['CSEC'],'refresh_token':rt,'grant_type':'refresh_token'}).encode())['access_token']
           h={'Authorization':'Bearer '+t,'Content-Type':'application/json'}
-          base=f"https://www.googleapis.com/blogger/v3/blogs/{e['BLOG']}/pages"
-          old=next((p for p in call(base+'?fetchBodies=false',h=h).get('items',[]) if p.get('title')==e['TITLE']),None)
+          base=f"https://www.googleapis.com/blogger/v3/blogs/{e['BLOG']}/{e['KIND']}"
+          old=next((p for p in call(base+'?fetchBodies=false&maxResults=100',h=h).get('items',[]) if p.get('title')==e['TITLE']),None)
           body=json.dumps({'title':e['TITLE'],'content':base64.b64decode(e['B64']).decode()}).encode()
           r=call(base+('/'+old['id'] if old else ''),body,h,'PUT' if old else 'POST')
           print('OK',r.get('url'))
