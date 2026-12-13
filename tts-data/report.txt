@@ -1,0 +1,42 @@
+.
+./line_index.tsv
+./bn_bd.zip
+./wavs
+./wavs/ban_01232_00802751418.wav
+./wavs/ban_01232_00209878673.wav
+./wavs/ban_01232_00970549879.wav
+./wavs/ban_00737_00865008719.wav
+./wavs/ban_00779_00435929786.wav
+./wavs/ban_00779_01001546919.wav
+./wavs/ban_01232_00484910122.wav
+./wavs/ban_02194_00565725598.wav
+./wavs/ban_01232_00602661985.wav
+./wavs/ban_01232_01971716209.wav
+./wavs/ban_03042_01870998489.wav
+./wavs/ban_02194_00749479416.wav
+./wavs/ban_01701_01887185268.wav
+./wavs/ban_00779_01431627680.wav
+./wavs/ban_00779_00480917923.wav
+./wavs/ban_00737_00910350488.wav
+INDEX: ./line_index.tsv
+ban_00737_00012222450	এইচআর টেক্সটাইল বাংলাদেশের ভেতরে একাধিক আউটলেটের মাধ্যমে শাড়ি বাচ্চাদের পোশাক মহিলাদের পোশাক এবং অন্যান্য টেক্সটাইল পণ্য উৎপাদন ও বিপণন করে
+ban_00737_00015581920	স্ট্যান্ডার্ড ব্যাংক এ ইসলামী ব্যাংকিং এর সুবিধা রয়েছে
+ban_00737_00028634754	লাফার্জ সুরমা সিমেন্ট সর্বাধিক ব্যবহৃত সিমেন্ট উৎপাদন করে
+--- utterances per speaker prefix (first 3 letters of file id)
+   1891 ban
+--- utterances per speaker id (prefix_number)
+    473 ban_03042
+    467 ban_00737
+    348 ban_01232
+    289 ban_02194
+    204 ban_00779
+    110 ban_01701
+--- total wavs / hours
+1891
+ban_03042 473 files 0.78 hours
+ban_00737 467 files 0.62 hours
+ban_01232 348 files 0.53 hours
+ban_02194 289 files 0.48 hours
+ban_00779 204 files 0.31 hours
+ban_01701 110 files 0.22 hours
+TOTAL hours 2.94
