@@ -24,6 +24,7 @@ jobs:
               for y in range(0,6000,500): g.mouse.wheel(0,500); g.wait_for_timeout(250)
               g.evaluate('scrollTo(0,0)'); g.wait_for_timeout(2500)
               g.screenshot(path='out/top.png')
+              open('out/page.html','w').write(g.content())
               info={'err':err,'cards':g.locator('.bk-card').count(),'posts':g.locator('.post').count(),'theme_v2':'bkDesign' in g.content(),'logo':g.locator('.bk-brand img').count(),
                     'broken':g.evaluate("[...document.querySelectorAll('.bk-card img')].filter(i=>i.complete&&!i.naturalWidth).length")}
               json.dump(info,open('out/info.json','w'))
