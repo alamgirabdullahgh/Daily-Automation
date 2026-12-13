@@ -1,0 +1,32 @@
+name: TTS - বিরতি বদলে আবার জোড়া (দ্রুত)
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "যে আউটপুটের parts আছে"
+        required: true
+      pause_end:
+        description: "। এর পরে বিরতি (সেকেন্ড)"
+        default: "0.5"
+      pause_q:
+        description: "? ! এর পরে বিরতি (সেকেন্ড)"
+        default: "0.6"
+      out_suffix:
+        description: "নতুন ফাইলের নামের শেষে যোগ হবে"
+        default: "-v2"
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y ffmpeg libsndfile1 >/dev/null; pip install -q soundfile numpy
+          N="${{ github.event.inputs.name }}"; S="${{ github.event.inputs.out_suffix }}"
+          cp -r tts-gen/out/parts_$N tts-gen/out/parts_$N$S
+          NAME=$N$S PAUSE_END="${{ github.event.inputs.pause_end }}" PAUSE_Q="${{ github.event.inputs.pause_q }}" python3 tts-gen/assemble.py
+          rm -rf tts-gen/out/parts_$N$S
+      - run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-gen/out && git commit -m "বিরতি বদলে নতুন জোড়া" && (git pull -q --rebase; git push) || true
