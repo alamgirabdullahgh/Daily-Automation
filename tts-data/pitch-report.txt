@@ -1,0 +1,6 @@
+ban_00737 median_F0_Hz=128 -> পুরুষ-সদৃশ
+ban_00779 median_F0_Hz=136 -> পুরুষ-সদৃশ
+ban_01232 median_F0_Hz=144 -> পুরুষ-সদৃশ
+ban_01701 median_F0_Hz=122 -> পুরুষ-সদৃশ
+ban_02194 median_F0_Hz=119 -> পুরুষ-সদৃশ
+ban_03042 median_F0_Hz=153 -> অনিশ্চিত
