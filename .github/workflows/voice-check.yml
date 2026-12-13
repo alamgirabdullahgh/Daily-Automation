@@ -1,0 +1,17 @@
+name: Voice key check
+
+# শুধু দেখে ElevenLabs-এর কী বসানো আছে কিনা (হ্যাঁ/না), কী ছাপে না
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          A: ${{ secrets.ELEVENLABS_API_KEY != '' }}
+          B: ${{ secrets.ELEVEN_API_KEY != '' }}
+          C: ${{ secrets.ELEVENLABS_KEY != '' }}
+          D: ${{ secrets.XI_API_KEY != '' }}
+          E: ${{ secrets.ELEVENLABS != '' }}
+        run: echo "RESULT ELEVENLABS_API_KEY=$A ELEVEN_API_KEY=$B ELEVENLABS_KEY=$C XI_API_KEY=$D ELEVENLABS=$E"
