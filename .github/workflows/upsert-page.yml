@@ -1,0 +1,39 @@
+name: Blogger upsert page
+
+# একটি ব্লগার পেজ নাম ধরে তৈরি বা আপডেট করে। পেজের কোড রিপোতে থাকে না, ইনপুটে আসে।
+on:
+  workflow_dispatch:
+    inputs:
+      blog_id: {required: true}
+      title: {required: true}
+      content_b64: {required: true}
+
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: token-result
+          path: tr
+      - env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOG: ${{ inputs.blog_id }}
+          TITLE: ${{ inputs.title }}
+          B64: ${{ inputs.content_b64 }}
+        run: |
+          python3 - <<'PY'
+          import os,json,base64,urllib.request,urllib.parse
+          e=os.environ
+          def call(u,d=None,h={},m=None):
+              with urllib.request.urlopen(urllib.request.Request(u,data=d,headers=h,method=m),timeout=60) as r: return json.loads(r.read())
+          rt=json.load(open('tr/result.json'))['refresh_token']
+          t=call('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'client_id':e['CID'],'client_secret':e['CSEC'],'refresh_token':rt,'grant_type':'refresh_token'}).encode())['access_token']
+          h={'Authorization':'Bearer '+t,'Content-Type':'application/json'}
+          base=f"https://www.googleapis.com/blogger/v3/blogs/{e['BLOG']}/pages"
+          old=next((p for p in call(base+'?fetchBodies=false',h=h).get('items',[]) if p.get('title')==e['TITLE']),None)
+          body=json.dumps({'title':e['TITLE'],'content':base64.b64decode(e['B64']).decode()}).encode()
+          r=call(base+('/'+old['id'] if old else ''),body,h,'PUT' if old else 'POST')
+          print('OK',r.get('url'))
+          PY
