@@ -25,9 +25,10 @@ options:
   -h, --help  show this help message and exit
   kernel      Kernel URL suffix in format <owner>/<kernel-name> or <owner>/<kernel-name>/<version> (use "kaggle kernels list" to show options)
   -y, --yes   Sets any confirmation values to "yes" automatically. Users will not be asked to confirm.
-Kernel alamgirabdullah/tts-bn-job deleted successfully
-Not found
+ref                         title       author            lastRunTime                 totalVotes  
+--------------------------  ----------  ----------------  --------------------------  ----------  
+alamgirabdullah/tts-bn-job  tts-bn-job  Alamgir Abdullah  2026-12-13 15:02:03.527000           0  
 == tts-bn-job
-Cannot access kernel 'alamgirabdullah/tts-bn-job' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+alamgirabdullah/tts-bn-job has status "KernelWorkerStatus.COMPLETE"
 == reel-gpu
 Cannot access kernel 'alamgirabdullah/reel-gpu' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
