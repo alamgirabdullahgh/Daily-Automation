@@ -1,0 +1,18 @@
+name: Probe open Bengali speech sources
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q "datasets<4" soundfile librosa
+      - run: python3 tts-data/probe_sources.py 2>&1 | tee tts-data/probe-report.txt
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add tts-data/probe-report.txt && git commit -m "উৎস যাচাইয়ের রিপোর্ট" && git push
