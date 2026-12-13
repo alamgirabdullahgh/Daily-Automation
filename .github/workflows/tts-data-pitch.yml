@@ -1,0 +1,17 @@
+name: Pitch of OpenSLR37 speakers
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash tts-data/pitch.sh 2>&1 | tee tts-data/pitch-report.txt
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add tts-data/pitch-report.txt && git commit -m "কণ্ঠের সুর-উচ্চতার রিপোর্ট" && git push
