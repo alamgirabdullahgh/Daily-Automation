@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+--- SUST-CSE-Speech/SUBAK.KO: analysed 440 clips
+TNM22_MESBA                  clips=  20 min=  3.5 cleanmin(SNR>=25dB)=  3.5 medF0=142Hz male-like
+TNF24_MONIRA                 clips=  12 min=  1.9 cleanmin(SNR>=25dB)=  0.9 medF0=267Hz female/uncertain
+TNF22_ATIYA                  clips=  12 min=  1.9 cleanmin(SNR>=25dB)=  1.9 medF0=257Hz female/uncertain
+TNF19_NOVA                   clips=   9 min=  1.7 cleanmin(SNR>=25dB)=  1.7 medF0=249Hz female/uncertain
+TNF25_YASMIN                 clips=   8 min=  1.3 cleanmin(SNR>=25dB)=  0.6 medF0=235Hz female/uncertain
+TNM28_SAKIB                  clips=   7 min=  1.3 cleanmin(SNR>=25dB)=  1.3 medF0=147Hz male-like
+TNF13_TONNI                  clips=   6 min=  1.1 cleanmin(SNR>=25dB)=  1.1 medF0=244Hz female/uncertain
+TNF12_ACHIYA                 clips=   6 min=  1.1 cleanmin(SNR>=25dB)=  1.1 medF0=285Hz female/uncertain
+share of clips with F0<150Hz: 0.24
+--- bengaliAI/CommonVoiceBangla: analysed 0 clips
