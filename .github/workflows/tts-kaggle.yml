@@ -50,7 +50,13 @@ jobs:
                      "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
                      "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open('/tmp/k/kernel-metadata.json', 'w'))
           PY
-          kaggle kernels push -p /tmp/k
+          mkdir -p tts-kaggle/out
+          set +e
+          kaggle kernels push -p /tmp/k > tts-kaggle/out/push-log.txt 2>&1
+          RC=$?
+          sed -i 's/KGAT_[0-9a-f]*/***/g' tts-kaggle/out/push-log.txt
+          cat tts-kaggle/out/push-log.txt
+          exit $RC
       - name: Wait for result
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
