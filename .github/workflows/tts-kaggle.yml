@@ -1,0 +1,82 @@
+name: TTS - Kaggle GPU (ফ্রি)
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "যে লেখা পড়াতে চান"
+        required: true
+      voice:
+        description: "voice1 বা voice2"
+        default: voice1
+      name:
+        description: "আউটপুট ফাইলের নাম (ইংরেজিতে)"
+        default: out
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q kaggle
+      - name: Check secrets
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          [ -n "$KU" ] || { echo "KAGGLE_USERNAME সিক্রেট বসানো নেই"; exit 1; }
+          [ -n "$KT$KK" ] || { echo "KAGGLE_API_TOKEN (বা KAGGLE_KEY) সিক্রেট বসানো নেই"; exit 1; }
+      - name: Build kernel and push
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          TEXT: ${{ github.event.inputs.text }}
+          VOICE: ${{ github.event.inputs.voice }}
+        run: |
+          mkdir -p /tmp/k && python3 - <<'PY'
+          import os, json, base64
+          V = json.load(open('tts-gen/voices/voices.json', encoding='utf-8'))[os.environ['VOICE']]
+          b64 = base64.b64encode(open('tts-gen/voices/' + V['file'], 'rb').read()).decode()
+          head = f"TEXT = {os.environ['TEXT']!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\n"
+          open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + open('tts-kaggle/kernel_body.py', encoding='utf-8').read())
+          u = os.environ['KAGGLE_USERNAME']
+          json.dump({"id": f"{u}/tts-bn-job", "title": "tts-bn-job", "code_file": "run.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open('/tmp/k/kernel-metadata.json', 'w'))
+          PY
+          kaggle kernels push -p /tmp/k
+      - name: Wait for result
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          for i in $(seq 1 110); do
+            S=$(kaggle kernels status "$KAGGLE_USERNAME/tts-bn-job" 2>&1); echo "$S"
+            case "$S" in *COMPLETE*) break;; *ERROR*|*CANCEL*) break;; esac
+            sleep 60
+          done
+      - name: Download output
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          NAME: ${{ github.event.inputs.name }}
+          TEXT: ${{ github.event.inputs.text }}
+        run: |
+          mkdir -p tts-kaggle/out /tmp/o
+          kaggle kernels output "$KAGGLE_USERNAME/tts-bn-job" -p /tmp/o || true
+          ls -la /tmp/o
+          [ -f /tmp/o/out.mp3 ] && cp /tmp/o/out.mp3 "tts-kaggle/out/$NAME.mp3"
+          printf '%s' "$TEXT" > "tts-kaggle/out/$NAME.txt"
+          cp /tmp/o/*.log "tts-kaggle/out/log-$NAME.txt" 2>/dev/null || true
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-kaggle/out && git commit -m "Kaggle TTS আউটপুট" && (git pull -q --rebase; git push) || true
