@@ -1,4 +1,5 @@
 name: TTS - লেখা থেকে অডিও
+run-name: "TTS ${{ github.event.inputs.name }}"
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +12,12 @@ on:
       name:
         description: "আউটপুট ফাইলের নাম (ইংরেজিতে)"
         default: out
+      pause_end:
+        description: "। এর পরে বিরতি (সেকেন্ড)"
+        default: "0.5"
+      pause_q:
+        description: "? ! এর পরে বিরতি (সেকেন্ড)"
+        default: "0.6"
 permissions:
   contents: write
 jobs:
@@ -30,6 +37,8 @@ jobs:
           TEXT: ${{ github.event.inputs.text }}
           VOICE: ${{ github.event.inputs.voice }}
           NAME: ${{ github.event.inputs.name }}
+          PAUSE_END: ${{ github.event.inputs.pause_end }}
+          PAUSE_Q: ${{ github.event.inputs.pause_q }}
         run: python3 tts-gen/generate.py 2>&1 | tee tts-gen/out/log-${NAME}.txt
       - if: always()
         run: |
