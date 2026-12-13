@@ -1,0 +1,11 @@
+4 অংশ
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:01,  9.97it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 43.15it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:20<00:00, 43.15it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:31<00:03,  3.40s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  3.81s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  2.96s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 26934.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 8924.09it/s]
+1/4 3.8s অডিও, 261s লেগেছে
+2/4 3.4s অডিও, 250s লেগেছে
+3/4 1.7s অডিও, 189s লেগেছে
+4/4 2.3s অডিও, 209s লেগেছে
+assembled reel2 pause 0.5 0.6
+শেষ: tts-gen/out/reel2.mp3
