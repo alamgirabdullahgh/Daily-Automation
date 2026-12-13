@@ -1,0 +1,25 @@
+[{"stream_name":"stderr","time":9.292690562,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":9.292765572,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":10.535578484,"data":"বদলানো প্যাকেজ: ['braceexpand==0.1.7', 'omnivoice==0.2.1', 'pillow==12.3.0', 'tensorboardX==2.6.5', 'webdataset==1.0.2']\n"}
+,{"stream_name":"stdout","time":13.840844283,"data":"whl জমা: ['pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl', 'webdataset-1.0.2-py3-none-any.whl', 'tensorboardx-2.6.5-py3-none-any.whl', 'braceexpand-0.1.7-py2.py3-none-any.whl', 'omnivoice-0.2.1-py3-none-any.whl'] 13s\n"}
+,{"stream_name":"stderr","time":45.141459786,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":45.141520524,"data":"  m = re.match('([su]([0-9]{1,2})p?) \\(([0-9]{1,2}) bit\\)$', token)\n"}
+,{"stream_name":"stderr","time":45.141529101,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":45.141535037,"data":"  m2 = re.match('([su]([0-9]{1,2})p?)( \\(default\\))?$', token)\n"}
+,{"stream_name":"stderr","time":45.141599144,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":45.141612737,"data":"  elif re.match('(flt)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":45.141709894,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":45.141735453,"data":"  elif re.match('(dbl)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":45.450595397,"data":"\rFetching 13 files:   0%|          | 0/13 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":62.806833331,"data":"\rFetching 13 files:   8%|▊         | 1/13 [00:00\u003c00:02,  5.12it/s]\rFetching 13 files:  85%|████████▍ | 11/13 [00:01\u003c00:00,  7.05it/s]\rFetching 13 files:  92%|█████████▏| 12/13 [00:11\u003c00:01,  1.34s/it]\rFetching 13 files: 100%|██████████| 13/13 [00:17\u003c00:00,  1.95s/it]\rFetching 13 files: 100%|██████████| 13/13 [00:17\u003c00:00,  1.34s/it]\n"}
+,{"stream_name":"stderr","time":63.254646252,"data":"\rLoading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\rLoading weights:  72%|███████▏  | 225/313 [00:00\u003c00:00, 2238.30it/s]\rLoading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 2227.89it/s]\n"}
+,{"stream_name":"stderr","time":65.066244923,"data":"\rLoading weights:   0%|          | 0/527 [00:00\u003c?, ?it/s]\rLoading weights:  43%|████▎     | 224/527 [00:00\u003c00:00, 2236.58it/s]\rLoading weights:  86%|████████▌ | 451/527 [00:00\u003c00:00, 2255.68it/s]\rLoading weights: 100%|██████████| 527/527 [00:00\u003c00:00, 2268.37it/s]\n"}
+,{"stream_name":"stdout","time":109.362250312,"data":"মডেল ক্যাশ হয়েছে 108s\n"}
+,{"stream_name":"stdout","time":109.362347551,"data":"PREP_DONE\n"}
+,{"stream_name":"stderr","time":113.442354302,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":113.44238952,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":113.7205888,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":113.720615455,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":114.627248716,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":115.835694208,"data":"[NbConvertApp] Writing 281192 bytes to __results__.html\n"}
+]
