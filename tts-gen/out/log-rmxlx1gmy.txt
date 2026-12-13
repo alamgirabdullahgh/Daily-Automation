@@ -1,0 +1,11 @@
+4 অংশ
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:01,  9.14it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 42.21it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:20<00:00, 42.21it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:27<00:02,  2.97s/it]Fetching 13 files: 100%|██████████| 13/13 [00:39<00:00,  4.08s/it]Fetching 13 files: 100%|██████████| 13/13 [00:39<00:00,  3.03s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 37356.43it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10155.79it/s]
+1/4 7.7s অডিও, 372s লেগেছে
+2/4 5.0s অডিও, 290s লেগেছে
+3/4 6.8s অডিও, 334s লেগেছে
+4/4 10.4s অডিও, 465s লেগেছে
+assembled rmxlx1gmy pause 0.5 0.6
+শেষ: tts-gen/out/rmxlx1gmy.mp3
