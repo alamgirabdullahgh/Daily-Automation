@@ -1,0 +1,37 @@
+name: TTS - লেখা থেকে অডিও
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "যে লেখা পড়াতে চান"
+        required: true
+      voice:
+        description: "voice1 বা voice2"
+        default: voice1
+      name:
+        description: "আউটপুট ফাইলের নাম (ইংরেজিতে)"
+        default: out
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get install -y ffmpeg libsndfile1 >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q omnivoice soundfile numpy
+      - env:
+          TEXT: ${{ github.event.inputs.text }}
+          VOICE: ${{ github.event.inputs.voice }}
+          NAME: ${{ github.event.inputs.name }}
+        run: python3 tts-gen/generate.py 2>&1 | tee tts-gen/out/log-${NAME}.txt
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-gen/out && git commit -m "TTS আউটপুট" && (git pull -q --rebase; git push) || true
