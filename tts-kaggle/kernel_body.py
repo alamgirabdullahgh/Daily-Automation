@@ -25,7 +25,15 @@ ref = '/kaggle/working/ref.mp3'
 parts = [p.strip() for p in re.split(r'(?<=[।?!\n])', TEXT) if p.strip()]
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'
 print('device:', dev, '| parts:', len(parts), f'{time.time()-T0:.0f}s', flush=True)
-model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float32)
+try:
+    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float32)
+except Exception as e:
+    print('জমা-রাখা মডেল পাওয়া যায়নি, অনলাইনে নামাচ্ছি:', repr(e)[:150], flush=True)
+    for r_, ds_, fs_ in os.walk('/kaggle/working/hf'):
+        if r_.count(os.sep) <= 6: print('hf:', r_, ds_[:5], fs_[:5], flush=True)
+    import huggingface_hub.constants as hc
+    os.environ.pop('HF_HUB_OFFLINE', None); hc.HF_HUB_OFFLINE = False
+    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float32)
 sr = 24000; chunks = []
 for i, p in enumerate(parts, 1):
     t = time.time()
