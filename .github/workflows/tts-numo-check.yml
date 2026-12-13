@@ -1,0 +1,30 @@
+name: Numo access check
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tts-data
+          {
+          if [ -z "$HF_TOKEN" ]; then echo "HF_TOKEN সিক্রেট বসানো নেই"; else
+            echo "HF_TOKEN আছে"
+            echo "== whoami (শুধু নাম/প্রকার)"
+            curl -s -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2 | python3 -c "import sys,json;d=json.load(sys.stdin);print({k:d.get(k) for k in ['name','type']} if 'name' in d else d)"
+            echo "== splits"
+            curl -s -w "\nHTTP %{http_code}\n" -H "Authorization: Bearer $HF_TOKEN" "https://datasets-server.huggingface.co/splits?dataset=psdn-ai%2Fnumo-indic-speech" | cut -c1-1500
+            echo "== parquet bengali"
+            curl -s -w "\nHTTP %{http_code}\n" -H "Authorization: Bearer $HF_TOKEN" "https://huggingface.co/api/datasets/psdn-ai/numo-indic-speech/parquet/bengali/data" | cut -c1-1500
+            echo "== dataset access"
+            curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: Bearer $HF_TOKEN" "https://huggingface.co/api/datasets/psdn-ai/numo-indic-speech"
+          fi
+          } 2>&1 | tee tts-data/numo-check.txt
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add tts-data/numo-check.txt && git commit -m "Numo প্রবেশ-যাচাই" && git push
