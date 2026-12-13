@@ -1,0 +1,18 @@
+name: TTS sample (edge-tts)
+on:
+  workflow_dispatch:
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts
+      - run: python tts-sample/sample.py
+      - run: sudo apt-get install -y ffmpeg >/dev/null && for f in tts-sample/out/*.mp3; do echo $f; ffprobe -v error -show_entries format=duration -of csv=p=0 $f; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tts-sample
+          path: tts-sample/out/*.mp3
