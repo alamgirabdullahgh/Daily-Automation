@@ -1,0 +1,15 @@
+name: Inspect OpenSLR37 Bengali TTS data
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tts-data/inspect.sh 2>&1 | tee /tmp/report.txt
+      - run: |
+          mkdir -p tts-data && cp /tmp/report.txt tts-data/report.txt
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add tts-data/report.txt && git commit -m "OpenSLR37 ডেটার রিপোর্ট" && git push
