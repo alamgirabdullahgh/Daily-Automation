@@ -1,0 +1,9 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:  54%|█████▍    | 7/13 [00:00<00:00, 69.58it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:20<00:00, 69.58it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:28<00:02,  2.83s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  3.85s/it]Fetching 13 files: 100%|██████████| 13/13 [00:38<00:00,  3.00s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 52345.18it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 11693.56it/s]
+model loaded in 40s
+ban_00737 ref: ban_00737_00033903274.wav | নভেম্বরের সাত তারিখ বেলা চারটায় দা ভাইকিংস ও দা রেঞ্জারস মুখোমুখি লড়বে।
+ban_00737: generated 15.4s audio in 351s (RTF 22.76)
+ban_02194 ref: ban_02194_00012428728.wav | ন্যাশনাল ক্রেডিট অ্যান্ড কমার্স ব্যাংক নিজস্ব একটি অনন্য ইতিহাস বহন করে
+ban_02194: generated 13.8s audio in 320s (RTF 23.12)
