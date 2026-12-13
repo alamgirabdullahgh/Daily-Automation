@@ -1,0 +1,51 @@
+<!-- সাইটের বাড়তি ডিজাইন ও কোড; মুছবেন না -->
+<style>.bk-brand h1 a{display:flex!important;align-items:center;justify-content:center;gap:10px;padding:6px 0!important}.bk-brand h1 img{width:46px;height:46px;border-radius:50%;flex:none}</style>
+<script type="text/x-bk">(function(){var n="মুদাব্বির আব্দুল কাহ্‌হার",a=document.querySelector(".bk-brand h1 a");if(a){a.innerHTML="<img src='https://cdn.jsdelivr.net/gh/alamgirabdullahgh/modabbir-books-images@4010b929547a7ccb60bb7881b8f5a52426be7a48/logo.png' alt=''><span>"+n+"</span>"}var s=document.querySelector(".bk-side-h b");if(s)s.textContent=n;var l=document.createElement("link");l.rel="icon";l.href="https://cdn.jsdelivr.net/gh/alamgirabdullahgh/modabbir-books-images@4010b929547a7ccb60bb7881b8f5a52426be7a48/logo.png";document.head.appendChild(l)})();</script>
+<style>#bkContact{display:flex;flex-direction:column;gap:8px;padding:16px}#bkContact a{display:block;padding:12px;border-radius:12px;background:#0b5a43;color:#fff;text-align:center;text-decoration:none}</style>
+<script type="text/x-bk">(function(){
+/* থিমে বই দেখানোর অংশ নেই, তাই পোস্টের ফিড থেকে বই সাজানো হয় */
+var WA="8801811809524",FB="https://www.facebook.com/MODABBIRABDULKAHHAR",KEY="bkBooks";
+var main=document.getElementById("bkMain"),none=document.getElementById("bkNone"),side=document.getElementById("bkSide");
+if(side&&!document.getElementById("bkContact")){var c=document.createElement("div");c.id="bkContact";c.innerHTML="<a target='_blank' rel='noopener' href='https://wa.me/"+WA+"'>হোয়াটসঅ্যাপ: ০১৮১১৮০৯৫২৪</a><a target='_blank' rel='noopener' href='"+FB+"'>ফেসবুক পেজ</a>";side.appendChild(c)}
+var path=location.pathname;
+if(!main||document.querySelector(".post")||path.indexOf("/p/")===0)return;
+var BN="০১২৩৪৫৬৭৮৯";function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d]})}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.2z"/></svg>';
+var q=(new URLSearchParams(location.search).get("q")||"").trim().toLowerCase();
+var single=/^\/\d{4}\/\d{2}\//.test(path);
+function card(b){
+ var box=new DOMParser().parseFromString(b.c,"text/html").querySelector(".bk");if(!box)return null;
+ var imgs=[].slice.call(box.querySelectorAll("img"));if(!imgs.length)return null;
+ var cov=imgs[0].getAttribute("src"),toc=imgs.slice(1).map(function(i){return i.getAttribute("src")});
+ var pr=box.querySelector(".bk-price"),old=box.querySelector(".bk-old"),t=b.t,u=b.u;
+ var msg='আসসালামু আলাইকুম, আমি "'+t+'" বইটি কিনতে চাই।\n'+u;
+ var h='<div class="bk-ct"><a href="'+esc(u)+'">'+esc(t)+'</a></div><div class="bk-row"><div class="bk-l"><a class="bk-cov" href="'+esc(u)+'"><img src="'+esc(cov)+'" alt="'+esc(t)+'" loading="lazy"></a>';
+ if(pr)h+='<div class="bk-pr"><b>'+esc(pr.textContent.trim())+'</b>'+(old?"<s>"+esc(old.textContent.trim())+"</s>":"")+"</div>";
+ h+='<a class="bk-buy" target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent(msg)+'">'+WAI+'কিনুন</a></div><div class="bk-r">';
+ if(toc.length){h+='<div class="bk-rh"><span>সূচিপত্র · <em class="bk-c">১</em>/'+bn(toc.length)+'</span><span class="bk-nav"><button type="button" data-d="-1" aria-label="আগের পৃষ্ঠা">‹</button><button type="button" data-d="1" aria-label="পরের পৃষ্ঠা">›</button></span></div><div class="bk-strip">';
+  toc.forEach(function(s,i){h+='<div class="bk-pg"><img src="'+esc(s)+'" alt="'+esc(t)+" সূচিপত্র "+bn(i+1)+'" loading="lazy"></div>'});h+="</div>"}
+ h+="</div></div>";
+ var a=document.createElement("article");a.className="bk-card";a.setAttribute("data-t",t);a.innerHTML=h;
+ var st=a.querySelector(".bk-strip");
+ if(st){var n=a.querySelector(".bk-c"),bs=a.querySelectorAll(".bk-nav button");
+  var w=function(){return st.firstChild.getBoundingClientRect().width+8};
+  var cur=function(){return Math.max(0,Math.min(toc.length-1,Math.round(st.scrollLeft/w())))};
+  var upd=function(i){n.textContent=bn(i+1);bs[0].disabled=i<=0;bs[1].disabled=i>=toc.length-1};
+  st.addEventListener("scroll",function(){clearTimeout(st._t);st._t=setTimeout(function(){upd(cur())},80)});
+  [].forEach.call(bs,function(x){x.onclick=function(){var i=Math.max(0,Math.min(toc.length-1,cur()+(+x.getAttribute("data-d"))));st.scrollTo({left:i*w(),behavior:"smooth"})}});upd(0)}
+ return a}
+var shown="";
+function draw(list){
+ var s=JSON.stringify(list);if(s===shown)return;shown=s;
+ [].forEach.call(main.querySelectorAll(".bk-card"),function(e){e.remove()});
+ var k=0;list.forEach(function(b){
+  if(single&&b.u.split("?")[0].slice(-path.length)!==path)return;
+  if(q&&b.t.toLowerCase().indexOf(q)<0)return;
+  var a=card(b);if(a){main.insertBefore(a,none);k++}});
+ none.textContent=k?"":(q?"এই নামে কোনো বই পাওয়া যায়নি।":"শিগগিরই বই আসছে, ইনশাআল্লাহ।");none.hidden=!!k}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)draw(saved)}catch(e){}
+fetch("/feeds/posts/default?alt=json&max-results=150").then(function(r){return r.json()}).then(function(j){
+ var list=((j.feed&&j.feed.entry)||[]).map(function(e){var u="";(e.link||[]).forEach(function(l){if(l.rel==="alternate")u=l.href});return {t:e.title.$t,u:u,c:(e.content||e.summary||{}).$t||""}});
+ try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}draw(list)}).catch(function(){});
+})();</script>
