@@ -1,0 +1,26 @@
+name: Kaggle - অ্যাকাউন্টের কাজের তালিকা
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  l:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q kaggle six
+      - env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p tts-kaggle/out
+          { echo "username: $KAGGLE_USERNAME"; kaggle kernels list --mine 2>&1 | head -30; for k in tts-bn-job reel-gpu; do echo "== $k"; kaggle kernels status "$KAGGLE_USERNAME/$k" 2>&1 | head -3; done; } > tts-kaggle/out/list-log.txt 2>&1
+          sed -i 's/KGAT_[0-9a-f]*/***/g' tts-kaggle/out/list-log.txt; cat tts-kaggle/out/list-log.txt
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-kaggle/out && git commit -m "Kaggle তালিকা" && (git pull -q --rebase; git push) || true
