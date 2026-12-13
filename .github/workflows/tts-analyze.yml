@@ -1,0 +1,20 @@
+name: Analyze open Bengali speech (pitch, noise)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get install -y ffmpeg libsndfile1 >/dev/null
+      - run: pip install -q "datasets<4" soundfile librosa
+      - run: python3 tts-data/analyze.py 2>&1 | tee tts-data/analyze-report.txt
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add tts-data/analyze-report.txt && git commit -m "ডেটা বিশ্লেষণের রিপোর্ট" && git push
