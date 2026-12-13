@@ -8,7 +8,7 @@ parts = [p.strip() for p in re.split(r'(?<=[।?!\n])', TEXT) if p.strip()]
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'
 print('device:', dev, '| parts:', len(parts), flush=True)
 model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev, dtype=torch.float32)
-sr = 24000; gap = np.zeros(int(sr * 0.25), dtype=np.float32); chunks = []
+sr = 24000; chunks = []
 for i, p in enumerate(parts, 1):
     t = time.time()
     try:
@@ -17,7 +17,7 @@ for i, p in enumerate(parts, 1):
         a = model.generate(text=p, ref_audio=ref, ref_text=REF_TEXT)
     a = a[0]
     a = a.detach().cpu().numpy() if hasattr(a, 'detach') else np.asarray(a)
-    a = a.astype(np.float32).reshape(-1); chunks += [a, gap]
+    a = a.astype(np.float32).reshape(-1); chunks += [a, np.zeros(int(sr * (PAUSE_Q if p[-1:] in '?!' else PAUSE_END)), dtype=np.float32)]
     print(f'{i}/{len(parts)} {len(a)/sr:.1f}s audio in {time.time()-t:.1f}s', flush=True)
 sf.write('/kaggle/working/out.wav', np.concatenate(chunks), sr)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/kaggle/working/out.wav', '-b:a', '128k', '/kaggle/working/out.mp3'])
