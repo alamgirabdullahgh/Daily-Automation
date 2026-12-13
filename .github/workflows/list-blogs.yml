@@ -50,6 +50,9 @@ jobs:
           PY
       - name: Save result to branch
         run: |
+          mkdir out && cp blogs.json out/ && cd out
+          git init -q -b blogs-result
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git checkout --orphan blogs-result; git rm -rf . -q 2>/dev/null || true; rm -rf tr
-          git add blogs.json; git commit -q -m "blogs list"; git push -f origin blogs-result
+          git add blogs.json; git commit -q -m "blogs list"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -f origin blogs-result
