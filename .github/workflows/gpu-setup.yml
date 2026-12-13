@@ -1,0 +1,52 @@
+name: GPU setup - Colab Enterprise (Vertex AI)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup and report
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          mkdir -p tts-gpu; R=tts-gpu/setup-report.txt; : > $R
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/key.json" >/dev/null 2>&1
+          P=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['project_id'])" "$RUNNER_TEMP/key.json")
+          gcloud config set project "$P" >/dev/null 2>&1
+          rm -f "$RUNNER_TEMP/key.json"
+          REG=us-central1
+          echo "project: $P" | tee -a $R
+          echo "== billing" | tee -a $R
+          gcloud billing projects describe "$P" --format="value(billingEnabled)" 2>&1 | tee -a $R
+          echo "== enable APIs" | tee -a $R
+          gcloud services enable aiplatform.googleapis.com notebooks.googleapis.com storage.googleapis.com compute.googleapis.com 2>&1 | tail -5 | tee -a $R
+          echo "== GPU quota ($REG)" | tee -a $R
+          gcloud compute regions describe $REG --format=json 2>&1 | python3 -c "
+          import sys,json
+          try:
+              d=json.load(sys.stdin)
+              for q in d.get('quotas',[]):
+                  if 'GPU' in q['metric'] or 'T4' in q['metric'] or 'L4' in q['metric']: print(q['metric'],q['limit'],q['usage'])
+          except Exception as e: print('quota read failed',e)" | tee -a $R
+          echo "== bucket" | tee -a $R
+          B="gs://$P-gpu-jobs"
+          gcloud storage buckets create $B --location=$REG 2>&1 | tail -2 | tee -a $R
+          echo "== runtime template (T4)" | tee -a $R
+          TOKEN=$(gcloud auth print-access-token)
+          curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            "https://$REG-aiplatform.googleapis.com/v1/projects/$P/locations/$REG/notebookRuntimeTemplates?notebookRuntimeTemplateId=gpu-t4" \
+            -d '{"displayName":"gpu-t4","machineSpec":{"machineType":"n1-standard-8","acceleratorType":"NVIDIA_TESLA_T4","acceleratorCount":1},"networkSpec":{"enableInternetAccess":true},"idleShutdownConfig":{"idleTimeout":"1800s"}}' | head -c 1500 | tee -a $R
+          echo | tee -a $R
+          sleep 20
+          echo "== templates now" | tee -a $R
+          curl -s -H "Authorization: Bearer $TOKEN" "https://$REG-aiplatform.googleapis.com/v1/projects/$P/locations/$REG/notebookRuntimeTemplates" | head -c 1500 | tee -a $R
+          echo
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-gpu && git commit -m "GPU সেটআপ রিপোর্ট" && git push || true
