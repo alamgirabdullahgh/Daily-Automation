@@ -56,7 +56,7 @@ jobs:
           RC=$?
           sed -i 's/KGAT_[0-9a-f]*/***/g' tts-kaggle/out/push-log.txt
           cat tts-kaggle/out/push-log.txt
-          exit $RC
+          if [ $RC -ne 0 ] || grep -qi 'error\|too new\|denied\|invalid' tts-kaggle/out/push-log.txt; then echo "Kaggle-এ কাজ পাঠানো ব্যর্থ"; exit 1; fi
       - name: Wait for result
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -65,7 +65,7 @@ jobs:
         run: |
           for i in $(seq 1 110); do
             S=$(kaggle kernels status "$KAGGLE_USERNAME/tts-bn-job" 2>&1); echo "$S"
-            case "$S" in *COMPLETE*) break;; *ERROR*|*CANCEL*) break;; esac
+            case "$S" in *COMPLETE*) break;; *ERROR*|*CANCEL*|*404*|*'not found'*|*Forbidden*|*'Could not find'*) echo "$S" > tts-kaggle/out/wait-log.txt; break;; esac
             sleep 60
           done
       - name: Download output
