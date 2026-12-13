@@ -1,0 +1,11 @@
+===  psdn-ai/numo-indic-speech bengali
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FAILED: DatasetNotFoundError Dataset 'psdn-ai/numo-indic-speech' is a gated dataset on the Hub. You must be authenticated to access it.
+===  SUST-CSE-Speech/SUBAK.KO None
+features: ['audio', 'transcription', 'file_path']
+example keys/values: {'transcription': 'তারপর চার মাস তিনি ছিলেন কেন্দ্রীয় গোয়েন্দা সংস্থার তত্বাবধা', 'file_path': '/subakko/part5/wav5/e4/TNM22_MESBA_page_257-258_5_5_Labeled_'}
+rows sampled: 400 gender: {'?': 400}
+===  bengaliAI/CommonVoiceBangla None
+features: ['client_id', 'path', 'sentence', 'up_votes', 'down_votes', 'age', 'gender', 'accent', 'locale', 'segment']
+example keys/values: {'client_id': '0aefb9b0ea9eb418382fef0502d6ffb9e3c3bbb90cc30a8dae7ea309ce83', 'path': 'common_voice_bn_31561446.mp3', 'sentence': 'কিন্তু তাদের দুজন আলাদা পরিস্থিতিতে বাস করে, যেখানে শুধুমাত্', 'up_votes': '6', 'down_votes': '5', 'age': 'None', 'gender': 'None', 'accent': 'None', 'locale': 'bn', 'segment': 'None'}
+rows sampled: 400 gender: {'?': 261, 'male': 114, 'female': 25}
