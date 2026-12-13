@@ -1,0 +1,17 @@
+name: OpenSLR37 male speaker clips
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/d && cd /tmp/d && wget -q https://openslr.org/resources/37/bn_bd.zip && unzip -q bn_bd.zip
+          sudo apt-get install -y ffmpeg >/dev/null
+      - run: python3 tts-data/clips.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add tts-data/clips && git commit -m "পুরুষ কণ্ঠের নমুনা ক্লিপ" && git push
