@@ -29,6 +29,16 @@
 #bkContact{display:flex;flex-direction:column;gap:10px;padding:6px 0}
 #bkContact a{display:block;padding:13px 10px;border-radius:12px;background:#1faa59;color:#fff;font-weight:700;text-align:center;text-decoration:none}
 #bkContact a+a{background:#1877f2}
+.bk-top .bk-search{display:block!important;position:static!important;inset:auto!important;transform:none!important;width:100%;max-width:760px;margin:0 auto;padding:0 12px 9px;background:transparent!important;border:0!important;box-shadow:none!important}
+.bk-top .bk-search form{display:flex;gap:8px;margin:0;padding:0}
+.bk-top .bk-search input{flex:1;min-width:0;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:0 12px;font:inherit}
+.bk-top .bk-search button{flex:none;height:42px;border:0;border-radius:12px;background:var(--primary);color:#fff;padding:0 14px;font:inherit;font-weight:700}
+.am-title{display:block;padding:12px 14px 0;font-size:17px;font-weight:700;color:var(--primary)}
+.am-body{padding:8px 14px 14px;overflow-wrap:anywhere}
+.am-body *{max-width:100%;color:inherit!important;background-color:transparent!important}
+.am-body img{height:auto}
+.am-body table,.am-body pre{display:block;overflow-x:auto}
+.am-body p{margin:0 0 .8em}
 </style>
 <script type="text/x-bk">(function(){var n="Modabbir Abdul Kahhar",img="https://cdn.jsdelivr.net/gh/alamgirabdullahgh/modabbir-books-images@4010b929547a7ccb60bb7881b8f5a52426be7a48/logo.png";
 var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap";document.head.appendChild(f);
@@ -42,12 +52,25 @@ var WA="8801811809524",FB="https://www.facebook.com/MODABBIRABDULKAHHAR",KEY="bk
 var main=document.getElementById("bkMain"),none=document.getElementById("bkNone"),side=document.getElementById("bkSide");
 if(side&&!document.getElementById("bkContact")){var c=document.createElement("div");c.id="bkContact";c.innerHTML="<a target='_blank' rel='noopener' href='https://wa.me/"+WA+"'>হোয়াটসঅ্যাপ: ০১৮১১৮০৯৫২৪</a><a target='_blank' rel='noopener' href='"+FB+"'>ফেসবুক পেজ</a>";side.appendChild(c)}
 var path=location.pathname;
+var params=new URLSearchParams(location.search),amal=params.get("v")==="amal";
+var top=document.querySelector(".bk-top"),sb=document.getElementById("bkSearch"),inp=document.getElementById("bkQ");
+if(top&&sb){top.appendChild(sb);sb.hidden=false;if(inp){inp.value=params.get("q")||"";if(amal)inp.placeholder="আমল খুঁজুন…";
+ var fm=sb.querySelector("form");if(fm&&(amal||path==="/"))fm.addEventListener("submit",function(e){e.preventDefault();inp.blur()})}}
+var old=document.getElementById("bkSbtn"),home=document.getElementById("bkHome");
+if(old){var am=document.createElement("a");am.className="bk-bn"+(amal?" on":"");am.id="bkAmal";am.href="/?v=amal";am.innerHTML="<i>📿</i><span>আমল</span>";old.parentNode.replaceChild(am,old)}
+if(amal&&home)home.classList.remove("on");
 if(!main||document.querySelector(".post")||path.indexOf("/p/")===0)return;
 var BN="০১২৩৪৫৬৭৮৯";function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d]})}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.2z"/></svg>';
 var q=(new URLSearchParams(location.search).get("q")||"").trim().toLowerCase();
 var single=/^\/\d{4}\/\d{2}\//.test(path);
+/* বইয়ের বাক্স (.bk) নেই এমন পোস্টই আমল */
+function isBook(b){return !!new DOMParser().parseFromString(b.c,"text/html").querySelector(".bk")}
+function amalCard(b){
+ var a=document.createElement("article");a.className="bk-card";a.setAttribute("data-t",b.t);
+ a.innerHTML='<a class="am-title" href="'+esc(b.u)+'">'+esc(b.t)+'</a><div class="am-body">'+b.c+'</div>';
+ return a}
 function card(b){
  var box=new DOMParser().parseFromString(b.c,"text/html").querySelector(".bk");if(!box)return null;
  var imgs=[].slice.call(box.querySelectorAll("img"));if(!imgs.length)return null;
@@ -75,8 +98,10 @@ function draw(list){
  var k=0;list.forEach(function(b){
   if(single&&b.u.split("?")[0].slice(-path.length)!==path)return;
   if(q&&b.t.toLowerCase().indexOf(q)<0)return;
-  var a=card(b);if(a){main.insertBefore(a,none);k++}});
- none.textContent=k?"":(q?"এই নামে কোনো বই পাওয়া যায়নি।":"শিগগিরই বই আসছে, ইনশাআল্লাহ।");none.hidden=!!k}
+  var book=isBook(b);if(!single&&book===amal)return;
+  var a=book?card(b):amalCard(b);if(a){main.insertBefore(a,none);k++}});
+ var w=amal?"আমল":"বই";none.textContent=q?"এই নামে কোনো "+w+" পাওয়া যায়নি।":"শিগগিরই "+w+" আসছে, ইনশাআল্লাহ।";none.hidden=!!k}
+if(amal&&none)none.hidden=true;
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)draw(saved)}catch(e){}
 fetch("/feeds/posts/default?alt=json&max-results=150").then(function(r){return r.json()}).then(function(j){
  var list=((j.feed&&j.feed.entry)||[]).map(function(e){var u="";(e.link||[]).forEach(function(l){if(l.rel==="alternate")u=l.href});return {t:e.title.$t,u:u,c:(e.content||e.summary||{}).$t||""}});
