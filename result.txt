@@ -1,0 +1,32 @@
+project=my-agent-514201
+== enable apis
+Operation "operations/acat.p2-5428124392-7d0616c7-7108-479f-9079-0d2d35cb98b1" finished successfully.
+== firestore db
+ERROR: (gcloud.firestore.databases.create) Resource in projects [my-agent-514201] is the subject of a conflict: Database already exists. Please use another database_id
+dbs 200 {'databases': [{'name': 'projects/my-agent-514201/databases/(default)', 'uid': '9de6d923-2f12-4535-9182-e7e710800c79', 'createTime': '2026-12-15T10:36:53.371076Z', 'updateTime': '2026-12-15T10:36:53.371076Z', 'locationId': 'asia-south1', 'type': 'FIRESTORE_NATIVE', 'concurrencyMode': 'PESSIMISTIC', 
+== rules
+200 {'name': 'projects/my-agent-514201/rulesets/0ab727a1-588a-498c-b4b0-6103348eee78', 'source': {'files': [{'content': "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/docu
+release cloud.firestore 404 {
+  "error": {
+    "code": 404,
+    "message": "Requested entity was not found.",
+    "status": "NOT_FOUND"
+  }
+}
+
+release cloud.firestore/(default) 404 {
+  "error": {
+    "code": 404,
+    "message": "Requested entity was not found.",
+    "status": "NOT_FOUND"
+  }
+}
+
+release cloud.firestore/database/(default) 404 {
+  "error": {
+    "code": 404,
+    "message": "Requested entity was not found.",
+    "status": "NOT_FOUND"
+  }
+}
+
