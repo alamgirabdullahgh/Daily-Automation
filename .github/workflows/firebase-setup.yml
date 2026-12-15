@@ -1,0 +1,63 @@
+name: Firebase setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Firebase setup via service account
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/key.json" > /dev/null 2>&1
+          P=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['project_id'])" "$RUNNER_TEMP/key.json")
+          gcloud config set project "$P" > /dev/null 2>&1
+          rm -f "$RUNNER_TEMP/key.json"
+          R="$RUNNER_TEMP/result.txt"
+          {
+            echo "project=$P"
+            echo "== enable apis"
+            gcloud services enable firebase.googleapis.com identitytoolkit.googleapis.com firestore.googleapis.com firebaserules.googleapis.com cloudresourcemanager.googleapis.com 2>&1 | tail -4
+            echo "== firestore db"
+            gcloud firestore databases create --location=asia-south1 --type=firestore-native 2>&1 | tail -3
+          } > "$R" 2>&1
+          export P R
+          python3 - <<'PY' >> "$R" 2>&1
+          import json,os,subprocess,time,urllib.request,urllib.error
+          P=os.environ['P']
+          tok=subprocess.check_output(['gcloud','auth','print-access-token']).decode().strip()
+          def call(m,u,b=None):
+              d=json.dumps(b).encode() if b is not None else None
+              r=urllib.request.Request(u,data=d,method=m,headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json','X-Goog-User-Project':P})
+              try:
+                  return 200,json.loads(urllib.request.urlopen(r).read() or b'{}')
+              except urllib.error.HTTPError as e:
+                  return e.code,e.read().decode()[:600]
+          print('== addFirebase'); s,j=call('POST',f'https://firebase.googleapis.com/v1beta1/projects/{P}:addFirebase',{}); print(s,str(j)[:300]); time.sleep(15)
+          print('== webApps list'); s,j=call('GET',f'https://firebase.googleapis.com/v1beta1/projects/{P}/webApps'); apps=j.get('apps',[]) if s==200 else []; print(s,len(apps))
+          if not apps:
+              print('== create webApp'); s,j=call('POST',f'https://firebase.googleapis.com/v1beta1/projects/{P}/webApps',{'displayName':'Daily Ruqyah'}); print(s,str(j)[:300]); time.sleep(20)
+              s,j=call('GET',f'https://firebase.googleapis.com/v1beta1/projects/{P}/webApps'); apps=j.get('apps',[]) if s==200 else []
+          if apps:
+              aid=apps[0]['appId']; s,c=call('GET',f'https://firebase.googleapis.com/v1beta1/projects/{P}/webApps/{aid}/config'); print('== web config',s); print(json.dumps(c,indent=1) if s==200 else c)
+          print('== auth init'); s,j=call('POST',f'https://identitytoolkit.googleapis.com/v2/projects/{P}/identityPlatform:initializeAuth',{}); print(s,str(j)[:300])
+          print('== email signin'); s,j=call('PATCH',f'https://identitytoolkit.googleapis.com/v2/projects/{P}/config?updateMask=signIn.email',{'signIn':{'email':{'enabled':True,'passwordRequired':True}}}); print(s,str(j)[:300])
+          rules="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{uid}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == uid;\n    }\n  }\n}\n"
+          print('== rules'); s,j=call('POST',f'https://firebaserules.googleapis.com/v1/projects/{P}/rulesets',{'source':{'files':[{'name':'firestore.rules','content':rules}]}}); print(s,str(j)[:200])
+          if s==200:
+              rn=j['name']; body={'release':{'name':f'projects/{P}/releases/cloud.firestore','rulesetName':rn}}
+              s2,j2=call('POST',f'https://firebaserules.googleapis.com/v1/projects/{P}/releases',body)
+              if s2!=200: s2,j2=call('PATCH',f'https://firebaserules.googleapis.com/v1/projects/{P}/releases/cloud.firestore',body)
+              print('release',s2,str(j2)[:200])
+          PY
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan firebase-result; git rm -rf . -q
+          cp "$R" result.txt; git add result.txt
+          git commit -q -m "firebase result"; git push -f origin firebase-result
