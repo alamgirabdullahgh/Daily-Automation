@@ -1,0 +1,41 @@
+name: Firebase rules deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Firestore rules with firebase-tools
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          P=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['project_id'])" "$RUNNER_TEMP/key.json")
+          mkdir -p "$RUNNER_TEMP/fb" && cd "$RUNNER_TEMP/fb"
+          cat > firestore.rules <<'RULES'
+          rules_version = '2';
+          service cloud.firestore {
+            match /databases/{database}/documents {
+              match /users/{uid}/{document=**} {
+                allow read, write: if request.auth != null && request.auth.uid == uid;
+              }
+            }
+          }
+          RULES
+          sed -i 's/^          //' firestore.rules
+          echo '{"firestore":{"rules":"firestore.rules"}}' > firebase.json
+          R="$RUNNER_TEMP/result.txt"
+          { npx -y firebase-tools@13 deploy --only firestore:rules --project "$P" --non-interactive 2>&1 | tail -15; } > "$R" 2>&1
+          rm -f "$RUNNER_TEMP/key.json"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan rules-result; git rm -rf . -q
+          cp "$R" result.txt; git add result.txt
+          git commit -q -m "rules result"; git push -f origin rules-result
