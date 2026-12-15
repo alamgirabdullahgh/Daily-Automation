@@ -1,0 +1,39 @@
+name: Firebase web config
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print Firebase web app config (public values only)
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/key.json" > /dev/null 2>&1
+          P=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['project_id'])" "$RUNNER_TEMP/key.json")
+          rm -f "$RUNNER_TEMP/key.json"
+          export P
+          python3 - <<'PY' > "$RUNNER_TEMP/cfg.txt" 2>&1
+          import json,os,subprocess,urllib.request,urllib.error
+          P=os.environ['P']
+          tok=subprocess.check_output(['gcloud','auth','print-access-token']).decode().strip()
+          def call(u):
+              r=urllib.request.Request(u,headers={'Authorization':'Bearer '+tok,'X-Goog-User-Project':P})
+              try: return 200,json.loads(urllib.request.urlopen(r).read() or b'{}')
+              except urllib.error.HTTPError as e: return e.code,e.read().decode()[:500]
+          s,j=call(f'https://firebase.googleapis.com/v1beta1/projects/{P}/webApps'); print('webApps',s,json.dumps(j)[:400])
+          for a in (j.get('apps',[]) if s==200 else []):
+              s2,c=call(f"https://firebase.googleapis.com/v1beta1/{a['name']}/config"); print('config',s2); print(json.dumps(c,indent=1))
+          PY
+          cat "$RUNNER_TEMP/cfg.txt"
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan firebase-config; git rm -rf . -q
+          cp "$RUNNER_TEMP/cfg.txt" config.txt; git add config.txt
+          git commit -q -m "firebase config"; git push -f origin firebase-config
