@@ -1,0 +1,53 @@
+name: AdMob create app + banner unit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create
+        env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          RT: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY' > "$RUNNER_TEMP/result.txt" 2>&1
+          import os,json,urllib.request,urllib.parse,urllib.error
+          def call(m,u,b=None,h=None):
+              r=urllib.request.Request(u,data=json.dumps(b).encode() if b is not None else None,method=m,headers=dict(h or {},**{'Content-Type':'application/json'}))
+              try:
+                  x=urllib.request.urlopen(r,timeout=60); return x.status,json.loads(x.read() or b'{}')
+              except urllib.error.HTTPError as e:
+                  return e.code,e.read().decode()[:700]
+          d=urllib.parse.urlencode({'client_id':os.environ['CID'],'client_secret':os.environ['CSEC'],'refresh_token':os.environ['RT'],'grant_type':'refresh_token'}).encode()
+          at=json.loads(urllib.request.urlopen('https://oauth2.googleapis.com/token',d).read())['access_token']
+          h={'Authorization':'Bearer '+at}
+          B='https://admob.googleapis.com/v1beta/accounts/pub-4534254536882174'
+          s,apps=call('GET',B+'/apps',None,h); print('list apps',s,json.dumps(apps)[:500])
+          app=None
+          if s==200:
+              for a in apps.get('apps',[]):
+                  if a.get('manualAppInfo',{}).get('displayName')=='PDF to OCR' or a.get('linkedAppInfo',{}).get('displayName')=='PDF to OCR': app=a
+          if not app:
+              s,app=call('POST',B+'/apps',{'platform':'ANDROID','manualAppInfo':{'displayName':'PDF to OCR'}},h); print('create app',s,json.dumps(app)[:500])
+          if isinstance(app,dict) and app.get('name'):
+              print('APP_ID',app.get('appId'),'NAME',app.get('name'))
+              s,u=call('GET',B+'/adUnits',None,h); print('list adUnits',s,json.dumps(u)[:500])
+              have=None
+              if s==200:
+                  for x in u.get('adUnits',[]):
+                      if x.get('appId')==app.get('appId') and x.get('adFormat')=='BANNER': have=x
+              if not have:
+                  s,have=call('POST',B+'/adUnits',{'appId':app['appId'],'displayName':'PDF to OCR Banner','adFormat':'BANNER','adTypes':['RICH_MEDIA','VIDEO']},h); print('create adUnit',s,json.dumps(have)[:500])
+              if isinstance(have,dict): print('BANNER_UNIT_ID',have.get('adUnitId'))
+          PY
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan admob-create-result; git rm -rf . -q
+          cp "$RUNNER_TEMP/result.txt" result.txt; git add result.txt
+          git commit -q -m "admob create"; git push -f origin admob-create-result
