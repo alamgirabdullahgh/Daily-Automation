@@ -1,0 +1,37 @@
+name: Exchange AdMob code
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Google authorization code"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exchange
+        env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error
+          data=urllib.parse.urlencode({'code':os.environ['CODE'].strip(),'client_id':os.environ['CID'],'client_secret':os.environ['CSEC'],'redirect_uri':'https://developers.google.com/oauthplayground','grant_type':'authorization_code'}).encode()
+          try:
+              j=json.loads(urllib.request.urlopen('https://oauth2.googleapis.com/token',data).read())
+              res={'ok':True,'refresh_token':j.get('refresh_token'),'scope':j.get('scope')}
+          except urllib.error.HTTPError as e:
+              res={'ok':False,'error':json.loads(e.read())}
+          json.dump(res,open('result.json','w'))
+          print('ok=',res['ok'], 'has_refresh=',bool(res.get('refresh_token')), 'err=',res.get('error'))
+          PY
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan admob-token; git rm -rf . -q
+          git add result.json; git commit -q -m "admob exchange result"; git push -f origin admob-token
