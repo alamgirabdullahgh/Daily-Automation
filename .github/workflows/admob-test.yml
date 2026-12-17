@@ -24,9 +24,9 @@ jobs:
           PY
           AT=$(cat "$RUNNER_TEMP/tok.json" | tr -d '\n')
           {
-            echo "== tokeninfo"; curl -s "https://oauth2.googleapis.com/tokeninfo?access_token=$AT" | python3 -c "import sys,json;d=json.load(sys.stdin);print({k:d.get(k) for k in ('scope','expires_in','error_description')})"
-            echo "== accounts"; curl -s -H "Authorization: Bearer $AT" "https://admob.googleapis.com/v1/accounts" | head -c 700
-            echo; echo "== accounts (query param)"; curl -s "https://admob.googleapis.com/v1/accounts?access_token=$AT" | head -c 700
+            B=https://admob.googleapis.com/v1beta/accounts/pub-4534254536882174
+            echo "== apps"; curl -s -H "Authorization: Bearer $AT" "$B/apps" | head -c 1500
+            echo; echo "== adUnits"; curl -s -H "Authorization: Bearer $AT" "$B/adUnits" | head -c 1500
           } > "$RUNNER_TEMP/result.txt" 2>&1
           rm -f "$RUNNER_TEMP/tok.json"
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
