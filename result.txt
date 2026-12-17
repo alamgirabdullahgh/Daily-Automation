@@ -1,0 +1,31 @@
+== apps
+{
+  "apps": [
+    {
+      "name": "accounts/pub-4534254536882174/apps/3275074488",
+      "appId": "ca-app-pub-4534254536882174~3275074488",
+      "platform": "ANDROID",
+      "manualAppInfo": {
+        "displayName": "PDF to OCR"
+      },
+      "appApprovalState": "ACTION_REQUIRED"
+    }
+  ]
+}
+
+== adUnits
+{
+  "adUnits": [
+    {
+      "name": "accounts/pub-4534254536882174/adUnits/3196705941",
+      "adUnitId": "ca-app-pub-4534254536882174/3196705941",
+      "appId": "ca-app-pub-4534254536882174~3275074488",
+      "displayName": "PDF to OCR Banner",
+      "adFormat": "BANNER",
+      "adTypes": [
+        "RICH_MEDIA",
+        "VIDEO"
+      ]
+    }
+  ]
+}
