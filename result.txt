@@ -1,0 +1,2 @@
+list apps 200 {}
+create app 403 "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The caller does not have permission\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
