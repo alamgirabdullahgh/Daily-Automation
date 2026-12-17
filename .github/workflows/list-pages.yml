@@ -1,0 +1,41 @@
+name: List Blogger pages
+
+# শুধু পড়ে: একটি ব্লগের পেজগুলোর শিরোনাম ও লিংক pages-list ব্রাঞ্চে লেখে। কিছু বদলায় না, সিক্রেট ছাপে না।
+on:
+  workflow_dispatch:
+    inputs:
+      blog_id: {required: true}
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: token-result
+          path: tr
+      - env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOG: ${{ inputs.blog_id }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          e=os.environ
+          def call(u,d=None,h={}):
+              with urllib.request.urlopen(urllib.request.Request(u,data=d,headers=h),timeout=60) as r: return json.loads(r.read())
+          rt=json.load(open('tr/result.json'))['refresh_token']
+          t=call('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'client_id':e['CID'],'client_secret':e['CSEC'],'refresh_token':rt,'grant_type':'refresh_token'}).encode())['access_token']
+          r=call(f"https://www.googleapis.com/blogger/v3/blogs/{e['BLOG']}/pages?fetchBodies=false&status=live&status=draft",h={'Authorization':'Bearer '+t})
+          json.dump([{'title':p.get('title'),'url':p.get('url'),'status':p.get('status')} for p in r.get('items',[])],open('pages.json','w'),ensure_ascii=False,indent=1)
+          PY
+      - run: |
+          mkdir out && cp pages.json out/ && cd out
+          git init -q -b pages-list
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add pages.json; git commit -q -m "pages list"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -f origin pages-list
