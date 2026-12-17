@@ -1,0 +1,51 @@
+name: AdMob API setup + allow link
+
+# AdMob API চালু করে (সার্ভিস অ্যাকাউন্ট দিয়ে) এবং Allow-লিংক বানায়।
+# কোনো সিক্রেটের মান ছাপা বা কমিট হয় না। Client ID লিংকেই থাকে, গোপন নয়।
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable AdMob API and build link
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+        run: |
+          printf '%s' "$GCP_SA_KEY" > "$RUNNER_TEMP/key.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/key.json" > /dev/null 2>&1
+          P=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['project_id'])" "$RUNNER_TEMP/key.json")
+          gcloud config set project "$P" > /dev/null 2>&1
+          rm -f "$RUNNER_TEMP/key.json"
+          R="$RUNNER_TEMP/result.txt"
+          {
+            echo "sa_project=$P"
+            echo "sa_project_number=$(gcloud projects describe "$P" --format='value(projectNumber)' 2>&1 | tail -1)"
+            echo "client_id_project_number=${CID%%-*}"
+            echo "== enable admob api"
+            gcloud services enable admob.googleapis.com 2>&1 | tail -4
+            echo "== admob enabled?"
+            gcloud services list --enabled --filter="config.name=admob.googleapis.com" --format="value(config.name)" 2>&1 | tail -2
+          } > "$R" 2>&1
+          python3 - <<'PY'
+          import os, urllib.parse
+          q = urllib.parse.urlencode({
+              "client_id": os.environ["CID"].strip(),
+              "redirect_uri": "https://developers.google.com/oauthplayground",
+              "response_type": "code",
+              "scope": "https://www.googleapis.com/auth/admob.readonly https://www.googleapis.com/auth/admob.report https://www.googleapis.com/auth/admob.monetization",
+              "access_type": "offline",
+              "prompt": "consent",
+              "login_hint": "alamgirabdullahmail@gmail.com"})
+          open(os.environ["RUNNER_TEMP"] + "/link.txt", "w").write("https://accounts.google.com/o/oauth2/v2/auth?" + q + "\n")
+          PY
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan admob-link; git rm -rf . -q
+          cp "$R" result.txt; cp "$RUNNER_TEMP/link.txt" link.txt
+          git add result.txt link.txt; git commit -q -m "admob setup result"; git push -f origin admob-link
