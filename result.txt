@@ -1,0 +1,7 @@
+sa_project=my-agent-514201
+sa_project_number=5428124392
+client_id_project_number=5428124392
+== enable admob api
+Operation "operations/acat.p2-5428124392-544e895d-6739-451e-aaf3-3bfaa8296850" finished successfully.
+== admob enabled?
+admob.googleapis.com
