@@ -17,6 +17,7 @@ jobs:
           NOORFASHIONKNITWEAR_EL: ${{ secrets.NOORFASHIONKNITWEAR_EL }}
           NOORFASHIONKNITWEARMAIL_EL: ${{ secrets.NOORFASHIONKNITWEARMAIL_EL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CARTESIA: ${{ secrets.CARTESIA }}
         run: python3 dua-bd/gen.py || echo "gen failed" >> dua-bd/result.txt
       - if: always()
         run: |

@@ -20,14 +20,14 @@ def req(method, url, key, body=None, binary=False):
 TEXT = "[angry][shouting] এই শরীরে থাকা জিন ও মানুষের বদ নজরের গিঁটগুলো, খাদেম জিন সহ জ্বালিয়ে পুড়িয়ে ছাই বানিয়ে দাও আল্লাহ!"
 TEXT2 = "এই শরীরে থাকা জিন ও মানুষের বদ নজরের গিঁটগুলো, খাদেম জিন সহ জ্বালিয়ে পুড়িয়ে ছাই বানিয়ে দাও আল্লাহ!"
 for kn, key in keys:
-    code, d = req('GET', 'https://api.elevenlabs.io/v1/user/subscription', key)
-    if code != 200: P(kn, 'subscription', code, d if code else d); continue
-    left = d.get('character_limit',0)-d.get('character_count',0)
-    P(kn, 'tier', d.get('tier'), 'বাকি ক্রেডিট', left)
-    if left < 600: continue
+    P('কী', kn)
     q = urllib.parse.urlencode({'language':'bn','gender':'male','page_size':50,'sort':'usage_character_count_7d'})
     code, d = req('GET', 'https://api.elevenlabs.io/v1/shared-voices?'+q, key)
-    if code != 200: P('shared-voices', code, d); continue
+    if code != 200:
+        P('shared-voices', code, d)
+        c2, d2 = req('GET','https://api.elevenlabs.io/v1/voices', key)
+        P('my voices', c2, (d2 if c2!=200 else [(v.get('name'),v.get('voice_id'),v.get('category')) for v in d2.get('voices',[])][:30]))
+        continue
     vs = d.get('voices', [])
     P('বাংলা পুরুষ কণ্ঠ পাওয়া গেছে:', len(vs))
     bd = [v for v in vs if 'bd' in (v.get('locale') or '').lower() or 'bangladesh' in (v.get('accent') or '').lower() or 'bangladesh' in (v.get('description') or '').lower()]
@@ -48,4 +48,17 @@ for kn, key in keys:
                 fn = f"dua-bd/dua_{made+1}_{''.join(ch for ch in v['name'] if ch.isalnum())[:15]}_{label}.mp3"
                 open(fn,'wb').write(a); made += 1
     if made: break
+ck = os.environ.get('CARTESIA','').strip()
+if ck:
+    keys.append(('CARTESIA', ck))
+    try:
+        r = urllib.request.Request('https://api.cartesia.ai/voices?language=bn&limit=50', headers={'X-API-Key': ck, 'Cartesia-Version':'2025-04-16'})
+        j = json.loads(urllib.request.urlopen(r, timeout=60).read())
+        items = j.get('data', j) if isinstance(j, dict) else j
+        P('Cartesia বাংলা কণ্ঠ:', len(items))
+        for v in items[:20]: P(' -', v.get('name'), v.get('id'), v.get('gender'), v.get('language'), (v.get('description') or '')[:80])
+    except urllib.error.HTTPError as e:
+        P('Cartesia', e.code, e.read()[:200].decode('utf8','ignore'))
+    except Exception as e:
+        P('Cartesia', str(e)[:200])
 P('সফল ফাইল', len(os.listdir('dua-bd')))
