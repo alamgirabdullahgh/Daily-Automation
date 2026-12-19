@@ -1,0 +1,21 @@
+name: Dua audio BD add+tts
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          K: ${{ secrets.ALAMGIRABDULLAHOFFICIAL_EL }}
+        run: python3 dua-bd3/gen.py || echo "gen failed" >> dua-bd3/result.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add dua-bd3
+          git commit -m "দোয়া অডিও: বাংলাদেশি কণ্ঠ" || true
+          git pull --rebase -q || true
+          git push
