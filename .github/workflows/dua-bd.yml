@@ -1,0 +1,28 @@
+name: Dua audio BD voice
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ALAMGIRABDULLAHOFFICIAL_EL: ${{ secrets.ALAMGIRABDULLAHOFFICIAL_EL }}
+          RAQIALAMGIRABDULLAH_EL: ${{ secrets.RAQIALAMGIRABDULLAH_EL }}
+          RUQYAHMEDICALCENTER_EL: ${{ secrets.RUQYAHMEDICALCENTER_EL }}
+          TALABAH2022_EL: ${{ secrets.TALABAH2022_EL }}
+          ABRAR2001FAHAD_EL: ${{ secrets.ABRAR2001FAHAD_EL }}
+          NOORFASHIONKNITWEAR_EL: ${{ secrets.NOORFASHIONKNITWEAR_EL }}
+          NOORFASHIONKNITWEARMAIL_EL: ${{ secrets.NOORFASHIONKNITWEARMAIL_EL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 dua-bd/gen.py || echo "gen failed" >> dua-bd/result.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add dua-bd
+          git commit -m "দোয়া অডিও: বাংলাদেশি কণ্ঠ" || true
+          git pull --rebase -q || true
+          git push
