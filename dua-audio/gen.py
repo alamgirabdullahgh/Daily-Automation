@@ -10,8 +10,8 @@ def print(*a, **k):
 TEXT = "এই শরীরে থাকা জিন ও মানুষের বদ নজরের গিঁটগুলো খাদেম জিন সহ জ্বালিয়ে পুড়িয়ে ছাই বানিয়ে দাও আল্লাহ।"
 TEXT_PAUSE = "এই শরীরে থাকা জিন ও মানুষের বদ নজরের গিঁটগুলো... খাদেম জিন সহ... জ্বালিয়ে, পুড়িয়ে... ছাই বানিয়ে দাও, আল্লাহ!"
 
-keys = [os.environ.get(n, "") for n in
-        ["ELEVENLABS_API_KEY", "ELEVENLABS_API_KEY_2", "ELEVENLABS_API_KEY_3", "ELEVENLABS_API_KEY_4"]]
+NAMES = ['ELEVENLABS_API_KEY', 'ELEVENLABS_API_KEY_2', 'ELEVENLABS_API_KEY_3', 'ELEVENLABS_API_KEY_4', 'ALAMGIRABDULLAHOFFICIAL_EL', 'RAQIALAMGIRABDULLAH_EL', 'RUQYAHMEDICALCENTER_EL', 'TALABAH2022_EL', 'ABRAR2001FAHAD_EL', 'NOORFASHIONKNITWEAR_EL', 'NOORFASHIONKNITWEARMAIL_EL']
+keys = [os.environ.get(n, "") for n in NAMES]
 keys = [k.strip() for k in keys if k.strip()]
 print("কী সংখ্যা:", len(keys))
 

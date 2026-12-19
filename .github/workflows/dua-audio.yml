@@ -13,6 +13,13 @@ jobs:
           ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
           ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
           ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+          ALAMGIRABDULLAHOFFICIAL_EL: ${{ secrets.ALAMGIRABDULLAHOFFICIAL_EL }}
+          RAQIALAMGIRABDULLAH_EL: ${{ secrets.RAQIALAMGIRABDULLAH_EL }}
+          RUQYAHMEDICALCENTER_EL: ${{ secrets.RUQYAHMEDICALCENTER_EL }}
+          TALABAH2022_EL: ${{ secrets.TALABAH2022_EL }}
+          ABRAR2001FAHAD_EL: ${{ secrets.ABRAR2001FAHAD_EL }}
+          NOORFASHIONKNITWEAR_EL: ${{ secrets.NOORFASHIONKNITWEAR_EL }}
+          NOORFASHIONKNITWEARMAIL_EL: ${{ secrets.NOORFASHIONKNITWEARMAIL_EL }}
         run: python3 dua-audio/gen.py || echo "gen failed" >> dua-audio/result.txt
       - if: always()
         uses: actions/upload-artifact@v4
