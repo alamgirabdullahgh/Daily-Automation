@@ -1,0 +1,18 @@
+== কী RAQIALAMGIRABDULLAH_EL
+ add Huzaifa 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voices_write to execute this operation.
+ tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription t
+== কী RUQYAHMEDICALCENTER_EL
+ add Huzaifa 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voices_write to execute this operation.
+ tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription t
+== কী TALABAH2022_EL
+ add Huzaifa 200 
+ tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription t
+== কী ABRAR2001FAHAD_EL
+ add Huzaifa 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voices_write to execute this operation.
+ tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription t
+== কী NOORFASHIONKNITWEAR_EL
+ add Huzaifa 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voices_write to execute this operation.
+ tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription t
+== কী NOORFASHIONKNITWEARMAIL_EL
+ add Huzaifa 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voices_write to execute this operation.
+ tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription t
