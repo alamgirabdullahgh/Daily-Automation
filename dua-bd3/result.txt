@@ -1,2 +1,4 @@
-add Huzaifa 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voices_write to execute this operation.","status":"missing_permissions","request_id":"ebfe1d27ac18bdf94c0bd9f0f1d7fc03"}}
-থামলাম: অনুমতি/প্ল্যান সমস্যা
+add Huzaifa 200 
+tts Huzaifa 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription to use this voice.","status":"payment_required","request_id":"07f2aafff8117dfa70a7bfd7e6c35fe9"}}
+add Ahasan 200 
+tts Ahasan 402 {"detail":{"type":"payment_required","code":"paid_plan_required","message":"Free users cannot use library voices via the API. Please upgrade your subscription to use this voice.","status":"payment_required","request_id":"d431444be1b3803045976a1e5be9dba2"}}
