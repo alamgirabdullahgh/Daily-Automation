@@ -13,14 +13,16 @@ jobs:
           ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
           ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
           ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
-        run: python3 dua-audio/gen.py
-      - uses: actions/upload-artifact@v4
+        run: python3 dua-audio/gen.py || echo "gen failed" >> dua-audio/result.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: dua-audio
           path: dua-audio/*.mp3
-      - run: |
+      - if: always()
+        run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add dua-audio/*.mp3
+          git add dua-audio
           git commit -m "দোয়ার অডিও (ElevenLabs)" || true
           git push

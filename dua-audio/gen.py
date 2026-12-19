@@ -1,4 +1,11 @@
 import os, sys, json, urllib.request, urllib.error
+import builtins
+_log=open("dua-audio/result.txt","w")
+_p=builtins.print
+def print(*a, **k):
+    _p(*a, **k)
+    _p(*a, file=_log, flush=True)
+
 
 TEXT = "এই শরীরে থাকা জিন ও মানুষের বদ নজরের গিঁটগুলো খাদেম জিন সহ জ্বালিয়ে পুড়িয়ে ছাই বানিয়ে দাও আল্লাহ।"
 TEXT_PAUSE = "এই শরীরে থাকা জিন ও মানুষের বদ নজরের গিঁটগুলো... খাদেম জিন সহ... জ্বালিয়ে, পুড়িয়ে... ছাই বানিয়ে দাও, আল্লাহ!"
