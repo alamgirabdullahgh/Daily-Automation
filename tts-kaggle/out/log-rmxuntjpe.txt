@@ -1,0 +1,38 @@
+[{"stream_name":"stdout","time":18.98820353,"data":"জমা-রাখা প্যাকেজ ও মডেল থেকে 18s\n"}
+,{"stream_name":"stderr","time":63.338230135,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":63.338280356,"data":"  m = re.match('([su]([0-9]{1,2})p?) \\(([0-9]{1,2}) bit\\)$', token)\n"}
+,{"stream_name":"stderr","time":63.338287831,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":63.338293222,"data":"  m2 = re.match('([su]([0-9]{1,2})p?)( \\(default\\))?$', token)\n"}
+,{"stream_name":"stderr","time":63.338447765,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":63.338459595,"data":"  elif re.match('(flt)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":63.338464942,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":63.338470189,"data":"  elif re.match('(dbl)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stdout","time":63.612803785,"data":"device: cuda | parts: 1 62s\n"}
+,{"stream_name":"stdout","time":63.648139888,"data":"জমা-রাখা মডেল পাওয়া যায়নি, অনলাইনে নামাচ্ছি: LocalEntryNotFoundError(\"Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been \n"}
+,{"stream_name":"stdout","time":63.64817143,"data":"hf: /kaggle/working/hf ['hub', 'xet'] ['.agent_harnesses.json']\n"}
+,{"stream_name":"stdout","time":63.648304739,"data":"hf: /kaggle/working/hf/hub ['models--k2-fsa--OmniVoice', '.locks', 'blobs'] ['CACHEDIR.TAG']\n"}
+,{"stream_name":"stdout","time":63.648327692,"data":"hf: /kaggle/working/hf/hub/models--k2-fsa--OmniVoice ['refs', 'blobs', 'trees'] []\n"}
+,{"stream_name":"stdout","time":63.648414492,"data":"hf: /kaggle/working/hf/hub/models--k2-fsa--OmniVoice/refs [] ['main']\n"}
+,{"stream_name":"stdout","time":63.648468407,"data":"hf: /kaggle/working/hf/hub/models--k2-fsa--OmniVoice/blobs [] ['aa7431e986f9e13157c60e04be8f52501b718254', '01be9b307daa2d425f7c168c9fb145a286e0afb4', 'a7fb6f8558cce2a23d4cbb186a4a740bd2d9d481', 'd34ff79ef4f3c48658aa47044df30a88607ee304', '52373fe24473b1aa44333d318f578ae6bf04b49b']\n"}
+,{"stream_name":"stdout","time":63.648573697,"data":"hf: /kaggle/working/hf/hub/models--k2-fsa--OmniVoice/trees [] ['3fc979d1cd72492cd679c5ac2611e0d7ac047ba1.json']\n"}
+,{"stream_name":"stdout","time":63.648583234,"data":"hf: /kaggle/working/hf/hub/.locks ['models--k2-fsa--OmniVoice'] []\n"}
+,{"stream_name":"stdout","time":63.648688008,"data":"hf: /kaggle/working/hf/hub/.locks/models--k2-fsa--OmniVoice [] ['d34ff79ef4f3c48658aa47044df30a88607ee304.lock', 'a6344aac8c09253b3b630fb776ae94478aa0275b.lock', 'dd518e816a5c4c8eba90820bb7efa49ceafbe223.lock', 'a7fb6f8558cce2a23d4cbb186a4a740bd2d9d481.lock', '408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1.lock']\n"}
+,{"stream_name":"stdout","time":63.648732369,"data":"hf: /kaggle/working/hf/hub/blobs ['21', '82', 'de'] ['.huggingface-shared-blobs']\n"}
+,{"stream_name":"stdout","time":63.648844274,"data":"hf: /kaggle/working/hf/hub/blobs/21 [] ['2137d5b8f66ac966ed86b4d97d70b92ee1ecf93a1f8321bede4f20da41d6bb6b.lock', '2137d5b8f66ac966ed86b4d97d70b92ee1ecf93a1f8321bede4f20da41d6bb6b', '2137d5b8f66ac966ed86b4d97d70b92ee1ecf93a1f8321bede4f20da41d6bb6b.refs']\n"}
+,{"stream_name":"stdout","time":63.6488965,"data":"hf: /kaggle/working/hf/hub/blobs/82 [] ['821a4e279e972ee3f328f6ce63e2fd738651317f61cbf8918f8342b38ac66502.lock', '821a4e279e972ee3f328f6ce63e2fd738651317f61cbf8918f8342b38ac66502', '821a4e279e972ee3f328f6ce63e2fd738651317f61cbf8918f8342b38ac66502.refs']\n"}
+,{"stream_name":"stdout","time":63.648946905,"data":"hf: /kaggle/working/hf/hub/blobs/de [] ['de958080b31f91278c16378b08dcbb8191321719065a32399b5e5ec663a790ec.lock', 'de958080b31f91278c16378b08dcbb8191321719065a32399b5e5ec663a790ec', 'de958080b31f91278c16378b08dcbb8191321719065a32399b5e5ec663a790ec.refs']\n"}
+,{"stream_name":"stdout","time":63.648984246,"data":"hf: /kaggle/working/hf/xet ['logs'] []\n"}
+,{"stream_name":"stdout","time":63.649049749,"data":"hf: /kaggle/working/hf/xet/logs [] ['xet_20261213T162135575+0000_7.log']\n"}
+,{"stream_name":"stderr","time":64.15511776,"data":"\rFetching 13 files:   0%|          | 0/13 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":64.435343834,"data":"\rFetching 13 files:   8%|▊         | 1/13 [00:00\u003c00:02,  4.15it/s]\rFetching 13 files:  85%|████████▍ | 11/13 [00:00\u003c00:00, 26.82it/s]\rFetching 13 files: 100%|██████████| 13/13 [00:00\u003c00:00, 25.31it/s]\n"}
+,{"stream_name":"stderr","time":65.683343162,"data":"\rLoading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\rLoading weights:  21%|██▏       | 67/313 [00:00\u003c00:00, 667.65it/s]\rLoading weights:  43%|████▎     | 134/313 [00:00\u003c00:00, 654.32it/s]\rLoading weights:  64%|██████▍   | 200/313 [00:00\u003c00:00, 652.70it/s]\rLoading weights:  85%|████████▍ | 266/313 [00:00\u003c00:00, 650.44it/s]\rLoading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 654.15it/s]\n"}
+,{"stream_name":"stderr","time":67.199152063,"data":"\rLoading weights:   0%|          | 0/527 [00:00\u003c?, ?it/s]\rLoading weights:  37%|███▋      | 196/527 [00:00\u003c00:00, 1904.57it/s]\rLoading weights:  73%|███████▎  | 387/527 [00:00\u003c00:00, 1535.23it/s]\rLoading weights: 100%|██████████| 527/527 [00:00\u003c00:00, 1537.93it/s]\n"}
+,{"stream_name":"stdout","time":79.299128167,"data":"1/1 1.3s audio in 12.0s\n"}
+,{"stream_name":"stdout","time":80.310608303,"data":"DONE\n"}
+,{"stream_name":"stderr","time":89.577816125,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":89.577854159,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":89.806869739,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":89.806906561,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":90.608493505,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":91.669496508,"data":"[NbConvertApp] Writing 400901 bytes to __results__.html\n"}
+]
