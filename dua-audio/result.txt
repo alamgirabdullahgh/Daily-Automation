@@ -1,0 +1,7 @@
+কী সংখ্যা: 4
+brian/v3_angry কী#1: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 10000. You have 0 credits remaining, while 120 credits are required for this request.","status":"quota_exceeded","request_id":"93aef70d19303849f5e4b72292a2cf55"}}
+brian/v3_angry কী#2: HTTP 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"9bb5f2c129549b280418f490ef6c6757"}}
+brian/v3_angry কী#3: HTTP 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"a1ddb807eac90196130083811270fc47"}}
+brian/v3_angry কী#4: HTTP 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"c1654e899f1d2239934ebb2e3904f2ea"}}
+সফল ফাইল: 0
+gen failed
