@@ -1,0 +1,95 @@
+ElevenLabs বাংলা কণ্ঠ: 92
+   male Subhajit - Grounded Bengali Storyteller j5PhP1QJv2DvlhRv3mEv 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None pleasant True
+   male Valf - Natural Bengali Story Narrator 713Bv3p3NNV0DJn7YgBo b1d39986379bee9e614002b8e2119221ca35b144c16610a8dc8ebbfe932f1a2c standard None professional True
+   male Ashwat - Calm, Pleasant Storyteller 1JOQMQINvsOLiEu2pZFd 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None pleasant True
+   male Rakib - Deep, Authoritative VizHiwkPO7hXc967v4tE ceda6433f8de4fda9d32412397830f3c51934c7e5731464d5bfd126e6da1620f standard None deep True
+   male Rahat - Narrator 2jEx4hVYePE2ZcBrZfqj 47fe96bc163adcdaef37a5395d38cd76836057f256be6fec9dee96e8dd48e29f standard None confident True
+BD male Sabbir - Natural Bengali Narrator 7PQ3ZU3VrV7ztRHM5ME7 776dfdd5d2599597b64a8701213d9543883849eac77fd97ff8b3ae795ac13cb7 standard None calm True
+   female Arfa - Sweet Love Story Narrator 5WbDBNLwAg4h26Km0GgQ 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None calm True
+BD male Shadhin Bangla - Natural, Warm OHhJ32z5ulznaiTfV1cI 240c7f196db15c68d069a2c80f637bd1ee61084c20b4391f193749384a8d00c8 standard None casual True
+BD male Huzaifa - Energetic Bangla Ads weckp3he1bDk1N4Oy6I0 216c4132a8b15df702d98faeaaedeb88103a7da08da77ba3ee82c73e7e28b77b standard None confident True
+   male Dipankar - Natural, Calm Conversations GuSivqtqi1qfWxEuGhqa 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None pleasant True
+   male Rayhan - Engaging & Excitement vvOYlSJHf8lTWIG4tDNP e7e55372c78d8dd908566b48e8160e25eda2b17e43c424414f24092bfb613425 standard None excited True
+   female Swati S - Pleasant Engaging Creator nUarI71Lei0IFt1ybDm1 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None pleasant True
+BD male Biju S - Causal Interactive Bengali Gossip Friend FhOnCtjmaAIRIS1Dg2bk 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None casual True
+BD male Mehedi - Calm Bangla Narrator DILxRymqpFvk807E7A8C 31399cbe2c75b8e2aff2320b2fa260a18de94bb38e5936e03e16e0ce15e5505f standard None calm True
+   male Binod - Energetic Bengali Social Media iuABfyf7pRoBzuPqzUCt 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None excited True
+   female Parnita - Natural Bengali Gossip Girl 75CHIF904aWz6uq77J3P 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None casual True
+   female Israt - Female Bangla Storyteller bAflOx3qWJ0dSskWpOUH 203c2cbdc3bb239168231ff13855315d1a62d1e4013a0be249af977a46068cd8 standard None calm True
+   male Syed - Natural & Calm Bengali Narration fCckJmWQH9jeEmbAYpxv 633c9f972352a9d66bc5a7dfe27d6dd31196a0998d61dc1b626d5d607d28e630 standard None professional True
+   male Hamim - Deep, Mature & Calm Bengali C92GsxyhucCHBTTFO3p6 6c29dc98368a2dbc4be3ba54f7eb17f6e1d49bb313fb3e5a48fa6fb15bc0e2ef standard None professional True
+   male Asadullah - Clear, Natural M1KiKiMnzMhC9Ud1juCH 06d3e3d297dcc32f75c33d6996f343f9f8a22420149833843598d2fc9a2be7a0 standard None neutral True
+BD male Aslam Hasib - Warm, Trust & Professional eM84FpDatw6DWP4RF1iB 29ce8e93982e9bb880cd0b7e9a1b9a08c1ac21292ed3e4e4787b8567e19f3811 standard None calm True
+   male Rakin - Warm 442PQXkjezzt1oLLSQvp f81a1fefbf96d1700be84673936f598ed47ca1b9afa9822fa33fff26151bce5c standard None calm True
+   male Deb - Dark Suspense Bengali Narrator UVvx1ZKtcJQTxfaKdh06 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None serious True
+BD male Safayet - Formal AyRPttdqoCVGu6Ae3lPx dac6516f7d4328b14a7dbefa1f6c96b2e9104c115cbe7b252f31690cb661345b standard None formal True
+   female Swati S - Young Sweet Bengali female q4yUdydpWxqfmkQH7gK7 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None calm True
+   male Mahtab Sayem - Upbeat 43eZeUNnv7baPqgMdKGX 9a4b0095a50393c0b9837da5fd6c894187fd5e1a5e247b87bb1380d6c579ca1b standard None upbeat True
+BD male Tarikur Rahman - Clear, Slightly nasal 5QAN7gENd9yBd9RhMZSW 5a406beaaafa1784f4b2a1f665848ed8aeff82ed722727bea23f497d934e5a80 standard None casual True
+   female Rimjhim - Natural, Relatable Friend 8e81Dm4CldjBZSlArGoT 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None pleasant True
+   female Niharika - Energetic Bengali Creator 70QpbCWFDvTpWo8ZKOUb 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None upbeat True
+   male Fahad Mir - Casual d532cgnzlrx7AWL3CD9i 4d4b49e22f0b456c9be3d468cf3e2a863d828361552e4e68c470db28925d0c84 standard None neutral True
+   male Sharaav - Mysterious Suspense Narrator YyFoWJwI20bOlOPfwy6X 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None modulated True
+BD male Nawwab - The Narrator in Bangla LpSiqa4DrVKsRgDvmfnZ bba411c3dd34b9d0562d3afdf1488e8758ef0ca38ef936738ec84f8a2460c251 standard None professional True
+   male Binod - Gripping Suspenseful Narrator gIJuHEbFZ6EsBdVLwJSr f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None serious True
+   male Deb - Motivational, Calm Creator 3ja4A4YiVrDCSScO6rfp 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None calm True
+   male Maksud Bangla - Informative 6551pRDYAi5ZzvTYlIp6 9546519d2556d3039418f1b1524467fd238afaf93ddb646685ad627fbc893f89 standard None casual False
+BD male Shishir - Bangla GmBwl1Pxt8ynrROEPhBB 9e7acf06f86392fcc3f5c4bb5d5c414a6799d0835dc2efd40c74f90647c2faf2 standard None casual True
+   female Girija - Captivating, Dramatic Narrator 3DF5lO2rtqNp6A9emuj0 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None pleasant True
+BD male Kupjoler Manush - Rural Desi Storyteller pQGRPxzOWSYYd5hldquE 9d33816e254e791d67c0dc70849e11cdee3d3c91ddecda7fe4ad3bbc9f9e9b9b standard None casual True
+   female Madhusmita - Sweet Conversational Friend VixjjTLMa0rgjbAS8LTX 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None pleasant True
+BD male Tanvir - Bangla Storyteller bfMUJiA14KTxVfym025s 4c922c50dbfa5212e82188c5d9d6c083d85886340809aa6bd29aa5994da85aa5 standard None calm True
+   female Niharika - Sweet, Fun & Friendly vWju0yMKPn1ekbYm8GIc f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+   male Shreyash - Calm Bengali Conversational 3vl8X3o2mxL44uBIHGkS 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None calm True
+   female Indrani K - Energetic & Animated N6PAsaEqAXM8EIxJn9g3 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6 standard None excited True
+   female Antorjoyi - Literary Bangla Narrator bryAGjUvyuKznXufUdjk 142a36477609fd9499ab29e8b806417584e58f32f80b35d264d7d198d6dd6b08 standard None calm True
+   female Mahika M - Natural Bengali Conversation 8U6QQz51HQvOsmbnTJ3D 7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6  None upbeat True
+   male Shakil - Story Reading yBaXvGi8AgNwOlM8apDk 702b3d497db2ba9aff9e868232102518c80d2e6ec3fda0299dab4460aa56822d standard None calm True
+   female Palak M - Expressive UGC Influencer TMEKx8dp8tMyjFHMU2YO f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+BD male Ahasan - Bangla Storyteller & Narrator vk91MhJE73Z3oZlv7LCD a62b1612058de6622d6d68654b5ca6df537a780854cf15698bd71affa2ca4289 standard None confident True
+BD male Amit G - Warm Bengali Storyteller FIeFEopaBPPwhAdWj1uP d71be0102e66bbb48db6f036366f36c5f6ff97850ad12a07037911d079803bc2 standard None calm True
+   male Subhajit - Energetic Reels Creator PJpsGDnMA4U84cojJkyh f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+   male Riddo - All Purpose Bengali  Pealfz5lzZgnSsq0oIpZ a5439a6e18a735a214b85a0ab6584e62c7c3afe9a2d5ddc56603d880a5b2c549 standard None calm True
+   male Mahmudul Hasan - Narration LQbNHzK4e7sRARHX8PTb efdc2bf247981031252d08a430465d8e10347582e7d4ee919609c50cf330465a standard None relaxed True
+BD female Snigdha - Warm, Soft qnyWNS4pVQMSNsNO73mH e0777131c1f7768b7f923ae27ae77acc72e28b05347c62f965cfb1475ea24af2 standard None calm True
+   female Bhumi G - Joyful, Interactive Creator R2uhvdwof9yeSKHWh3sX f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+   male Sakib - Smart Online Class Teacher 9w1bihCGzcR349CVSwW2 174999448e552361c094d205a7acc90f8107a934041ffb096c15d7789d1aa024 standard None crisp True
+   female Liza - Energetic Host pDooiQ9wKIe8k6NdwYPz 696cc3aa1ddaf92db6dcba781ba73e9c89ab11a58dd91a1bf43457ca1e4ac982 standard None upbeat True
+   male Imran - Bangla Travel Vlogger DjVXuXK8M1FWUtAPgaDf ac1895dfc98c780e4e4f2704bedf829324e5f022aa3431ea198060eb131b5ea1 standard None calm True
+   male Jafor - Chill MNuISDUw2Kqij2hI0QHV 52a4bc35a0cbd86d896be58d8a283459c6052d1492229546835887b11ac55e4a standard None classy False
+   female Rojoni - Bengali Storyteller zUJLnjPDsuwAOkLFqZLP b9ede6c4263b7fb131db018d472ff4392c79bc784f8d7af65dee10c2c35f35d1 standard None crisp True
+    Muzahidul Islam - Calm & Friendly CoJgCPENhMfy6ljUK7tq ecdb27b944d864d57d4f5b81152c15788af78b44f89e8d484da94599154fd385 standard None calm True
+   male Asif Rau - Natural & Expressive fSHtXJD3OMxpXRArPcoW b481a9510237fa794607cb9fb45426d03e2f62c8965beffcba18cba7e850a180 standard None casual True
+   male Jahangir - Informative s8kZ8agaY9rfX6N6aQtO beeb2bc0c45c7d3b0462a9a94a5044b0bd223a5058876d1d01c8295805c4a591 standard None wise True
+BD male Razzak - Casual 50KSbSdmSbR3dtUvrfHJ 94fdba896821892a71d67bdd665de13a863423f6d02d5a3218301b4bfdd16736 standard None casual True
+   male Dhrubo - Clam & Friendly zWUZkhydcumZrgSKghm5 ba7a7b3f4e8d7338a2e3754494b1314786e5b0816e2f1c60274425d01d1d4bc2 standard None confident True
+   male Antik - Storytelling LnNQPgN3n2iDq8hwiJiv 8d09174add3ebe37d7936fb699dcfb5643528dcf1c9a464d19411ba0db83d116 standard None calm False
+   male Mazed Talukdar - Calm oaRPRCwF6IVkimT1QKpn 0a5aed814f78caba95abaa869f33392fe458cb8972f1884a2f3d531bf08567e4 standard None calm False
+   female Alisha - Sweet, Lively & Engaging Reels VJcRsRMGxLLZ6ZW2111q f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None cute True
+   male Subha - Deep, Warm KHwpFMvW5hzcb7X8JCPu 069339175d296366dc18cd16643c2d1fe3f686cd856b4907e0f9d0d0288a809e standard None crisp True
+   male Shariful - Casual xi6A9YWXmGc3yDK4kXS9 616090dea7b1adba45ddaa0fe1fec24090a22253cab1128ebb27d499c028e408 standard None casual False
+   female Swati S - Reels & Engaging Live Streams ozgcXUdLRrD4G8dqwtnH f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+   male Amaresh Kumar - Clear, Warm 0zPq3gNzRIaZuvHlblph 4d34278010498755b9f9927831eabd080742cd210293870e38cefd575b4d1b12 standard None professional False
+   female Tarini - Expressive Lifestyle Influencer X6OHwH8jc33a0rtp18ly f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+   male Suman - Bengali Narrator ChjqFnigHsFEFAS0aK1F c6118629dfe189885611c9875aa3da6f5a19b3acf0ea29b71a9742cd2d61b935 standard None confident False
+   male Towhidul - Narrator uzKg9QGzIsqjJiqLrni8 69d473a9d583bac4e3c13515f45bac3a55544c184a7504c152a27a352581db42 standard None neutral False
+   male Shuvo - Casual X8Vb8qjq88QFXex5NsLB e7ac1322e51ca8af0ab10ab1d0b78dd538def12908ffc32a725907d01f018d4e standard None calm False
+   female Rimjhim - Upbeat, Energetic Influencer BQWJLh1bjOAfFvCsxirS f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51 standard None upbeat True
+   female Soniya - Warm, Friendly Bangla cGXLo2HkSQrNgdmatXEq 4488f0ea8fb2cfc23de50a9c37409b686ddbe46aba82805b90b94fbbb8021915 standard None confident False
+BD male Dhaka - Calm, Natural Y0DTMFMqjPiMkJOpZ7Rq ceb6f2cf5146f83ab80ce56dd89c9b5a632f7b6463980cd93865881df0eb7b9a standard None professional False
+   male Afsar - Narrator & Presentor R5iTDqj0a4wU6k0Cx2mb 5fad0d838ebc886efd992719bbb9b8f6096f7c5c827a00b5e83a46f48397087b standard None professional False
+   male Reduan Ahmed - Calm 3A9JTZ8YyZ3vXzAkC9LM 1d8534dac03b602e2630dfa8ca4c61bce872df77c90c1a620dc31ddd593f42b6 standard None casual False
+BD male Nayeem - Relaxed and Gritty EkVSmDPJZfKHtNIhLIkI 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None casual True
+BD male Sabbir - Lively and Upbeat TLwE1OYUyTSnmOedYDK5 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None casual True
+BD female Nusrat - Easygoing and Friendly Y73apF7VBIxZDCwVSD19 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None casual True
+BD male Rafiq - Steady and Persuasive wdOupkMhLKfKabCThYZQ 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None confident True
+BD female Shirin - Bold and Assured LfOfAMiRitn3E5dOWmra 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None confident True
+BD male Habib - Mellow and Grounded vK5SRcN4hEqPNzagajAj 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None pleasant True
+BD female Farzana - Gentle and Expressive 4udwfiaoVe3bALBpYCxX 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None pleasant True
+BD male Imran - Clear and Measured 1gJHvMP90IkZlbDryGoh 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None professional True
+BD male Tanvir - Calm and Knowledgeable AQwO9VJtoBgYu6lkncCV 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None professional True
+BD female Jahanara - Crafty and Wry DCOSBwCoQcrLth8OVv5v 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None intense True
+BD female Shapla - Teasing and Dramatic 17xaa7Tct3jRPmp2KQ4S 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None intense True
+BD female Sharmin - Soft and Easygoing Dsv7xciwtYFhz0QmcuQl 64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e standard None casual True
+Cartesia tts 402 Model credits limit reached: Please upgrade your subscription at https://play.cartesia.ai/subscription to increase your credit limit or enable overages for your account.
+
