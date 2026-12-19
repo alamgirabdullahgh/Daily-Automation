@@ -1,0 +1,22 @@
+name: Dua audio BD voice list + cartesia take
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CARTESIA: ${{ secrets.CARTESIA }}
+        run: python3 dua-bd2/gen.py || echo "gen failed" >> dua-bd2/result.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add dua-bd2
+          git commit -m "দোয়া অডিও: বাংলাদেশি কণ্ঠের তালিকা" || true
+          git pull --rebase -q || true
+          git push
