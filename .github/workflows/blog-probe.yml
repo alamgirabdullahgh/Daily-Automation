@@ -16,7 +16,8 @@ jobs:
           CID: ${{ secrets.BLOGGER_CLIENT_ID }}
           CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
         run: |
-          python3 - <<'PY'
+          mkdir -p blog-probe
+          cat > /tmp/probe.py <<'PY'
           import os,json,urllib.request,urllib.parse,re
           e=os.environ
           B='5152133250894117151'
@@ -49,6 +50,7 @@ jobs:
                   if any(k in m.group(2) for k in ('দোয়','আমল','রুকই','ঝাড়','চিকিৎসা','হোম')): P('LINK',m.group(2).strip(),m.group(1))
           except Exception as ex: P('home fetch',ex)
           PY
+          python3 /tmp/probe.py 2>&1 | tee blog-probe/err.txt || true
       - if: always()
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
