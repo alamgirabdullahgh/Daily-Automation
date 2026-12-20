@@ -3,26 +3,16 @@ A:file 400 {   "error": "invalid_grant",   "error_description": "Token has been 
 A:secret 401 {   "error": "unauthorized_client",   "error_description": "Unauthorized" }
 B:file 400 {   "error": "invalid_grant",   "error_description": "Token has been expired or revoked." }
 B:secret OK
+scope https://www.googleapis.com/auth/blogger
 BLOG Modabbir Abdul Kahhar https://modabbirabdulkahhar.blogspot.com/ posts 8 pages 1
-Traceback (most recent call last):
-  File "/tmp/probe.py", line 30, in <module>
-    d=call(u,h=h)
-  File "/tmp/probe.py", line 5, in call
-    with urllib.request.urlopen(urllib.request.Request(u,data=d,headers=h,method=m),timeout=60) as r: return json.loads(r.read())
-         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
-    response = meth(req, response)
-  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 403: Forbidden
+pages | _design |  | https://modabbirabdulkahhar.blogspot.com/p/design.html
+pages মোট 1
+posts | বাচ্চাদের মেজাজ ঠান্ডা করার আমল |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_737.html
+posts | বউ রাগ করে চলে গেলে ফিরিয়ে আনার আমল |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_14.html
+posts | তাসখিস বা রোগ নির্ণয় (১ম খন্ড) |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_621.html
+posts | জ্বিনের মোকাবেলা |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_754.html
+posts | আশিক জ্বিনের ৪০ দিন |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_200.html
+posts | যাদুগ্রস্ত উম্মতের গাইড |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_529.html
+posts | চালান কাটার গোপন বিদ্যা |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post_13.html
+posts | কবিরাজি বিদ্যা (১ম খন্ড) |  | https://modabbirabdulkahhar.blogspot.com/2026/12/blog-post.html
+posts মোট 8
