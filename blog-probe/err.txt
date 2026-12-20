@@ -1,7 +1,12 @@
+rt1 len 127 rt2 len 103 cid 70 cid2 72
+A:file 400 {   "error": "invalid_grant",   "error_description": "Token has been expired or revoked." }
+A:secret 401 {   "error": "unauthorized_client",   "error_description": "Unauthorized" }
+B:file 400 {   "error": "invalid_grant",   "error_description": "Token has been expired or revoked." }
+B:secret OK
+BLOG Modabbir Abdul Kahhar https://modabbirabdulkahhar.blogspot.com/ posts 8 pages 1
 Traceback (most recent call last):
-  File "/tmp/probe.py", line 7, in <module>
-    t=call('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'client_id':e['CID'],'client_secret':e['CSEC'],'refresh_token':rt,'grant_type':'refresh_token'}).encode())['access_token']
-      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/probe.py", line 30, in <module>
+    d=call(u,h=h)
   File "/tmp/probe.py", line 5, in call
     with urllib.request.urlopen(urllib.request.Request(u,data=d,headers=h,method=m),timeout=60) as r: return json.loads(r.read())
          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -20,4 +25,4 @@ Traceback (most recent call last):
     result = func(*args)
   File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
     raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 400: Bad Request
+urllib.error.HTTPError: HTTP Error 403: Forbidden

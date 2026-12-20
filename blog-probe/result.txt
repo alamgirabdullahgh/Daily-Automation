@@ -1,0 +1,6 @@
+rt1 len 127 rt2 len 103 cid 70 cid2 72
+A:file 400 {   "error": "invalid_grant",   "error_description": "Token has been expired or revoked." }
+A:secret 401 {   "error": "unauthorized_client",   "error_description": "Unauthorized" }
+B:file 400 {   "error": "invalid_grant",   "error_description": "Token has been expired or revoked." }
+B:secret OK
+BLOG Modabbir Abdul Kahhar https://modabbirabdulkahhar.blogspot.com/ posts 8 pages 1
