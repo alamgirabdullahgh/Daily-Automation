@@ -43,14 +43,18 @@ jobs:
                   P(nm,ex.code,ex.read()[:200].decode('utf8','ignore').replace('\n',' '))
           if not t: raise SystemExit('টোকেন পাওয়া গেল না')
           h={'Authorization':'Bearer '+t}
+          try: P('scope',json.loads(urllib.request.urlopen('https://oauth2.googleapis.com/tokeninfo?access_token='+t,timeout=30).read()).get('scope'))
+          except Exception as ex: P('tokeninfo',ex)
           b=call(f'https://www.googleapis.com/blogger/v3/blogs/{B}',h=h)
           P('BLOG',b.get('name'),b.get('url'),'posts',b.get('posts',{}).get('totalItems'),'pages',b.get('pages',{}).get('totalItems'))
           for kind in ('pages','posts'):
               tok=None; n=0
               while True:
-                  u=f'https://www.googleapis.com/blogger/v3/blogs/{B}/{kind}?fetchBodies=false&maxResults=100&status=live&status=draft'+('&pageToken='+tok if tok else '')
+                  u=f'https://www.googleapis.com/blogger/v3/blogs/{B}/{kind}?fetchBodies=false&maxResults=100'+('&pageToken='+tok if tok else '')
                   if kind=='posts': u+='&fetchImages=false'
-                  d=call(u,h=h)
+                  try: d=call(u,h=h)
+                  except urllib.error.HTTPError as ex:
+                      P(kind,'ERR',ex.code,ex.read()[:300].decode('utf8','ignore').replace('\n',' ')); break
                   for p in d.get('items',[]):
                       n+=1; P(kind,'|',p.get('title'),'|',','.join(p.get('labels',[])),'|',p.get('url'))
                   tok=d.get('nextPageToken')
