@@ -1,0 +1,55 @@
+name: Blog probe (modabbir)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: token-result
+          path: tr
+      - env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse,re
+          e=os.environ
+          B='5152133250894117151'
+          def call(u,d=None,h={},m=None):
+              with urllib.request.urlopen(urllib.request.Request(u,data=d,headers=h,method=m),timeout=60) as r: return json.loads(r.read())
+          rt=json.load(open('tr/result.json'))['refresh_token']
+          t=call('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'client_id':e['CID'],'client_secret':e['CSEC'],'refresh_token':rt,'grant_type':'refresh_token'}).encode())['access_token']
+          h={'Authorization':'Bearer '+t}
+          out=open('blog-probe/result.txt','w')
+          def P(*a):
+              s=' '.join(str(x) for x in a); print(s); out.write(s+'\n')
+          b=call(f'https://www.googleapis.com/blogger/v3/blogs/{B}',h=h)
+          P('BLOG',b.get('name'),b.get('url'),'posts',b.get('posts',{}).get('totalItems'),'pages',b.get('pages',{}).get('totalItems'))
+          for kind in ('pages','posts'):
+              tok=None; n=0
+              while True:
+                  u=f'https://www.googleapis.com/blogger/v3/blogs/{B}/{kind}?fetchBodies=false&maxResults=100&status=live&status=draft'+('&pageToken='+tok if tok else '')
+                  if kind=='posts': u+='&fetchImages=false'
+                  d=call(u,h=h)
+                  for p in d.get('items',[]):
+                      n+=1; P(kind,'|',p.get('title'),'|',','.join(p.get('labels',[])),'|',p.get('url'))
+                  tok=d.get('nextPageToken')
+                  if not tok: break
+              P(kind,'মোট',n)
+          # হোমপেজ HTML থেকে মেনু
+          try:
+              html=urllib.request.urlopen(urllib.request.Request(b['url'],headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read().decode('utf8','ignore')
+              open('blog-probe/home.html','w').write(html)
+              for m in re.finditer(r'<a [^>]*href="([^"]*)"[^>]*>([^<]{1,40})</a>',html):
+                  if any(k in m.group(2) for k in ('দোয়','আমল','রুকই','ঝাড়','চিকিৎসা','হোম')): P('LINK',m.group(2).strip(),m.group(1))
+          except Exception as ex: P('home fetch',ex)
+          PY
+      - if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add blog-probe; git commit -m "blog probe" || true; git pull --rebase -q || true; git push
