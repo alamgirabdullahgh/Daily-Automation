@@ -60,6 +60,11 @@ jobs:
                   tok=d.get('nextPageToken')
                   if not tok: break
               P(kind,'মোট',n)
+          os.makedirs('blog-probe/posts',exist_ok=True)
+          for kind in ('posts','pages'):
+              d=call(f'https://www.googleapis.com/blogger/v3/blogs/{B}/{kind}?fetchBodies=true&maxResults=100',h=h)
+              for i,p in enumerate(d.get('items',[])):
+                  open(f"blog-probe/posts/{kind}_{i}.html",'w').write('<!--'+p['title']+'|'+p['url']+'-->\n'+p.get('content',''))
           # হোমপেজ HTML থেকে মেনু
           try:
               html=urllib.request.urlopen(urllib.request.Request(b['url'],headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read().decode('utf8','ignore')
