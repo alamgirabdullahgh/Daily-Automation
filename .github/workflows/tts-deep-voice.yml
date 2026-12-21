@@ -1,0 +1,24 @@
+name: TTS - ভরাট পুরুষ কণ্ঠ খোঁজা
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip-tts-app]
+    paths: ['tts-data/deep_voice.py']
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get install -y ffmpeg libsndfile1 >/dev/null
+          pip install -q "datasets<4" soundfile librosa huggingface_hub numpy
+      - run: python3 tts-data/deep_voice.py
+      - run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-data/deep && git commit -m "ভরাট পুরুষ কণ্ঠের নমুনা" && git pull -q --rebase && git push
