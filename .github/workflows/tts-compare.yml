@@ -1,0 +1,23 @@
+name: TTS - ছোট মডেল তুলনা
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip]
+    paths: ['tts-compare/compare.py', '.github/workflows/tts-compare.yml']
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q sherpa-onnx soundfile numpy transformers
+      - run: python3 tts-compare/compare.py
+      - run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-compare/out; git commit -m "ছোট মডেল তুলনার ফল" && git pull -q --rebase && git push
