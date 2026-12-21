@@ -2,6 +2,7 @@
 # হেডার থেকে আসে: WORDS, PAUSE_TESTS, REF_B64, REF_TEXT
 import os, re, subprocess, sys, time, base64, json, itertools
 T0 = time.time()
+VOICE_SEED = 1234
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'omnivoice', 'soundfile', 'transformers', 'accelerate'], check=False)
 import torch, numpy as np, soundfile as sf
 from omnivoice import OmniVoice
@@ -14,6 +15,7 @@ asr = pipeline('automatic-speech-recognition', model='openai/whisper-large-v3', 
 print('মডেল তৈরি', f'{time.time()-T0:.0f}s', flush=True)
 SR = 24000
 def say(t):
+    torch.manual_seed(VOICE_SEED); np.random.seed(VOICE_SEED)   # প্রতিবার একই seed: কণ্ঠের তফাত কমায়
     try: a = tts.generate(text=t, ref_audio=ref, ref_text=REF_TEXT, language="bn")[0]
     except TypeError: a = tts.generate(text=t, ref_audio=ref, ref_text=REF_TEXT)[0]
     a = a.detach().cpu().numpy() if hasattr(a, 'detach') else np.asarray(a)

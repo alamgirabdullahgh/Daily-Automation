@@ -37,6 +37,7 @@ except Exception as e:
 sr = 24000; chunks = []
 for i, p in enumerate(parts, 1):
     t = time.time()
+    torch.manual_seed(1234); np.random.seed(1234)   # একই seed: কণ্ঠের তফাত কমায়
     try:
         a = model.generate(text=p, ref_audio=ref, ref_text=REF_TEXT, language="bn")
     except TypeError:

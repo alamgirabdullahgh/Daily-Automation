@@ -19,3 +19,4 @@
 - ফল আসবে `tts-auto/out/<নাম>/autolex.json` ও before/after mp3। এখনো অযাচাইকৃত; Whisper-এর ভুলও হতে পারে, তাই বাছাইকৃত শব্দ ব্যবহারকারীকে একবার শোনানো ভালো।
 - পরের ধাপ: ভালো ফল lexicon.json-এ মেশানো; শব্দতালিকা উইকিপিডিয়া থেকে বাড়ানো; হাসির জন্য OmniVoice-এর [laughter] ট্যাগ পরীক্ষা।
 - কণ্ঠ ১ তালাবন্ধ: tts-gen/voices/VOICE1.lock + tools/check_voice1.sh; tts-auto ও tts-kaggle ওয়ার্কফ্লো বদলালে থেমে যাবে।
+- seed ১২৩৪ বসানো (autolex_body, kernel_body): প্রতি অডিওর আগে torch.manual_seed। ফল এখনো যাচাই হয়নি।
