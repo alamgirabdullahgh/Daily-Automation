@@ -1,3 +1,9 @@
-ব্যর্থ: FileNotFoundError(2, 'No such file or directory')
+vits-coqui-bn-custom_female_s0 swabhabik: 114 MB, গতি-অনুপাত 0.29
+vits-coqui-bn-custom_female_s0 anondo: 114 MB, গতি-অনুপাত 0.40
+vits-coqui-bn-custom_female_s0 dukkho: 114 MB, গতি-অনুপাত 0.35
+vits-coqui-bn-custom_female_s0 rag: 114 MB, গতি-অনুপাত 0.36
 ব্যর্থ: LibsndfileError(24, "Error opening '/tmp/a.wav': ")
-ব্যর্থ: FileNotFoundError(2, 'No such file or directory')
+mms swabhabik: 145 MB, গতি-অনুপাত 0.24
+mms anondo: 145 MB, গতি-অনুপাত 0.24
+mms dukkho: 145 MB, গতি-অনুপাত 0.22
+mms rag: 145 MB, গতি-অনুপাত 0.22
