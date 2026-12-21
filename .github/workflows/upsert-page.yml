@@ -8,6 +8,7 @@ on:
       title: {required: true}
       content_b64: {required: true}
       kind: {default: pages}
+      old_title: {default: ''}   # শিরোনাম বদলাতে চাইলে পুরনো শিরোনাম দিন; খালি থাকলে আগের মতোই
 
 jobs:
   page:
@@ -24,6 +25,7 @@ jobs:
           TITLE: ${{ inputs.title }}
           B64: ${{ inputs.content_b64 }}
           KIND: ${{ inputs.kind }}
+          OLD: ${{ inputs.old_title }}
         run: |
           python3 - <<'PY'
           import os,json,base64,urllib.request,urllib.parse
@@ -34,7 +36,7 @@ jobs:
           t=call('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'client_id':e['CID'],'client_secret':e['CSEC'],'refresh_token':rt,'grant_type':'refresh_token'}).encode())['access_token']
           h={'Authorization':'Bearer '+t,'Content-Type':'application/json'}
           base=f"https://www.googleapis.com/blogger/v3/blogs/{e['BLOG']}/{e['KIND']}"
-          old=next((p for p in call(base+'?fetchBodies=false&maxResults=100',h=h).get('items',[]) if p.get('title')==e['TITLE']),None)
+          old=next((p for p in call(base+'?fetchBodies=false&maxResults=100',h=h).get('items',[]) if p.get('title')==(e.get('OLD') or e['TITLE'])),None)
           body=json.dumps({'title':e['TITLE'],'content':base64.b64decode(e['B64']).decode()}).encode()
           r=call(base+('/'+old['id'] if old else ''),body,h,'PUT' if old else 'POST')
           print('OK',r.get('url'))
