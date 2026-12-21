@@ -32,10 +32,13 @@ def mms():
     n = 'facebook/mms-tts-ben'
     model = VitsModel.from_pretrained(n); tok = AutoTokenizer.from_pretrained(n)
     def make(t):
+        if tok.is_uroman:
+            import uroman; t = uroman.Uroman().romanize_string(t)
         with torch.no_grad(): w = model(**tok(t, return_tensors='pt')).waveform[0]
         return w.numpy(), model.config.sampling_rate
     save('mms', make, sum(p.numel()*p.element_size() for p in model.parameters()))
 for f in (lambda: sherpa('vits-coqui-bn-custom_female', [0]), lambda: sherpa('vits-mimic3-bn-multi_low', [0,1,2,3,4]), mms):
     try: f()
-    except Exception as e: rep.append(f'ব্যর্থ: {e!r}')
+    except Exception as e:
+        import traceback; traceback.print_exc(); rep.append(f'ব্যর্থ: {e!r}')
 open('tts-compare/out/report.txt','w').write('\n'.join(rep)+'\n'); print('\n'.join(rep))
