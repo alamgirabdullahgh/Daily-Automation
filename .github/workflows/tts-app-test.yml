@@ -1,0 +1,32 @@
+name: TTS গতি-টেস্ট APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip-tts-app]
+    paths: ['tts-app-test/**', '.github/workflows/tts-app-test.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: লাইব্রেরি ও মডেল
+        run: |
+          B=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          mkdir -p tts-app-test/app/libs tts-app-test/app/src/main/assets
+          curl -fsSL -o tts-app-test/app/libs/sherpa-onnx.aar $B/v1.13.8/sherpa-onnx-1.13.8.aar
+          for n in vits-coqui-bn-custom_female vits-mimic3-bn-multi_low; do
+            curl -fsSL $B/tts-models/$n.tar.bz2 | tar xj -C tts-app-test/app/src/main/assets
+          done
+      - run: gradle -p tts-app-test assembleDebug --no-daemon
+      - name: Release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp tts-app-test/app/build/outputs/apk/debug/app-debug.apk voice-speed-test.apk
+          gh release view tts-speed-test >/dev/null 2>&1 || gh release create tts-speed-test --target "$GITHUB_SHA" --title "ভয়েস গতি টেস্ট" --notes "ফোনে বাংলা TTS-এর গতি পরীক্ষা"
+          gh release upload tts-speed-test voice-speed-test.apk --clobber
