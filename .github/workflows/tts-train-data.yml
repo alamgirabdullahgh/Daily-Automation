@@ -1,0 +1,54 @@
+name: TTS - ট্রেনিং ডেটা (Kaggle)
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip-tts-app]
+    paths: ['tts-train/kernel_body.py', 'tts-train/push.py', '.github/workflows/tts-train-data.yml']
+concurrency:
+  group: tts-kaggle
+  cancel-in-progress: false
+permissions:
+  contents: write
+env:
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q kaggle six
+      - run: python3 tts-train/sentences.py
+      - run: python3 tts-train/push.py
+      - name: অপেক্ষা (আটকে গেলে ব্যর্থ দেখাবে)
+        run: |
+          sleep 60
+          for i in $(seq 1 600); do
+            S=$(kaggle kernels status "$KAGGLE_USERNAME/tts-bn-data" 2>&1 || true); echo "$S"
+            case "$S" in *COMPLETE*) exit 0;; *ERROR*|*CANCEL*) echo "Kaggle কাজ ব্যর্থ: $S"; exit 1;; esac
+            sleep 30
+          done
+          echo "৫ ঘণ্টায়ও শেষ হয়নি"; exit 1
+      - name: ডেটা জমা
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          kaggle kernels output "$KAGGLE_USERNAME/tts-bn-data" -p /tmp/o
+          test -f /tmp/o/dataset.zip
+          unzip -p /tmp/o/dataset.zip metadata.csv | grep -c '|' | tee /tmp/n
+          test "$(cat /tmp/n)" -ge 100
+          gh release view tts-train-data >/dev/null 2>&1 || gh release create tts-train-data --target "$GITHUB_SHA" --title "কণ্ঠ ১ ট্রেনিং ডেটা" --notes "লেখা: বাংলা উইকিপিডিয়া (CC BY-SA 4.0)"
+          gh release upload tts-train-data /tmp/o/dataset.zip --clobber
+      - name: অবস্থা লেখা
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          kaggle kernels output "$KAGGLE_USERNAME/tts-bn-data" -p /tmp/l >/dev/null 2>&1 || true
+          { echo "অবস্থা: $STATUS ($(date -u '+%F %T') UTC)"; cat /tmp/l/*.log 2>/dev/null | tail -n 15; } > tts-train/status.txt
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-train/status.txt tts-train/sentences.txt 2>/dev/null; git commit -m "ট্রেনিং ডেটার অবস্থা: $STATUS" && git pull -q --rebase && git push || true
