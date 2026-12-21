@@ -1,0 +1,76 @@
+[{"stream_name":"stderr","time":6.88465489,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":6.884697619,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":30.239671877,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":30.2396979,"data":"  m = re.match('([su]([0-9]{1,2})p?) \\(([0-9]{1,2}) bit\\)$', token)\n"}
+,{"stream_name":"stderr","time":30.239702886,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":30.239706888,"data":"  m2 = re.match('([su]([0-9]{1,2})p?)( \\(default\\))?$', token)\n"}
+,{"stream_name":"stderr","time":30.239710718,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":30.239714469,"data":"  elif re.match('(flt)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":30.23971819,"data":"/usr/local/lib/python3.13/dist-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\\('\n"}
+,{"stream_name":"stderr","time":30.239721987,"data":"  elif re.match('(dbl)p?( \\(default\\))?$', token):\n"}
+,{"stream_name":"stderr","time":31.643111443,"data":"\rFetching 13 files:   0%|          | 0/13 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":54.47928733,"data":"\rFetching 13 files:   8%|▊         | 1/13 [00:00\u003c00:02,  4.77it/s]\rFetching 13 files:  62%|██████▏   | 8/13 [00:00\u003c00:00, 21.62it/s]\rFetching 13 files:  85%|████████▍ | 11/13 [00:02\u003c00:00,  4.57it/s]\rFetching 13 files:  92%|█████████▏| 12/13 [00:20\u003c00:00,  4.57it/s]\rFetching 13 files: 100%|██████████| 13/13 [00:23\u003c00:00,  2.83s/it]\rFetching 13 files: 100%|██████████| 13/13 [00:23\u003c00:00,  1.77s/it]\n"}
+,{"stream_name":"stderr","time":55.756349716,"data":"\rLoading weights:   0%|          | 0/313 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/313 [00:00\u003c00:47,  6.62it/s]\rLoading weights:  22%|██▏       | 69/313 [00:00\u003c00:00, 333.03it/s]\rLoading weights:  42%|████▏     | 133/313 [00:00\u003c00:00, 456.69it/s]\rLoading weights:  64%|██████▍   | 200/313 [00:00\u003c00:00, 534.98it/s]\rLoading weights:  86%|████████▌ | 268/313 [00:00\u003c00:00, 582.02it/s]\rLoading weights: 100%|██████████| 313/313 [00:00\u003c00:00, 504.11it/s]\n"}
+,{"stream_name":"stderr","time":57.009779496,"data":"\rLoading weights:   0%|          | 0/527 [00:00\u003c?, ?it/s]\rLoading weights:  37%|███▋      | 194/527 [00:00\u003c00:00, 1763.28it/s]\rLoading weights:  70%|███████   | 371/527 [00:00\u003c00:00, 1509.18it/s]\rLoading weights:  99%|█████████▉| 524/527 [00:00\u003c00:00, 1459.25it/s]\rLoading weights: 100%|██████████| 527/527 [00:00\u003c00:00, 1503.22it/s]\n"}
+,{"stream_name":"stderr","time":57.682314484,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":83.62064642,"data":"\rLoading weights:   0%|          | 0/1259 [00:00\u003c?, ?it/s]\rLoading weights:  22%|██▏       | 276/1259 [00:00\u003c00:00, 2757.21it/s]\rLoading weights:  44%|████▍     | 552/1259 [00:00\u003c00:00, 2701.88it/s]\rLoading weights:  65%|██████▌   | 823/1259 [00:00\u003c00:00, 2634.36it/s]\rLoading weights:  86%|████████▋ | 1087/1259 [00:00\u003c00:00, 2523.79it/s]\rLoading weights: 100%|██████████| 1259/1259 [00:00\u003c00:00, 2574.60it/s]\n"}
+,{"stream_name":"stdout","time":87.683722328,"data":"মডেল তৈরি 87s\n"}
+,{"stream_name":"stderr","time":110.581836658,"data":"[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.\n"}
+,{"stream_name":"stderr","time":134.44404254,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stdout","time":147.848715683,"data":"1/45 মাসুদ শুনল=\"মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মাসুদ মা\" cer=39.40 -\u003e মাশুদ (60s)\n"}
+,{"stream_name":"stderr","time":215.079624578,"data":"[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset\n"}
+,{"stream_name":"stdout","time":276.451355563,"data":"2/45 আসসালামু শুনল=\"আস্যলমো\" cer=0.50 -\u003e - (129s)\n"}
+,{"stream_name":"stdout","time":285.1224021,"data":"3/45 আলাইকুম শুনল=\"আলাইকুম.\" cer=0.00 -\u003e - (9s)\n"}
+,{"stream_name":"stdout","time":459.516239329,"data":"4/45 সালাম শুনল=\"Şালেম\" cer=0.40 -\u003e - (174s)\n"}
+,{"stream_name":"stdout","time":587.796686836,"data":"5/45 রুকইয়াহ শুনল=\"রুক্যাহো.\" cer=0.38 -\u003e - (128s)\n"}
+,{"stream_name":"stdout","time":724.747711552,"data":"6/45 কুরআন শুনল=\"কুরান\" cer=0.20 -\u003e - (137s)\n"}
+,{"stream_name":"stdout","time":824.641683741,"data":"7/45 ইনশাআল্লাহ শুনল=\"ইন্শাল্লা\" cer=0.30 -\u003e - (100s)\n"}
+,{"stream_name":"stdout","time":834.352367655,"data":"8/45 আলহামদুলিল্লাহ শুনল=\"আলহাম্দুলিল্লাহ\" cer=0.07 -\u003e - (10s)\n"}
+,{"stream_name":"stdout","time":960.489832553,"data":"9/45 সুবহানাল্লাহ শুনল=\"শুভানাল্লা\" cer=0.33 -\u003e সুবহা‌নাল্লাহ (126s)\n"}
+,{"stream_name":"stdout","time":1102.299008144,"data":"10/45 বিসমিল্লাহ শুনল=\"بিস্মিল্লা\" cer=0.30 -\u003e - (142s)\n"}
+,{"stream_name":"stdout","time":1191.097781006,"data":"11/45 মাশাআল্লাহ শুনল=\"মাশাল্লে\" cer=0.30 -\u003e - (89s)\n"}
+,{"stream_name":"stdout","time":1325.386056401,"data":"12/45 শয়তান শুনল=\"সোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্তারনে শোয়্\" cer=29.83 -\u003e সয়তান (134s)\n"}
+,{"stream_name":"stdout","time":1384.222791275,"data":"13/45 জিন শুনল=\"্যিন্ জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জিন জি\" cer=62.33 -\u003e যিন (59s)\n"}
+,{"stream_name":"stdout","time":1422.479351857,"data":"14/45 হাদিস শুনল=\"ḍহাদেশ\" cer=0.40 -\u003e হা‌দিস (38s)\n"}
+,{"stream_name":"stdout","time":1640.97378622,"data":"15/45 দোয়া শুনল=\"প্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত্রত�\" cer=38.00 -\u003e দওয়া (218s)\n"}
+,{"stream_name":"stdout","time":1713.188740703,"data":"16/45 নামাজ শুনল=\"নামাজ্.\" cer=0.20 -\u003e - (72s)\n"}
+,{"stream_name":"stdout","time":1780.339949649,"data":"17/45 রমজান শুনল=\"্রাম্জান\" cer=0.60 -\u003e র্মজান (67s)\n"}
+,{"stream_name":"stdout","time":1789.115571216,"data":"18/45 শুক্রবার শুনল=\"শুক্রোবার\" cer=0.12 -\u003e - (9s)\n"}
+,{"stream_name":"stdout","time":1888.958623569,"data":"19/45 সকাল শুনল=\"স্যাকান।\" cer=1.00 -\u003e শকাল (100s)\n"}
+,{"stream_name":"stdout","time":1929.070753085,"data":"20/45 বিকাল শুনল=\"Bিকাল\" cer=0.20 -\u003e ব্ইকাল (40s)\n"}
+,{"stream_name":"stdout","time":2011.254348178,"data":"21/45 সন্ধ্যা শুনল=\"সান্ডা\" cer=0.57 -\u003e - (82s)\n"}
+,{"stream_name":"stdout","time":2071.110224429,"data":"22/45 আসমা শুনল=\"আস্মা\" cer=0.25 -\u003e - (60s)\n"}
+,{"stream_name":"stdout","time":2169.7374787,"data":"23/45 সাদিয়া শুনল=\"শাদেয়া\" cer=0.29 -\u003e - (99s)\n"}
+,{"stream_name":"stdout","time":2210.576187742,"data":"24/45 রাশেদ শুনল=\"Rashid\" cer=1.00 -\u003e রাশে‌দ (41s)\n"}
+,{"stream_name":"stdout","time":2298.212185262,"data":"25/45 শাহেদ শুনল=\"সাহেদ\" cer=0.20 -\u003e - (88s)\n"}
+,{"stream_name":"stdout","time":2305.912704594,"data":"26/45 সোহেল শুনল=\"সোহেল\" cer=0.00 -\u003e - (8s)\n"}
+,{"stream_name":"stdout","time":2314.629645288,"data":"27/45 মোস্তফা শুনল=\"মোস্তাফা\" cer=0.14 -\u003e - (9s)\n"}
+,{"stream_name":"stdout","time":2393.412356538,"data":"28/45 হাসান শুনল=\"হাস্যান\" cer=0.40 -\u003e হা‌সান (79s)\n"}
+,{"stream_name":"stdout","time":2462.963509715,"data":"29/45 হোসেন শুনল=\"হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হোসেন হ\" cer=33.20 -\u003e হোছেন (70s)\n"}
+,{"stream_name":"stdout","time":2574.046604556,"data":"30/45 ফাতেমা শুনল=\"Hathema\" cer=1.00 -\u003e - (111s)\n"}
+,{"stream_name":"stdout","time":2642.788192988,"data":"31/45 আয়েশা শুনল=\"AYESHA\" cer=1.00 -\u003e আজ়েশা (69s)\n"}
+,{"stream_name":"stdout","time":2701.6540369,"data":"32/45 আব্দুল্লাহ শুনল=\"আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আব্দুল্লা আ�\" cer=18.10 -\u003e আ‌ব্দুল্লাহ (59s)\n"}
+,{"stream_name":"stdout","time":2710.426074022,"data":"33/45 মুহাম্মদ শুনল=\"মুহাম্মাদ\" cer=0.12 -\u003e - (9s)\n"}
+,{"stream_name":"stdout","time":2764.40897134,"data":"34/45 ঢাকা শুনল=\"ধাক্যা\" cer=0.75 -\u003e - (54s)\n"}
+,{"stream_name":"stdout","time":2826.650576544,"data":"35/45 চট্টগ্রাম শুনল=\"4 গ্রাম\" cer=0.44 -\u003e চ‌ট্টগ্রাম (62s)\n"}
+,{"stream_name":"stdout","time":2975.035425644,"data":"36/45 সিলেট শুনল=\"Seal it.\" cer=1.00 -\u003e - (148s)\n"}
+,{"stream_name":"stdout","time":2983.792144298,"data":"37/45 বাংলাদেশ শুনল=\"মাংলাদেশ\" cer=0.12 -\u003e - (9s)\n"}
+,{"stream_name":"stdout","time":3072.308184089,"data":"38/45 বিজ্ঞান শুনল=\"Big Gun\" cer=1.00 -\u003e - (89s)\n"}
+,{"stream_name":"stdout","time":3081.184455772,"data":"39/45 প্রযুক্তি শুনল=\"প্রজুক্তি\" cer=0.11 -\u003e - (9s)\n"}
+,{"stream_name":"stdout","time":3103.82827706,"data":"40/45 শিক্ষা শুনল=\"শিক্কা\" cer=0.17 -\u003e শিক্শা (23s)\n"}
+,{"stream_name":"stdout","time":3159.508310913,"data":"41/45 মানুষ শুনল=\"মানুষ্\" cer=0.20 -\u003e - (56s)\n"}
+,{"stream_name":"stdout","time":3276.517761775,"data":"42/45 সমস্যা শুনল=\"স্যামো স্যাক্কে স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স্যামো স�\" cer=28.50 -\u003e ছমস্যা (117s)\n"}
+,{"stream_name":"stdout","time":3352.525627391,"data":"43/45 সমাধান শুনল=\"সামাতান্\" cer=0.50 -\u003e ছমাধান (76s)\n"}
+,{"stream_name":"stdout","time":3422.736397592,"data":"44/45 ধন্যবাদ শুনল=\"ধোন্নোবাদ\" cer=0.43 -\u003e ধন্জবাদ (70s)\n"}
+,{"stream_name":"stdout","time":3546.867375609,"data":"45/45 স্বাগতম শুনল=\"সাগোতম\" cer=0.43 -\u003e - (124s)\n"}
+,{"stream_name":"stdout","time":3557.617633202,"data":"বিরতি: বাসায় ফিরে চা বানিয়ে খেলাম। -\u003e বাসায় ফিরে চা বানিয়ে খেলাম।\n"}
+,{"stream_name":"stdout","time":3693.3067515,"data":"বিরতি: সকালে উঠে হাত মুখ ধুয়ে নাস্তা করে অফিসে গেলাম। -\u003e সকালে উঠে হাত, মুখ ধুয়ে নাস্তা করে অফিসে গেলাম।\n"}
+,{"stream_name":"stdout","time":3798.294257917,"data":"বিরতি: আমি তোমাকে ডেকেছিলাম কিন্তু তুমি শুনতে পাওনি। -\u003e আমি, তোমাকে ডেকেছিলাম কিন্তু তুমি শুনতে পাওনি।\n"}
+,{"stream_name":"stdout","time":3798.296754945,"data":"DONE 3798s\n"}
+,{"stream_name":"stderr","time":3804.865431156,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3804.865460541,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3805.040985898,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3805.041015283,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3805.750782751,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3806.595185088,"data":"[NbConvertApp] Writing 423013 bytes to __results__.html\n"}
+]
