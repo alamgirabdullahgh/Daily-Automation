@@ -1,0 +1,16 @@
+অবস্থা: success (2026-12-21 17:50:33 UTC)
+,{"stream_name":"stdout","time":1135.49164249,"data":"অগ্রগতি 90/159 1134s\n"}
+,{"stream_name":"stdout","time":1246.608776515,"data":"অগ্রগতি 100/159 1245s\n"}
+,{"stream_name":"stdout","time":1374.54646647,"data":"অগ্রগতি 110/159 1373s\n"}
+,{"stream_name":"stdout","time":1486.733239789,"data":"অগ্রগতি 120/159 1486s\n"}
+,{"stream_name":"stdout","time":1619.390334819,"data":"অগ্রগতি 130/159 1618s\n"}
+,{"stream_name":"stdout","time":1755.947404629,"data":"অগ্রগতি 140/159 1755s\n"}
+,{"stream_name":"stdout","time":1887.437302775,"data":"অগ্রগতি 150/159 1886s\n"}
+,{"stream_name":"stdout","time":2011.717054133,"data":"DONE 159\n"}
+,{"stream_name":"stderr","time":2019.602000793,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2019.602055371,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2019.845126728,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2019.845171189,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2020.663167366,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2021.772128486,"data":"[NbConvertApp] Writing 420203 bytes to __results__.html\n"}
+]
