@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: কণ্ঠ ১ তালা যাচাই
+        run: sh tools/check_voice1.sh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

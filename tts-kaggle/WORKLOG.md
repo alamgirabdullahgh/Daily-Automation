@@ -18,3 +18,4 @@
 - নতুন: `tts-auto/` + `.github/workflows/tts-auto.yml`। চক্র: কণ্ঠ ১ শব্দ বলে → Whisper-large-v3 ফেরত শোনে → CER বেশি হলে বানানের বিকল্প (স/শ, হসন্ত, ZWNJ…) নিজে পরীক্ষা → সেরাটা `autolex.json`-এ। বিরতির জন্য: শব্দ জোড়া লাগলে (শোনা শব্দ-সংখ্যা কম) কমা বসিয়ে পরীক্ষা।
 - ফল আসবে `tts-auto/out/<নাম>/autolex.json` ও before/after mp3। এখনো অযাচাইকৃত; Whisper-এর ভুলও হতে পারে, তাই বাছাইকৃত শব্দ ব্যবহারকারীকে একবার শোনানো ভালো।
 - পরের ধাপ: ভালো ফল lexicon.json-এ মেশানো; শব্দতালিকা উইকিপিডিয়া থেকে বাড়ানো; হাসির জন্য OmniVoice-এর [laughter] ট্যাগ পরীক্ষা।
+- কণ্ঠ ১ তালাবন্ধ: tts-gen/voices/VOICE1.lock + tools/check_voice1.sh; tts-auto ও tts-kaggle ওয়ার্কফ্লো বদলালে থেমে যাবে।
