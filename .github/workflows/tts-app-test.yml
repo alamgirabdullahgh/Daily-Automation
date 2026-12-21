@@ -18,15 +18,20 @@ jobs:
       - name: লাইব্রেরি ও মডেল
         run: |
           B=https://github.com/k2-fsa/sherpa-onnx/releases/download
-          mkdir -p tts-app-test/app/libs tts-app-test/app/src/main/assets
+          mkdir -p tts-app-test/app/libs
           curl -fsSL -o tts-app-test/app/libs/sherpa-onnx.aar $B/v1.13.8/sherpa-onnx-1.13.8.aar
-          for n in vits-coqui-bn-custom_female vits-mimic3-bn-multi_low; do
-            curl -fsSL $B/tts-models/$n.tar.bz2 | tar xj -C tts-app-test/app/src/main/assets
+          for p in voice1:vits-coqui-bn-custom_female voice2:vits-mimic3-bn-multi_low; do
+            d=tts-app-test/app/src/${p%:*}/assets
+            mkdir -p $d
+            curl -fsSL $B/tts-models/${p#*:}.tar.bz2 | tar xj -C $d
           done
-      - run: gradle -p tts-app-test assembleDebug --no-daemon
+      - run: gradle -p tts-app-test assembleRelease --no-daemon
       - name: Release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cp tts-app-test/app/build/outputs/apk/debug/app-debug.apk voice-speed-test.apk
+          for f in voice1 voice2; do
+            cp tts-app-test/app/build/outputs/apk/$f/release/app-$f-release.apk $f-test.apk
+            $ANDROID_HOME/build-tools/34.0.0/apksigner verify $f-test.apk
+          done
           gh release view tts-speed-test >/dev/null 2>&1 || gh release create tts-speed-test --target "$GITHUB_SHA" --title "ভয়েস গতি টেস্ট" --notes "ফোনে বাংলা TTS-এর গতি পরীক্ষা"
-          gh release upload tts-speed-test voice-speed-test.apk --clobber
+          gh release upload tts-speed-test voice1-test.apk voice2-test.apk --clobber

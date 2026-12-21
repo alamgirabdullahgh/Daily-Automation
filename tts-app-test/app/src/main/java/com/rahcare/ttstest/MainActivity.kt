@@ -38,10 +38,11 @@ class MainActivity : Activity() {
                     runOnUiThread { result.text = message; buttons.forEach { it.isEnabled = true } }
                 }
             }
-            buttons.add(b); box.addView(b)
+            buttons.add(b)
+            if (!assets.list(dir).isNullOrEmpty()) box.addView(b)
         }
         button("কণ্ঠ ১ (নারী)", "vits-coqui-bn-custom_female", "model.onnx")
-        box.addView(speaker)
+        if (!assets.list("vits-mimic3-bn-multi_low").isNullOrEmpty()) box.addView(speaker)
         button("কণ্ঠ ২ (১৬ জন বক্তা)", "vits-mimic3-bn-multi_low", "bn-multi_low.onnx")
         box.addView(result)
         setContentView(ScrollView(this).apply { addView(box) })
