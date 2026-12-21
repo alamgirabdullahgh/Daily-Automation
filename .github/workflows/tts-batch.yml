@@ -1,0 +1,113 @@
+name: TTS - বাংলা ট্রেনিং ডেটা ব্যাচ (Kaggle GPU)
+run-name: TTS ব্যাচ ${{ github.event.inputs.name }} (${{ github.event.inputs.count }} বাক্য)
+concurrency:
+  group: tts-kaggle
+  cancel-in-progress: false
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "কতটি বাক্য"
+        default: "300"
+      voice:
+        description: "voice1 বা voice2"
+        default: voice1
+      name:
+        description: "ব্যাচের নাম (ইংরেজিতে, যেমন b1)"
+        default: b1
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q kaggle six
+      - name: Check secrets
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          [ -n "$KU" ] || { echo "KAGGLE_USERNAME সিক্রেট নেই"; exit 1; }
+          [ -n "$KT$KK" ] || { echo "KAGGLE_API_TOKEN/KAGGLE_KEY সিক্রেট নেই"; exit 1; }
+      - name: Fetch Bangla sentences (bn.wikipedia, CC BY-SA)
+        env:
+          COUNT: ${{ github.event.inputs.count }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          mkdir -p tts-kaggle/out
+          python3 tts-kaggle/fetch_sentences.py "$COUNT" "tts-kaggle/out/sent-$NAME.json" | tee "tts-kaggle/out/fetch-$NAME.txt"
+      - name: Build kernel and push
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          VOICE: ${{ github.event.inputs.voice }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          mkdir -p /tmp/k && python3 - <<'PY'
+          import os, json, base64, subprocess
+          V = json.load(open('tts-gen/voices/voices.json', encoding='utf-8'))[os.environ['VOICE']]
+          b64 = base64.b64encode(open('tts-gen/voices/' + V['file'], 'rb').read()).decode()
+          S = json.load(open(f"tts-kaggle/out/sent-{os.environ['NAME']}.json", encoding='utf-8'))
+          head = f"TEXT = ''\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\nSENTENCES = {S!r}\n"
+          body = open('tts-kaggle/kernel_body.py', encoding='utf-8').read().split('sr = 24000; chunks = []')[0]
+          open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + body + open('tts-kaggle/batch_loop.py', encoding='utf-8').read())
+          u = os.environ['KAGGLE_USERNAME']
+          st = subprocess.run(['kaggle', 'kernels', 'status', f'{u}/tts-prep'], capture_output=True, text=True).stdout
+          KS = [f'{u}/tts-prep'] if 'COMPLETE' in st else []
+          print('prep কাজ:', KS or 'নেই (অনলাইনে নামাবে)')
+          json.dump({"id": f"{u}/tts-bn-batch", "title": "tts-bn-batch", "code_file": "run.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": KS}, open('/tmp/k/kernel-metadata.json', 'w'))
+          PY
+          set +e
+          kaggle kernels push -p /tmp/k > tts-kaggle/out/push-batch-$NAME.txt 2>&1
+          RC=$?
+          sed -i 's/KGAT_[0-9a-f]*/***/g' tts-kaggle/out/push-batch-$NAME.txt
+          cat tts-kaggle/out/push-batch-$NAME.txt
+          if [ $RC -ne 0 ] || grep -qi 'error\|too new\|denied\|invalid' tts-kaggle/out/push-batch-$NAME.txt; then echo "Kaggle-এ পাঠানো ব্যর্থ"; exit 1; fi
+      - name: Wait for result (stuck-detect)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          : > tts-kaggle/out/wait-$NAME.txt
+          for i in $(seq 1 960); do
+            S=$(kaggle kernels status "$KAGGLE_USERNAME/tts-bn-batch" 2>&1); echo "$(date +%H:%M:%S) $S" | tee -a tts-kaggle/out/wait-$NAME.txt
+            case "$S" in *COMPLETE*) break;; *ERROR*|*CANCEL*|*404*|*'not found'*|*Forbidden*|*'Could not find'*) break;; esac
+            sleep 20
+          done
+      - name: Download output
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          NAME: ${{ github.event.inputs.name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/o
+          kaggle kernels output "$KAGGLE_USERNAME/tts-bn-batch" -p /tmp/o || true
+          ls -la /tmp/o
+          cp /tmp/o/*.log "tts-kaggle/out/log-batch-$NAME.txt" 2>/dev/null || true
+          if [ -f /tmp/o/clips.tar ]; then
+            mkdir -p /tmp/x && tar -xf /tmp/o/clips.tar -C /tmp/x
+            echo "ক্লিপ: $(ls /tmp/x/clips/*.flac | wc -l)" | tee tts-kaggle/out/result-$NAME.txt
+            cp /tmp/x/clips/metadata.csv tts-kaggle/out/meta-$NAME.csv
+            gh release create "tts-data-$NAME" /tmp/o/clips.tar --title "TTS ডেটা $NAME" --notes "কণ্ঠ ১ দিয়ে বানানো বাংলা ক্লিপ + metadata.csv। বাক্যের উৎস: বাংলা উইকিপিডিয়া (CC BY-SA 4.0)।" || gh release upload "tts-data-$NAME" /tmp/o/clips.tar --clobber
+          else
+            echo "clips.tar আসেনি" | tee tts-kaggle/out/result-$NAME.txt
+          fi
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-kaggle/out && git commit -m "TTS ব্যাচ আউটপুট" && (git pull -q --rebase; git push) || true
