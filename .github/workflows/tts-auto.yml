@@ -1,0 +1,93 @@
+name: TTS - স্বয়ংক্রিয় উচ্চারণ আবিষ্কার (Kaggle)
+run-name: TTS ${{ github.event.inputs.name }}
+concurrency:
+  group: tts-auto
+  cancel-in-progress: false
+on:
+  workflow_dispatch:
+    inputs:
+      extra_words:
+        description: "বাড়তি শব্দ (স্পেস দিয়ে আলাদা)"
+        default: ""
+      name:
+        description: "রানের নাম"
+        default: auto1
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q kaggle six
+      - name: Check secrets
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          [ -n "$KU" ] || { echo "KAGGLE_USERNAME সিক্রেট বসানো নেই"; exit 1; }
+          [ -n "$KT$KK" ] || { echo "KAGGLE_API_TOKEN (বা KAGGLE_KEY) সিক্রেট বসানো নেই"; exit 1; }
+      - name: Build kernel and push
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          EXTRA: ${{ github.event.inputs.extra_words }}
+        run: |
+          mkdir -p /tmp/k && python3 - <<'PY'
+          import os, json, base64
+          V = json.load(open('tts-gen/voices/voices.json', encoding='utf-8'))['voice1']
+          b64 = base64.b64encode(open('tts-gen/voices/' + V['file'], 'rb').read()).decode()
+          words = [x.strip() for x in open('tts-auto/seed_words.txt', encoding='utf-8') if x.strip()] + os.environ.get('EXTRA', '').split()
+          pt = [x.strip() for x in open('tts-auto/pause_tests.txt', encoding='utf-8') if x.strip()]
+          head = f"WORDS = {list(dict.fromkeys(words))!r}\nPAUSE_TESTS = {pt!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\n"
+          open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + open('tts-auto/autolex_body.py', encoding='utf-8').read())
+          u = os.environ['KAGGLE_USERNAME']
+          import subprocess
+          st = subprocess.run(['kaggle', 'kernels', 'status', f'{u}/tts-prep'], capture_output=True, text=True).stdout
+          KS = [f'{u}/tts-prep'] if 'COMPLETE' in st else []
+          print('prep কাজ:', KS or 'নেই (অনলাইনে নামাবে)')
+          json.dump({"id": f"{u}/tts-auto-job", "title": "tts-auto-job", "code_file": "run.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": KS}, open('/tmp/k/kernel-metadata.json', 'w'))
+          PY
+          mkdir -p tts-auto/out
+          set +e
+          kaggle kernels push -p /tmp/k > tts-auto/out/push-log.txt 2>&1
+          RC=$?
+          sed -i 's/KGAT_[0-9a-f]*/***/g' tts-auto/out/push-log.txt
+          cat tts-auto/out/push-log.txt
+          if [ $RC -ne 0 ] || grep -qi 'error\|too new\|denied\|invalid' tts-auto/out/push-log.txt; then echo "Kaggle-এ কাজ পাঠানো ব্যর্থ"; exit 1; fi
+      - name: Wait for result
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          for i in $(seq 1 330); do
+            S=$(kaggle kernels status "$KAGGLE_USERNAME/tts-auto-job" 2>&1); echo "$S"
+            case "$S" in *COMPLETE*) break;; *ERROR*|*CANCEL*|*404*|*'not found'*|*Forbidden*|*'Could not find'*) echo "$S" > tts-auto/out/wait-log.txt; break;; esac
+            sleep 20
+          done
+      - name: Download output
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          mkdir -p tts-auto/out/$NAME /tmp/o
+          kaggle kernels output "$KAGGLE_USERNAME/tts-auto-job" -p /tmp/o || true
+          ls -la /tmp/o
+          cp /tmp/o/autolex.json "tts-auto/out/$NAME/" 2>/dev/null || true
+          cp /tmp/o/*.log "tts-auto/out/$NAME/log.txt" 2>/dev/null || true
+          for f in /tmp/o/clips/*.wav; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -b:a 64k "tts-auto/out/$NAME/$(basename "${f%.wav}").mp3"; done
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-auto/out && git commit -m "স্বয়ংক্রিয় উচ্চারণ আবিষ্কারের ফল" && (git pull -q --rebase; git push) || true
