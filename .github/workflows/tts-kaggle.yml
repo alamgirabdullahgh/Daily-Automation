@@ -53,9 +53,10 @@ jobs:
         run: |
           mkdir -p /tmp/k && python3 - <<'PY'
           import os, json, base64
+          import sys; sys.path.insert(0, 'tts-text'); from bn_text import normalize
           V = json.load(open('tts-gen/voices/voices.json', encoding='utf-8'))[os.environ['VOICE']]
           b64 = base64.b64encode(open('tts-gen/voices/' + V['file'], 'rb').read()).decode()
-          head = f"TEXT = {os.environ['TEXT']!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\nPAUSE_END = float({os.environ.get('PAUSE_END') or 0.5})\nPAUSE_Q = float({os.environ.get('PAUSE_Q') or 0.6})\n"
+          head = f"TEXT = {normalize(os.environ['TEXT'])!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\nPAUSE_END = float({os.environ.get('PAUSE_END') or 0.5})\nPAUSE_Q = float({os.environ.get('PAUSE_Q') or 0.6})\n"
           open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + open('tts-kaggle/kernel_body.py', encoding='utf-8').read())
           u = os.environ['KAGGLE_USERNAME']
           import subprocess
