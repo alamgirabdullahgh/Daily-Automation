@@ -1,0 +1,47 @@
+name: TTS - কণ্ঠ ১ ছোট মডেল ট্রেনিং
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip-tts-app]
+    paths: ['tts-train/finetune_body.py', '.github/workflows/tts-finetune.yml']
+concurrency: { group: tts-kaggle, cancel-in-progress: false }
+permissions: { contents: write }
+env:
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle six
+      - name: Kaggle-এ পাঠানো
+        run: |
+          mkdir -p /tmp/k && cp tts-train/finetune_body.py /tmp/k/run.py
+          printf '{"id":"%s/kontho1-finetune","title":"kontho1-finetune","code_file":"run.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":["%s/tts-bn-data"]}' "$KAGGLE_USERNAME" "$KAGGLE_USERNAME" > /tmp/k/kernel-metadata.json
+          kaggle kernels push -p /tmp/k 2>&1 | tee /tmp/push; ! grep -qiE 'error|denied|invalid|maximum' /tmp/push
+      - name: অপেক্ষা
+        run: |
+          sleep 90
+          for i in $(seq 1 600); do
+            S=$(kaggle kernels status "$KAGGLE_USERNAME/kontho1-finetune" 2>&1 || true); echo "$S"
+            case "$S" in *COMPLETE*) exit 0;; *ERROR*|*CANCEL*) exit 1;; esac
+            sleep 30
+          done
+          exit 1
+      - name: মডেল জমা
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune" -p /tmp/o
+          test -f /tmp/o/model.onnx
+          gh release view kontho1-model >/dev/null 2>&1 || gh release create kontho1-model --target "$GITHUB_SHA" --title "কণ্ঠ ১ ছোট মডেল (পরীক্ষামূলক)" --notes "Piper ফাইনটিউন; বেস lessac (গবেষণা-লাইসেন্স ডেটা)"
+          gh release upload kontho1-model /tmp/o/model.onnx /tmp/o/model.onnx.json /tmp/o/tokens.txt /tmp/o/sample*.wav --clobber
+      - name: ব্যর্থ হলে লগ জমা
+        if: failure()
+        run: |
+          kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune" -p /tmp/l >/dev/null 2>&1 || true
+          cat /tmp/l/*.log 2>/dev/null | tail -n 25 > tts-train/finetune-log.txt
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-train/finetune-log.txt; git commit -m "ট্রেনিং ব্যর্থতার লগ" && git pull -q --rebase && git push || true
