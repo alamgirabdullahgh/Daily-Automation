@@ -11,7 +11,7 @@ on:
         default: ""
       name:
         description: "রানের নাম"
-        default: auto1
+        default: auto2
 permissions:
   contents: write
 jobs:
@@ -46,9 +46,10 @@ jobs:
           V = json.load(open('tts-gen/voices/voices.json', encoding='utf-8'))['voice1']
           b64 = base64.b64encode(open('tts-gen/voices/' + V['file'], 'rb').read()).decode()
           words = [x.strip() for x in open('tts-auto/seed_words.txt', encoding='utf-8') if x.strip()] + os.environ.get('EXTRA', '').split()
-          pt = [x.strip() for x in open('tts-auto/pause_tests.txt', encoding='utf-8') if x.strip()]
-          head = f"WORDS = {list(dict.fromkeys(words))!r}\nPAUSE_TESTS = {pt!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\n"
-          open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + open('tts-auto/autolex_body.py', encoding='utf-8').read())
+          pt = [x.strip() for x in open('tts-auto/pause_tests2.txt', encoding='utf-8') if x.strip()]
+          gold = json.load(open('tts-auto/gold.json', encoding='utf-8'))
+          head = f"WORDS = {list(dict.fromkeys(words))!r}\nPAUSE_TESTS = {pt!r}\nGOLD = {gold!r}\nREF_TEXT = {V['text']!r}\nREF_B64 = {b64!r}\n"
+          open('/tmp/k/run.py', 'w', encoding='utf-8').write(head + open('tts-auto/autolex2_body.py', encoding='utf-8').read())
           u = os.environ['KAGGLE_USERNAME']
           import subprocess
           st = subprocess.run(['kaggle', 'kernels', 'status', f'{u}/tts-prep'], capture_output=True, text=True).stdout
