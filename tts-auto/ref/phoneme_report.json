@@ -1,0 +1,362 @@
+[
+ {
+  "word": "মাসুদ",
+  "ipa": "masud̪",
+  "in_lexicon": true,
+  "rule_only": "maʃud̪",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "আসসালামু",
+  "ipa": "asːalamu",
+  "in_lexicon": true,
+  "rule_only": "aʃɔʃalamu",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "আলাইকুম",
+  "ipa": "alai̯kum",
+  "in_lexicon": true,
+  "rule_only": "alaikum",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সালাম",
+  "ipa": "salam",
+  "in_lexicon": true,
+  "rule_only": "ʃalam",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "রুকইয়াহ",
+  "ipa": "rukoie̯aho",
+  "in_lexicon": false,
+  "rule_only": "rukoidʒoho",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "কুরআন",
+  "ipa": "kuran",
+  "in_lexicon": true,
+  "rule_only": "kurɔan",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "ইনশাআল্লাহ",
+  "ipa": "inʃaalːah",
+  "in_lexicon": true,
+  "rule_only": "inɔʃaalːaho",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "আলহামদুলিল্লাহ",
+  "ipa": "alhamd̪ulilːah",
+  "in_lexicon": true,
+  "rule_only": "alɔhamd̪ulilːaho",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সুবহানাল্লাহ",
+  "ipa": "ʃubhanalːa",
+  "in_lexicon": true,
+  "rule_only": "ʃubhanalːaho",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "বিসমিল্লাহ",
+  "ipa": "bismilːah",
+  "in_lexicon": true,
+  "rule_only": "biʃmilːaho",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "মাশাআল্লাহ",
+  "ipa": "maʃalːa",
+  "in_lexicon": true,
+  "rule_only": "maʃaalːaho",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "শয়তান",
+  "ipa": "ʃɔet̪an",
+  "in_lexicon": false,
+  "rule_only": "ʃɔdʒɔt̪an",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "জিন",
+  "ipa": "dʒin",
+  "in_lexicon": true,
+  "rule_only": "dʒin",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "হাদিস",
+  "ipa": "had̪is",
+  "in_lexicon": true,
+  "rule_only": "had̪iʃ",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "দোয়া",
+  "ipa": "d̪o̯a",
+  "in_lexicon": false,
+  "rule_only": "d̪odʒo",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "নামাজ",
+  "ipa": "namadʒ",
+  "in_lexicon": true,
+  "rule_only": "namadʒ",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "রমজান",
+  "ipa": "rɔmdʒan",
+  "in_lexicon": true,
+  "rule_only": "rɔmɔdʒan",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "শুক্রবার",
+  "ipa": "ʃukrobar",
+  "in_lexicon": true,
+  "rule_only": "ʃukrɔbar",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সকাল",
+  "ipa": "ʃɔkal",
+  "in_lexicon": true,
+  "rule_only": "ʃɔkal",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "বিকাল",
+  "ipa": "bikal",
+  "in_lexicon": true,
+  "rule_only": "bikal",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সন্ধ্যা",
+  "ipa": "sond̪ʰa",
+  "in_lexicon": true,
+  "rule_only": "ʃond̪ʰa",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "আসমা",
+  "ipa": "asma",
+  "in_lexicon": true,
+  "rule_only": "aʃɔma",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সাদিয়া",
+  "ipa": "sad̪ia",
+  "in_lexicon": false,
+  "rule_only": "ʃad̪idʒ",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "রাশেদ",
+  "ipa": "raʃed̪",
+  "in_lexicon": true,
+  "rule_only": "raʃed̪",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "শাহেদ",
+  "ipa": "ʃahed̪",
+  "in_lexicon": true,
+  "rule_only": "ʃahed̪",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সোহেল",
+  "ipa": "sohel",
+  "in_lexicon": true,
+  "rule_only": "ʃohel",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "মোস্তফা",
+  "ipa": "most̪ofa",
+  "in_lexicon": true,
+  "rule_only": "most̪ɔfa",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "হাসান",
+  "ipa": "hasan",
+  "in_lexicon": true,
+  "rule_only": "haʃan",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "হোসেন",
+  "ipa": "hosen",
+  "in_lexicon": true,
+  "rule_only": "hoʃen",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "ফাতেমা",
+  "ipa": "fat̪ema",
+  "in_lexicon": true,
+  "rule_only": "fat̪ema",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "আয়েশা",
+  "ipa": "ae̯ʃa",
+  "in_lexicon": false,
+  "rule_only": "adʒɔʃa",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "আব্দুল্লাহ",
+  "ipa": "abd̪ulːah",
+  "in_lexicon": true,
+  "rule_only": "abd̪ulːaho",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "মুহাম্মদ",
+  "ipa": "muhamːod̪",
+  "in_lexicon": true,
+  "rule_only": "muhamːod̪",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "ঢাকা",
+  "ipa": "ɖʰaka",
+  "in_lexicon": true,
+  "rule_only": "ɖʰaka",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "চট্টগ্রাম",
+  "ipa": "tʃɔʈːoɡram",
+  "in_lexicon": true,
+  "rule_only": "tʃɔʈːɔɡram",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সিলেট",
+  "ipa": "sileʈ",
+  "in_lexicon": true,
+  "rule_only": "ʃileʈ",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "বাংলাদেশ",
+  "ipa": "baŋlad̪eʃ",
+  "in_lexicon": true,
+  "rule_only": "baŋlad̪eʃ",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "বিজ্ঞান",
+  "ipa": "biɡːæ̃n",
+  "in_lexicon": true,
+  "rule_only": "biɡːæ̃n",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "প্রযুক্তি",
+  "ipa": "prodʒukt̪i",
+  "in_lexicon": true,
+  "rule_only": "prodʒukt̪i",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "শিক্ষা",
+  "ipa": "ʃikkʰa",
+  "in_lexicon": true,
+  "rule_only": "ʃikkʰa",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "মানুষ",
+  "ipa": "manuʃ",
+  "in_lexicon": true,
+  "rule_only": "manuʃ",
+  "lex_vs_rule_differ": false,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সমস্যা",
+  "ipa": "sɔmoʃːa",
+  "in_lexicon": true,
+  "rule_only": "ʃɔmoʃːa",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "সমাধান",
+  "ipa": "sɔmad̪ʰan",
+  "in_lexicon": true,
+  "rule_only": "ʃɔmad̪ʰan",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "ধন্যবাদ",
+  "ipa": "d̪ʰonːobad̪",
+  "in_lexicon": true,
+  "rule_only": "d̪ʰonːɔbad̪",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ },
+ {
+  "word": "স্বাগতম",
+  "ipa": "ʃaɡot̪ɔm",
+  "in_lexicon": true,
+  "rule_only": "ʃaɡɔt̪om",
+  "lex_vs_rule_differ": true,
+  "alone_vs_context_differ": false
+ }
+]
