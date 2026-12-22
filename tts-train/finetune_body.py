@@ -1,5 +1,6 @@
 # কণ্ঠ ১: Piper (VITS medium) ফাইনটিউন -> sherpa-onnx মডেল
 import os, glob, json, zipfile, subprocess, shutil, urllib.request
+os.environ['CUDA_VISIBLE_DEVICES'] = '0'   # দুই GPU-তে DDP ক্র্যাশ করে
 def sh(c): print('$', c, flush=True); subprocess.run(c, shell=True, check=True)
 W = '/kaggle/working'
 z = glob.glob('/kaggle/input/**/dataset.zip', recursive=True)
@@ -17,7 +18,7 @@ cfg = W + '/config.json'
 sh('cd /tmp/piper && python -m piper.train fit --data.voice_name kontho1 --data.csv_path /tmp/meta.csv '
    f'--data.audio_dir {D}/wavs --model.sample_rate 22050 --data.espeak_voice bn --data.cache_dir /tmp/cache '
    f'--data.config_path {cfg} --data.batch_size 16 --model.warmstart_ckpt {ck} '
-   '--trainer.max_epochs 1500 --trainer.max_time 00:03:00:00 --trainer.default_root_dir /tmp/run')
+   '--trainer.devices 1 --trainer.max_epochs 1500 --trainer.max_time 00:03:00:00 --trainer.default_root_dir /tmp/run')
 last = max(glob.glob('/tmp/run/**/*.ckpt', recursive=True), key=os.path.getmtime)
 sh(f'cd /tmp/piper && python -m piper.train.export_onnx --checkpoint "{last}" --output-file {W}/model.onnx')
 c = json.load(open(cfg))
