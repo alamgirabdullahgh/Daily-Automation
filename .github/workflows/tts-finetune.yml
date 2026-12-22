@@ -36,8 +36,8 @@ jobs:
         run: |
           kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune" -p /tmp/o
           test -f /tmp/o/model.onnx
-          gh release view kontho1-model >/dev/null 2>&1 || gh release create kontho1-model --target "$GITHUB_SHA" --title "কণ্ঠ ১ ছোট মডেল (পরীক্ষামূলক)" --notes "Piper ফাইনটিউন; বেস lessac (গবেষণা-লাইসেন্স ডেটা)"
-          gh release upload kontho1-model /tmp/o/model.onnx /tmp/o/model.onnx.json /tmp/o/tokens.txt /tmp/o/sample*.wav --clobber
+          gh release view kontho1-model-v2 >/dev/null 2>&1 || gh release create kontho1-model-v2 --target "$GITHUB_SHA" --title "কণ্ঠ ১ ছোট মডেল (পরীক্ষামূলক)" --notes "Piper ফাইনটিউন; বেস lessac (গবেষণা-লাইসেন্স ডেটা)"
+          gh release upload kontho1-model-v2 /tmp/o/model.onnx /tmp/o/model.onnx.json /tmp/o/tokens.txt /tmp/o/last.ckpt /tmp/o/sample*.wav --clobber
       - name: ব্যর্থ হলে লগ জমা
         if: failure()
         run: |

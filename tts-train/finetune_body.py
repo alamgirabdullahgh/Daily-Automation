@@ -18,8 +18,9 @@ cfg = W + '/config.json'
 sh('cd /tmp/piper && python -m piper.train fit --data.voice_name kontho1 --data.csv_path /tmp/meta.csv '
    f'--data.audio_dir {D}/wavs --model.sample_rate 22050 --data.espeak_voice bn --data.cache_dir /tmp/cache '
    f'--data.config_path {cfg} --data.batch_size 16 --model.warmstart_ckpt {ck} '
-   '--trainer.devices 1 --trainer.max_epochs 1500 --trainer.max_time 00:03:00:00 --trainer.default_root_dir /tmp/run')
+   '--trainer.devices 1 --trainer.max_epochs 6000 --trainer.max_time 00:05:00:00 --trainer.default_root_dir /tmp/run')
 last = max(glob.glob('/tmp/run/**/*.ckpt', recursive=True), key=os.path.getmtime)
+shutil.copy(last, W + '/last.ckpt')   # পরে এখান থেকে চালিয়ে যাওয়ার জন্য
 sh(f'cd /tmp/piper && python -m piper.train.export_onnx --checkpoint "{last}" --output-file {W}/model.onnx')
 c = json.load(open(cfg))
 open(W + '/tokens.txt', 'w', encoding='utf-8').write(''.join(f'{s} {i[0]}\n' for s, i in c['phoneme_id_map'].items()))
@@ -29,6 +30,6 @@ for k, v in dict(model_type='vits', comment='piper', language='Bengali', voice='
     p = m.metadata_props.add(); p.key = k; p.value = str(v)
 onnx.save(m, W + '/model.onnx')
 shutil.copy(cfg, W + '/model.onnx.json')
-for n, t in enumerate(['আসসালামু আলাইকুম, আপনি কেমন আছেন?', 'আজ আকাশ পরিষ্কার, বাতাসও বেশ মনোরম।', 'আহা! কী চমৎকার একটি সকাল!']):
+for n, t in enumerate(['[[ ˈassalˌamu ˈalaˌikum ]], আপনি কেমন আছেন?', 'তুমি কি কখনো ভেবে দেখেছ, এই আকাশ, কে সৃষ্টি করলেন?', 'আজ আকাশ পরিষ্কার, বাতাসও বেশ মনোরম।', 'আহা! কী চমৎকার একটি সকাল!']):
     subprocess.run(['python', '-m', 'piper', '-m', W + '/model.onnx', '-c', W + '/model.onnx.json', '-f', f'{W}/sample{n}.wav'], input=t, text=True, cwd='/tmp/piper')
 print('DONE', flush=True)
