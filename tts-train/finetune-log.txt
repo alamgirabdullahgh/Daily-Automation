@@ -1,0 +1,25 @@
+,{"stream_name":"stderr","time":2014.045596568,"data":"Aborted (core dumped)\n"}
+,{"stream_name":"stderr","time":2014.052918422,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":2014.055034462,"data":"  File \"/kaggle/src/script.py\", line 17, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":2014.055049755,"data":"    sh('cd /tmp/piper \u0026\u0026 python -m piper.train fit --data.voice_name kontho1 --data.csv_path /tmp/meta.csv '\n"}
+,{"stream_name":"stderr","time":2014.055054418,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2014.055058309,"data":"       f'--data.audio_dir {D}/wavs --model.sample_rate 22050 --data.espeak_voice bn --data.cache_dir /tmp/cache '\n"}
+,{"stream_name":"stderr","time":2014.055062005,"data":"       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2014.05506787,"data":"       f'--data.config_path {cfg} --data.batch_size 16 --model.warmstart_ckpt {ck} '\n"}
+,{"stream_name":"stderr","time":2014.055074838,"data":"       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2014.055077827,"data":"       '--trainer.max_epochs 1500 --trainer.max_time 00:03:00:00 --trainer.default_root_dir /tmp/run')\n"}
+,{"stream_name":"stderr","time":2014.055094211,"data":"       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2014.055098934,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
+,{"stream_name":"stderr","time":2014.055102999,"data":"    def sh(c): print('$', c, flush=True); subprocess.run(c, shell=True, check=True)\n"}
+,{"stream_name":"stderr","time":2014.055107239,"data":"                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":2014.05511144,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":2014.055115159,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":2014.055134635,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":2014.055144209,"data":"subprocess.CalledProcessError: Command 'cd /tmp/piper \u0026\u0026 python -m piper.train fit --data.voice_name kontho1 --data.csv_path /tmp/meta.csv --data.audio_dir /tmp/ds/wavs --model.sample_rate 22050 --data.espeak_voice bn --data.cache_dir /tmp/cache --data.config_path /kaggle/working/config.json --data.batch_size 16 --model.warmstart_ckpt /tmp/base.ckpt --trainer.max_epochs 1500 --trainer.max_time 00:03:00:00 --trainer.default_root_dir /tmp/run' returned non-zero exit status 134.\n"}
+,{"stream_name":"stderr","time":2016.229091055,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2016.229119129,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2016.472628015,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2016.472652023,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2017.339502915,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2017.889014434,"data":"[NbConvertApp] Writing 286577 bytes to __results__.html\n"}
+]
