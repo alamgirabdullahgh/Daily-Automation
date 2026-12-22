@@ -39,3 +39,4 @@
 
 ## ২০২৬-১২-২২ (বাংলা পড়ুয়া)
 - ব্যবহারকারী আজই অফলাইনে পড়া চান। `wip-tts-app`-এর টেস্ট অ্যাপ (commit db44d091) পড়ার অ্যাপ হলো: তৈরি coqui নারী কণ্ঠ (ক্লোন করা কণ্ঠ ১ নয়), সংখ্যা গুছানো, বাক্য ধরে পড়া, থামানো, শেয়ার থেকে পড়া। APK: Release tts-speed-test / voice1-test.apk। বিল্ড সফল, ফোনে পরীক্ষা বাকি।
+- পরে: ব্যবহারকারীর কথায় পুরোনো ৩ APK (Release tts-speed-test) মোছা হয়েছে; একমাত্র অ্যাপ Release `bangla-poruya` / bangla-poruya.apk, আইডি com.rahcare.banglaporuya।
