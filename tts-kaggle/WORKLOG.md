@@ -40,3 +40,8 @@
 ## ২০২৬-১২-২২ (বাংলা পড়ুয়া)
 - ব্যবহারকারী আজই অফলাইনে পড়া চান। `wip-tts-app`-এর টেস্ট অ্যাপ (commit db44d091) পড়ার অ্যাপ হলো: তৈরি coqui নারী কণ্ঠ (ক্লোন করা কণ্ঠ ১ নয়), সংখ্যা গুছানো, বাক্য ধরে পড়া, থামানো, শেয়ার থেকে পড়া। APK: Release tts-speed-test / voice1-test.apk। বিল্ড সফল, ফোনে পরীক্ষা বাকি।
 - পরে: ব্যবহারকারীর কথায় পুরোনো ৩ APK (Release tts-speed-test) মোছা হয়েছে; একমাত্র অ্যাপ Release `bangla-poruya` / bangla-poruya.apk, আইডি com.rahcare.banglaporuya।
+
+## ২০২৬-১২-২২ (কণ্ঠ ১ ট্রেনিং শুরু)
+- ব্যবহারকারী চান অ্যাপে কণ্ঠ ১ (ট্রেনিং-ডেটার কণ্ঠ), তৈরি কণ্ঠ নয়।
+- `wip-tts-app`: tts-train/finetune_body.py + tts-finetune.yml; রান 50981835998 (১৫৯ বাক্য, ~১৪ মিনিট অডিও, lessac থেকে warmstart, সর্বোচ্চ ৩ ঘণ্টা)। ফল Release `kontho1-model`; ব্যর্থ হলে tts-train/finetune-log.txt।
+- পরে: model.onnx+tokens.txt দিয়ে বাংলা পড়ুয়ার কণ্ঠ বদল (espeak-ng-data লাগবে)।
