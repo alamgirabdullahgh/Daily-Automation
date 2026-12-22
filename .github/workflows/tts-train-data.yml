@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [wip-tts-app]
-    paths: ['tts-train/kernel_body.py', 'tts-train/push.py', '.github/workflows/tts-train-data.yml']
+    paths: ['tts-train/kernel_body.py', 'tts-train/push.py', 'tts-train/sentences.py', '.github/workflows/tts-train-data.yml']
 concurrency:
   group: tts-kaggle
   cancel-in-progress: false
