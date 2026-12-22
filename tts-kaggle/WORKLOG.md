@@ -45,3 +45,4 @@
 - ব্যবহারকারী চান অ্যাপে কণ্ঠ ১ (ট্রেনিং-ডেটার কণ্ঠ), তৈরি কণ্ঠ নয়।
 - `wip-tts-app`: tts-train/finetune_body.py + tts-finetune.yml; রান 50981835998 (১৫৯ বাক্য, ~১৪ মিনিট অডিও, lessac থেকে warmstart, সর্বোচ্চ ৩ ঘণ্টা)। ফল Release `kontho1-model`; ব্যর্থ হলে tts-train/finetune-log.txt।
 - পরে: model.onnx+tokens.txt দিয়ে বাংলা পড়ুয়ার কণ্ঠ বদল (espeak-ng-data লাগবে)।
+- রান 50981835998 ব্যর্থ: ২ GPU-তে DDP চালু হয়ে abort (exit 134)। ঠিক: CUDA_VISIBLE_DEVICES=0 + devices 1, আবার চালানো হলো।
