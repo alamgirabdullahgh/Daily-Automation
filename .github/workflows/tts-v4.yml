@@ -1,0 +1,40 @@
+name: TTS - রূপান্তর ও ট্রেনিং v4
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip-tts-app]
+    paths: ['tts-train/GO5.txt']
+concurrency: { group: tts-kaggle, cancel-in-progress: false }
+permissions: { contents: write }
+env:
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+jobs:
+  vc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle six
+      - run: python3 tts-vc/push.py vc
+      - run: bash tts-vc/wait.sh kontho1-vc
+  train:
+    needs: vc
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle six
+      - run: python3 tts-vc/push.py train
+      - run: bash tts-vc/wait.sh kontho1-finetune4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune4" -p /tmp/o
+          test -f /tmp/o/model.onnx
+          gh release view kontho1-model-v4 >/dev/null 2>&1 || gh release create kontho1-model-v4 --target "$GITHUB_SHA" --title "কণ্ঠ ১ মডেল v4" --notes "Piper ফাইনটিউন; ডেটা: বাংলাদেশি বক্তাদের পড়া (tonmoydaa/sust-tts, OpenSLR ধাঁচ) কণ্ঠ ১-এ রূপান্তরিত; বেস lessac"
+          gh release upload kontho1-model-v4 /tmp/o/model.onnx /tmp/o/model.onnx.json /tmp/o/tokens.txt /tmp/o/last.ckpt /tmp/o/sample*.wav --clobber
+          mkdir -p tts-vc/v4-samples
+          for f in /tmp/o/sample*.wav; do ffmpeg -y -loglevel error -i "$f" -b:a 96k "tts-vc/v4-samples/$(basename "${f%.wav}").mp3"; done
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-vc/v4-samples; git commit -qm "v4 মডেলের নমুনা [skip ci]" && git pull -q --rebase && git push -q
