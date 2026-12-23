@@ -1,85 +1,98 @@
-DS SYSPIN/LIMMITS24_target_speaker_fewshot_samples gated= False files= 0 []
-DS SayantanJoker/SYSPIN_Hindi_Female_TTS gated= False files= 0 []
-DS SayantanJoker/SYSPIN_Hindi_Male_TTS gated= False files= 0 []
-DS Ritwika03/hindi_syspin gated= False files= 0 []
-DS Ritwika03/syspin_merged_with_desc gated= False files= 0 []
-DS Ritwika03/syspin_merged_female_tts gated= False files= 0 []
-DS Ritwika03/syspin_merged_male_tts gated= False files= 0 []
-DS Ritwika03/syspin_hindi_merged gated= False files= 0 []
-DS adarshxs/syspin gated= manual files= 0 []
-DS arpit-tiwari/syspin-telugu-tts gated= False files= 0 []
-DS nikk13/iisc_syspin_tts_hindi-female gated= False files= 0 []
-DS arpit-tiwari/syspin-kannada-tts gated= False files= 0 []
-DS shiprocket-ai/hindi-hindi_syspin gated= manual files= 0 []
-DS Firoj112/maithili_syspin_female_tts_22050 gated= False files= 0 []
-DS shiprocket-ai/IISc_SPICOR_Data gated= manual files= 0 []
-DS kamruzzaman-asif/Bengali-TTS gated= False files= 0 []
-DS kamruzzaman-asif/Bengali-TTS-Small gated= False files= 0 []
-DS kamruzzaman-asif/Bengali-TTS-Medium-V1 gated= manual files= 0 []
-DS sifat1221/Bengali-TTS-Medium-V1 gated= False files= 0 []
-DS SayantanJoker/original_data_bengali_tts gated= False files= 0 []
-DS SayantanJoker/audio_tts_description_bengali gated= False files= 0 []
-DS TTS4ALL/Bengali_TTS gated= False files= 0 []
-DS noor-raghib-12/kamruzzaman-asif-bengali-tts-10GB-formatted gated= False files= 0 []
-DS rwd51/bengali-tts-combined gated= manual files= 0 []
-DS maddi99/bengali-tts-1 gated= False files= 0 []
-DS swapnillo/bengali-tts-dataset-196K gated= False files= 0 []
-DS dipit099/bengali-tts-filtered-v3 gated= manual files= 0 []
-DS dipit099/bengali-tts-excluded-v3 gated= auto files= 0 []
-DS dipit099/bengali-tts-filtered-v3-backup gated= False files= 0 []
-DS smam/bengali-tts-missing-v1 gated= False files= 0 []
-DS dipit099/bengali-tts-yt-test gated= False files= 0 []
-DS smam/bengali-tts-raw-folderized-old gated= manual files= 0 []
-DS smam/bengali-tts-folderized-parquet-stage1 gated= manual files= 0 []
-DS dipit099/bengali-tts-folderized-parquet-stage2 gated= manual files= 0 []
-DS Shubhangi7/bengali-tts-elevenlabs gated= manual files= 0 []
-DS 34data/indic-tts-bengali gated= False files= 0 []
-DS samikhan121/bangla_tts_iitm gated= False files= 0 []
-DS utshobs/bangla-tts gated= False files= 0 []
-DS utshobs/bangla-tts-v2 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-v1 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part01 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part02 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part03 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part04 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part05 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part06 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part07 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part08 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part09 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part10 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part11 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part12 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part13 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part14 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part15 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part16 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part17 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part18 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part19 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part20 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part21 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part22 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part23 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part24 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part25 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part26 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part27 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part28 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part29 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part30 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part31 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part32 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part33 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part34 gated= False files= 0 []
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part35 gated= False files= 0 []
-DS shafaqarefinchowdhury/youtube_tts_dataset_bangla gated= False files= 0 []
-DS EsferSami/bangla-male-dataset gated= False files= 0 []
-DS tareq052/bangla-emotion-male gated= False files= 0 []
-DS SPRINGLab/IndicTTS_Bengali gated= False files= 0 []
-DS Abdullah500/IndicTTS_BengaliOLD gated= False files= 0 []
-DS Abdullah500/IndicTTS-Bengali gated= False files= 0 []
-DS avipri/indictts_bengali gated= False files= 0 []
-SITE <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Text-to-speech synthesizer in nine Indian languages"/><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-7FQ38V1G9B"></script><script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config",
-LINKS ['http://a', 'http://a/c%20d', 'http://cvit.iiit.ac.in/research/projects/cvit-projects/text-to-speech-dataset-for-indianlanguages', 'http://dhvani.sourceforge.net/', 'http://example.com', 'http://fb.me/use-check-prop-types', 'http://momentjs.com/guides/#/warnings/add-inverted-param/', 'http://momentjs.com/guides/#/warnings/define-locale/', 'http://momentjs.com/guides/#/warnings/dst-shifted/', 'http://momentjs.com/guides/#/warnings/js-date/', 'http://momentjs.com/guides/#/warnings/min-max/', 'http://momentjs.com/guides/#/warnings/zone/', 'http://schema.org', 'http://tdil.meity.gov.in/', 'http://www.w3.org/1998/Math/MathML', 'http://www.w3.org/1999/xhtml', 'http://www.w3.org/1999/xlink', 'http://www.w3.org/2000/svg', 'http://www.w3.org/XML/1998/namespace', 'https://anuvaad.bhashini.gov.in/', 'https://audiosyspin.s3.ap-south-1.amazonaws.com/', 'https://blhzbpoisl.execute-api.ap-south-1.amazonaws.com/Test_stage', 'https://censusindia.gov.in/census_and_you/disabled_population.aspx', 'https://docs.google.com/forms/d/e/1FAIpQLScJU552Ul1_oO4k96LQ0RmnQyQhuSvw7BopfQUkUiO8iIxsrw/viewform?embedded=true', 'https://drive.google.com/file/d/1XaSsnSPLtNtMs9m9CTW8k2HTwYS7Pq3y/view?usp=drive_link', 'https://ee.iisc.ac.in/~prasantg/sysgall/bhashinigall.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/gizgall.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/gizvisit.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/limmits.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/limmits24.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/limmits25.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/miscellaneous.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/specom23.php', 'https://ee.iisc.ac.in/~prasantg/sysgall/voicetechforall.php', 'https://eecs.iisc.ac.in/people/bharadwaj-amrutur/', 'https://fb.me/react-async-component-lifecycle-hooks', 'https://git.io/JUIaE#', 'https://goo.gl/maps/Xx7ZSdG2u8Brjx5R6', 'https://huggingface.co/SYSPIN', 'https://iisc.ac.in/', 'https://indiantts.com/', 'https://mui.com/production-error/?code=', 'https://noembed.com/embed?url={url}', 'https://npms.io/search?q=ponyfill.', 'https://reactjs.org/docs/error-decoder.html?invariant=', 'https://reactjs.org/link/react-polyfills', 'https://respin.iisc.ac.in/', 'https://spire.ee.iisc.ac.in/', 'https://spiredatasets.ee.iisc.ac.in/', 'https://spiredatasets.ee.iisc.ac.in/englishttscorpus', 'https://spiredatasets.ee.iisc.ac.in/gujaratittscorpus', 'https://spiredatasets.ee.iisc.ac.in/syspincorpus', 'https://sweetalert.js.org', 'https://syspin.iisc.ac.in', 'https://syspin.iisc.ac.in/evolution-of-tools', 'https://syspin.iisc.ac.in/v1/', 'https://www.cdac.in/index.aspx?id=mc_st_TTS_Bangla', 'https://www.cdac.in/index.aspx?id=mc_st_shruti_drishti', 'https://www.cdac.in/index.aspx?id=mc_st_speech_technology', 'https://www.cgi.com/india/en/experts/raghu-dharmaraju', 'https://www.cse.iitb.ac.in/~vani/', 'https://www.iitm.ac.in/donlab/hts/', 'https://www.linkedin.com/in/amitabh-nag-56039b5/', 'https://www.linkedin.com/in/deekshu50/', 'https://www.linkedin.com/in/jesurajbandekar/', 'https://www.linkedin.com/in/kruti-dalal/', 'https://www.linkedin.com/in/philipp-olbrich-505a71108/', 'https://www.linkedin.com/in/pranav-d-bhat-1864521b4/', 'https://www.readspeaker.com/languages-voices/', 'https://www.youtube.com/embed/2Rhxjq9oazA?si=WBQf79kGQtN2yiXs', 'https://www.youtube.com/embed/3JKOw1ICdQE?si=gkIUBnOsgo2qYydU', 'https://www.youtube.com/embed/3JKOw1ICdQE?si=mqia908rITZvaakL', 'https://www.youtube.com/embed/3JKOw1ICdQE?si=y7de2pV9_-NgaXfP', 'https://www.youtube.com/embed/81W9KFmrQ2w?si=j8X_LjmDtN4APCBW', 'https://www.youtube.com/embed/9-bIH7DC5bI?si=0lnEnlc00OnZyaXF', 'https://www.youtube.com/embed/CK2gN_gCzkk?si=mRPW-QPSvihPM-aj', 'https://www.youtube.com/embed/FypUJ_XamtI?si=uphNe3ZQnecZDJhl', 'https://www.youtube.com/embed/Gs-dzjZgi8I?si=wGH17XrHt-aeGVzw', 'https://www.youtube.com/embed/Mre9vrX82lM', 'https://www.youtube.com/embed/PoBrgI9i58I?si=sQF5n8L2-fLcSUpF']
-CTX ['|contextMenu|controls|controlsList|coords|crossOrigin|data|dateTime|decoding|default|defer|dir|disabled|disablePictureInPicture|disableRemotePlayback|download|draggable|encType|enterKeyHint|fetchpriority|fetchPriority|form|formAction|formEncType|formMethod|formNoValidate|formTarget|frameBorder|headers|height|hidden|high|href|hrefLang|htmlFor|httpEq', 'eturn this.transport.getOutline()},getMetadata:function(){return this.transport.getMetadata()},getData:function(){return this.transport.getData()},getDownloadInfo:function(){return this.transport.downloadInfoCapability.promise},getStats:function(){return this.transport.getStats()},cleanup:function(){this.transport.startCleanup()},destroy:function()', ':function(){return this.transport.getMetadata()},getData:function(){return this.transport.getData()},getDownloadInfo:function(){return this.transport.downloadInfoCapability.promise},getStats:function(){return this.transport.getStats()},cleanup:function(){this.transport.startCleanup()},destroy:function(){return this.loadingTask.destroy()}},e}(),y=fu', 'ty=null,this._passwordCapability=null,this._networkStream=a,this._fullReader=null,this._lastProgress=null,this.pageCache=[],this.pagePromises=[],this.downloadInfoCapability=(0,s.createPromiseCapability)(),this.setupMessageHandler()}return e.prototype={destroy:function(){var e=this;if(this.destroyCapability)return this.destroyCapability.promise;this', 'Error",(function(e){this.loadingTask._capability.reject(new s.UnknownErrorException(e.message,e.details))}),this),e.on("DataLoaded",(function(e){this.downloadInfoCapability.resolve(e)}),this),e.on("PDFManagerReady",(function(e){}),this),e.on("StartRenderPage",(function(e){if(!this.destroyed){var t=this.pageCache[e.pageIndex];t.stats.timeEnd("Page R', 'ts[2];l(this,e),this.isRenderable=a,this.data=t.data,this.layer=t.layer,this.page=t.page,this.viewport=t.viewport,this.linkService=t.linkService,this.downloadManager=t.downloadManager,this.imageResourcesPath=t.imageResourcesPath,this.renderInteractiveForms=t.renderInteractiveForms,this.svgFactory=t.svgFactory,a&&(this.container=this._createContaine', 'is.isRenderable=a,this.data=t.data,this.layer=t.layer,this.page=t.page,this.viewport=t.viewport,this.linkService=t.linkService,this.downloadManager=t.downloadManager,this.imageResourcesPath=t.imageResourcesPath,this.renderInteractiveForms=t.renderInteractiveForms,this.svgFactory=t.svgFactory,a&&(this.container=this._createContainer(n))}return n(e,[', 't.createElement("div");return e.style.height=this.container.style.height,e.style.width=this.container.style.width,e.addEventListener("dblclick",this._download.bind(this)),this.data.hasPopup||!this.data.title&&!this.data.contents||this._createPopup(this.container,e,this.data),this.container.appendChild(e),this.container}},{key:"_download",value:func']
+ORG ['SYSPIN/LIMMITS24_target_speaker_fewshot_samples']
+
+===== SYSPIN/LIMMITS24_target_speaker_fewshot_samples gated False ['license:cc-by-4.0']
+FILES ['.gitattributes', 'README.md', 'fewshot_finetuning_dataset.zip']
+README ---
+license: cc-by-4.0
+---
+
+Few shot and reference files for LIMMITS 24 Challenge - https://sites.google.com/view/limmits24/
+
+IndicTTS speakers are taken from https://www.iitm.ac.in/donlab/tts/detailed_statistics.php
+SPLITS {"splits":[{"dataset":"SYSPIN/LIMMITS24_target_speaker_fewshot_samples","config":"default","split":"train"}],"pending":[],"failed":[]}
+rows ERR Expecting value: line 1 column 1 (char 0)
+
+===== SPRINGLab/IndicTTS_Bengali gated False ['license:cc-by-4.0']
+FILES ['.gitattributes', 'README.md', 'data/train-00000-of-00016.parquet', 'data/train-00001-of-00016.parquet', 'data/train-00002-of-00016.parquet', 'data/train-00003-of-00016.parquet', 'data/train-00004-of-00016.parquet', 'data/train-00005-of-00016.parquet', 'data/train-00006-of-00016.parquet', 'data/train-00007-of-00016.parquet', 'data/train-00008-of-00016.parquet', 'data/train-00009-of-00016.parquet', 'data/train-00010-of-00016.parquet', 'data/train-00011-of-00016.parquet', 'data/train-00012-of-00016.parquet', 'data/train-00013-of-00016.parquet', 'data/train-00014-of-00016.parquet', 'data/train-00015-of-00016.parquet']
+README ---
+dataset_info:
+  features:
+  - name: utterance_id
+    dtype: string
+  - name: text
+    dtype: string
+  - name: audio
+    dtype: audio
+  - name: gender
+    dtype: string
+  splits:
+  - name: train
+    num_bytes: 7694726487.52
+    num_examples: 12852
+  download_size: 6654425645
+  dataset_size: 7694726487.52
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train-*
+license: cc-by-4.0
+task_categories:
+- text-to-speech
+language:
+- bn
+---
+
+# Bengali Indic TTS Dataset
+
+This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers. The dataset contains high-quality speech recordings with corresponding text transcriptions, making it suitable for text-to-speech (TTS) research and development.
+
+## Dataset Details
+
+- **Language**: Bengali
+- **Total Duration**: ~15.06 hours (Male: 10.05 hours, Female: 5.01 hours)
+- **Audio Format**: WAV
+- **Sampling Rate**: 48000Hz
+- **Speakers**: 2 (1 male, 1 female native Bengali speakers)
+- **Content Type**: Monolingual Bengali utterances
+- **Recording Quality**: Studio-quality recordings
+- **Transcription**: Available for all audio files
+
+## Dataset Source
+
+This dataset is derived from the Indic TTS Database, a special corpus of Indian languages developed by the Speech Technology Consortium at IIT Madras. The original database covers 13 major languages of India and contains 10,000+ spoken sentences/utterances for both monolingual and E
+SPLITS {"splits":[{"dataset":"SPRINGLab/IndicTTS_Bengali","config":"default","split":"train"}],"pending":[],"failed":[]}
+ROW {'utterance_id': 'train_bengalimale_00001', 'text': 'শিল্পাঞ্চলে ঢোকার মুখে, স্ন্যাক্সবারে খাবার কিনছিলেন, বহুজাতিক তথ্যপ্রযুক্তি সংস্থার কর্মী, শুভময় বন্দ্যোপাধ্যায়', 'audio': "[{'src': 'https://datasets-server.huggingface.co/assets/SPRINGLab/IndicTTS_Bengali/--/3b30a1c5012f15763fe3069e75167e4dd0", 'gender': 'male'}
+ROW {'utterance_id': 'train_bengalimale_00002', 'text': 'অনুশাসনের পাশাপাশি বেতনবৃদ্ধি ঘটিয়ে, মাওবাদী অধ্যুষিত এলাকায়, পুলিশকর্মীদের পাঠাতে চাইছে, ঝাড়খণ্ড সরকার', 'audio': "[{'src': 'https://datasets-server.huggingface.co/assets/SPRINGLab/IndicTTS_Bengali/--/3b30a1c5012f15763fe3069e75167e4dd0", 'gender': 'male'}
+ROW {'utterance_id': 'train_bengalimale_00003', 'text': 'সংসদে তাঁর মন্ত্রকের অধীনস্থ, রাষ্ট্রায়ত্ত সংস্থাগুলির আর্থিক দায় মেটানোর, প্রতিশ্রুতি দিয়েছিলেন, সন্তোষমোহন', 'audio': "[{'src': 'https://datasets-server.huggingface.co/assets/SPRINGLab/IndicTTS_Bengali/--/3b30a1c5012f15763fe3069e75167e4dd0", 'gender': 'male'}
+
+===== EsferSami/bangla-male-dataset gated False []
+FILES ['.gitattributes', 'README.md', 'data/train-00000-of-00002.parquet', 'data/train-00001-of-00002.parquet']
+README ---
+dataset_info:
+  features:
+  - name: audio
+    dtype:
+      audio:
+        sampling_rate: 16000
+  - name: transcription
+    dtype: string
+  - name: file_path
+    dtype: string
+  splits:
+  - name: train
+    num_bytes: 990866344.392
+    num_examples: 1891
+  download_size: 743191694
+  dataset_size: 990866344.392
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train-*
+---
+
+SPLITS {"splits":[{"dataset":"EsferSami/bangla-male-dataset","config":"default","split":"train"}],"pending":[],"failed":[]}
+ROW {'audio': "[{'src': 'https://datasets-server.huggingface.co/assets/EsferSami/bangla-male-dataset/--/d5c0131776989fe7ef377a59cf60b08", 'transcription': 'এইচআর টেক্সটাইল বাংলাদেশের ভেতরে একাধিক আউটলেটের মাধ্যমে শাড়ি বাচ্চাদের পোশাক মহিলাদের পোশাক এবং অন্যান্য টেক্সটাইল পণ্', 'file_path': '/wavs/ban_00737_00012222450.wav'}
+ROW {'audio': "[{'src': 'https://datasets-server.huggingface.co/assets/EsferSami/bangla-male-dataset/--/d5c0131776989fe7ef377a59cf60b08", 'transcription': 'স্ট্যান্ডার্ড ব্যাংক এ ইসলামী ব্যাংকিং এর সুবিধা রয়েছে', 'file_path': '/wavs/ban_00737_00015581920.wav'}
+ROW {'audio': "[{'src': 'https://datasets-server.huggingface.co/assets/EsferSami/bangla-male-dataset/--/d5c0131776989fe7ef377a59cf60b08", 'transcription': 'লাফার্জ সুরমা সিমেন্ট সর্বাধিক ব্যবহৃত সিমেন্ট উৎপাদন করে', 'file_path': '/wavs/ban_00737_00028634754.wav'}
