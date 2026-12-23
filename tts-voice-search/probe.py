@@ -1,30 +1,40 @@
-import json, urllib.request, subprocess, os, re, zipfile, numpy as np, librosa, soundfile as sf
+import json, urllib.request, urllib.parse, collections, re, time
 def get(u):
-    with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'probe'}), timeout=900) as r: return r.read()
-for u in ['https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/raw/main/README.md',
-          'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/raw/main/README.md',
-          'https://raw.githubusercontent.com/mizba-grad/BanglaKontho/main/README.md']:
-    try: print('\n==',u,'\n',get(u).decode('utf-8','replace')[:1500])
-    except Exception as e: print(u,'ERR',e)
-os.makedirs('tts-voice-search/samples',exist_ok=True)
-subprocess.run('curl -sSL --retry 10 -C - -o /tmp/s.zip "https://zenodo.org/records/4526477/files/SUBESCO.zip?download=1"',shell=True,check=True)
-z=zipfile.ZipFile('/tmp/s.zip'); W={}
-for n in z.namelist():
-    m=re.match(r'M_(\d+)_[^_]+_S_(\d+)_([A-Z]+)_(\d+)\.wav$', n.split('/')[-1])
-    if m: W[(int(m[1]),int(m[2]),m[3],int(m[4]))]=n
-def load(k): return librosa.load(z.extract(W[k],'/tmp/x'),sr=48000)[0]
-def pitch(y):
-    f0,_,_=librosa.pyin(librosa.resample(y,orig_sr=48000,target_sr=16000),fmin=60,fmax=400,sr=16000); return float(np.nanmedian(f0))
-P={s:pitch(np.concatenate([load(k) for k in sorted(W) if k[0]==s and k[2]=='NEUTRAL' and k[3]==1][:5])) for s in sorted({k[0] for k in W})}
-print('PITCH',{s:round(v) for s,v in P.items()})
-for rank,s in enumerate(sorted(P,key=P.get)[:2],1):
-    out=[]
-    for e in ['NEUTRAL','HAPPY','SAD','ANGRY','SURPRISE']:
-        for sent in (1,2):
-            ks=[k for k in sorted(W) if k[:3]==(s,sent,e)]
-            if ks:
-                y,_=librosa.effects.trim(load(ks[0]),top_db=40); out+=[y,np.zeros(14400,dtype=np.float32)]
-        out.append(np.zeros(48000,dtype=np.float32))
-    sf.write('/tmp/a.wav',np.concatenate(out),48000)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-b:a','128k','tts-voice-search/samples/bd_abeg_%d.mp3'%rank],check=True)
-    print('speaker',s,'pitch',round(P[s]))
+    with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'probe'}), timeout=120) as r: return r.read().decode('utf-8','replace')
+def J(u): return json.loads(get(u))
+print('### ARCHIVE')
+for q in ['(language:(ben) OR language:(Bengali) OR language:(bangla)) AND mediatype:audio AND collection:librivoxaudio',
+          '(language:(ben) OR language:(Bengali) OR language:(bangla)) AND mediatype:audio AND licenseurl:*publicdomain*',
+          '(language:(ben) OR language:(Bengali) OR language:(bangla)) AND mediatype:audio AND licenseurl:*licenses\\/by*']:
+    try:
+        d=J('https://archive.org/advancedsearch.php?'+urllib.parse.urlencode([('q',q),('rows','30'),('output','json'),('sort[]','item_size desc')]+[('fl[]',f) for f in ('identifier','title','creator','runtime','item_size','licenseurl')]))['response']
+        print('Q',d['numFound'],q[-30:])
+        for x in d['docs']: print(' ',x.get('identifier'),'|',str(x.get('title'))[:60],'|',str(x.get('creator'))[:40],'|',x.get('runtime'),'|',x.get('item_size',0)//10**6,'MB |',str(x.get('licenseurl'))[-25:])
+    except Exception as e: print('arch ERR',e)
+print('### OPENSLR')
+for n,u in [('53','https://www.openslr.org/resources/53/utt_spk_text.tsv'),('37','https://www.openslr.org/resources/37/bn_bd/line_index.tsv'),('37b','https://www.openslr.org/resources/37/bn_bd.zip.txt')]:
+    try:
+        L=[l.split('\t') for l in get(u).splitlines() if l]
+        c=collections.Counter((l[1] if n=='53' else '_'.join(l[0].split('_')[:2])) for l in L)
+        print(n,'utts',len(L),'speakers',len(c),'top',c.most_common(12))
+    except Exception as e: print(n,'ERR',e)
+print('### HF')
+seen={}
+for q in ['bangla','bengali','bn_bd','bangladesh speech','bangla audiobook','bangla speech','bengali speech male','bangla emotion','bangla story','bangla podcast','bangla single speaker']:
+    try:
+        for d in J('https://huggingface.co/api/datasets?limit=100&sort=downloads&search='+urllib.parse.quote(q)): seen[d['id']]=d
+    except Exception as e: print(q,e)
+keys=re.compile(r'tts|voice|audiobook|male|story|podcast|emotion|speaker|natok',re.I)
+C=[i for i,d in seen.items() if keys.search(i) and not d.get('gated')]
+print('datasets',len(seen),'candidates',len(C))
+for i in C:
+    if re.search(r'part\d+$',i) and not i.endswith('part01'): continue
+    try:
+        inf=J('https://huggingface.co/api/datasets/'+i); card=get('https://huggingface.co/datasets/%s/raw/main/README.md'%i)
+    except Exception as e: card=''; inf=inf if 'inf' in dir() else {}
+    lic=[t.split(':')[1] for t in inf.get('tags',[]) if t.startswith('license:')]
+    body=re.sub(r'^---.*?\n---','',card,flags=re.S)
+    hit=[l.strip()[:150] for l in body.splitlines() if re.search(r'hour|speaker|male|source|youtube|audiobook|ঘণ্টা',l,re.I)][:4]
+    num=re.search(r'num_examples: (\d+)',card); size=re.search(r'dataset_size: (\d+)',card)
+    print('DS',i,lic,'n=',num and num[1],'GB=',size and round(int(size[1])/1e9,1),'dl=',inf.get('downloads'),hit)
+    time.sleep(0.3)
