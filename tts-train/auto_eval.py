@@ -19,10 +19,11 @@ def f0stats(x):
     cents = 1200 * np.log2(v)
     rough = float(np.median(np.abs(np.diff(cents))))   # পাশাপাশি ফ্রেমের সুর-লাফ (সেন্ট): বেশি = কাঁপা
     return rough, float(np.std(cents) / 100)            # সুরের ওঠানামা (সেমিটোন)
-zipfile.ZipFile('ds.zip').extractall('ds')
+zipfile.ZipFile(os.environ.get('EVAL_ZIP', 'ds.zip')).extractall('ds')
 rows = [l.split('|', 1) for l in open('ds/metadata.csv', encoding='utf-8').read().splitlines() if '|' in l]
 random.Random(7).shuffle(rows); rows = rows[:N]
-ref = emb(load('tts-gen/voices/voice1.mp3'))
+refx = load('tts-gen/voices/voice1.mp3'); ref = emb(refx)
+print('কণ্ঠ ১ রেফারেন্স নিজের কাঁপা/ওঠানামা:', f0stats(refx), flush=True)
 T = {}
 for i, t in rows:
     x = load(f'ds/wavs/{i}.wav'); T[i] = dict(x=x, e=emb(x), dur=len(x) / SR, f=f0stats(x))
