@@ -12,3 +12,4 @@
 - (রাত ১১:৪৫) রান 51392348353 দেখা: চলছে। শেষ হলে Release kontho1-model-v4 ও tts-vc/v4-samples/ যাচাই করে নমুনা দিতে হবে।
 - (রাত ১১:৫০) রান 51392348353: ধাপ ১ (রূপান্তর) তখনও চলছে, ট্রেনিং শুরু হয়নি। খোলা প্রশ্ন: আন্তর্জাতিক কার্ড আছে কি (Modal)? পেইড Claude/API key আছে কি? ফোনের Android সংস্করণ কত?
 - পাবলিক করার অনুরোধ: করা হয়নি। origin/token-result-এর result.json-এ Google refresh token, firebase-config-এর config.txt-এ API key। প্রস্তাব: token বাতিল, আর Actions-এর অপেক্ষার ধাপ বদলানো।
+- (২০২৬-১২-২৪) রান 51392348353: রূপান্তর (kontho1-vc) সফল; train job ০ ধাপে ব্যর্থ। নতুন রান 51401365853 (tts-v4-start.yml)-ও ০ ধাপে ব্যর্থ। সম্ভবত প্রাইভেট রিপোর ফ্রি Actions মিনিট শেষ (নিশ্চিত নয়)। ব্যবহারকারীকে Kaggle-এ হাতে চালানোর ফাইল দেওয়া হয়েছে (tts-train/finetune_body4.py; input: kontho1-vc, kontho1-finetune2; নাম kontho1-finetune4)।
