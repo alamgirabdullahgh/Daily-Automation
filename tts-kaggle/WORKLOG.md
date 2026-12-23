@@ -11,3 +11,4 @@
 - ডেটা: ১৮৯১ ক্লিপ, ৬ বক্তা, line_index.tsv। ওয়ার্কফ্লো tts-v4.yml (GO5.txt): kontho1-vc -> kontho1-finetune4 (৪.৫ ঘণ্টা) -> Release kontho1-model-v4 + নমুনা tts-vc/v4-samples/। নমুনা শুনিয়ে অনুমতি, তারপর APK।
 - (রাত ১১:৪৫) রান 51392348353 দেখা: চলছে। শেষ হলে Release kontho1-model-v4 ও tts-vc/v4-samples/ যাচাই করে নমুনা দিতে হবে।
 - (রাত ১১:৫০) রান 51392348353: ধাপ ১ (রূপান্তর) তখনও চলছে, ট্রেনিং শুরু হয়নি। খোলা প্রশ্ন: আন্তর্জাতিক কার্ড আছে কি (Modal)? পেইড Claude/API key আছে কি? ফোনের Android সংস্করণ কত?
+- পাবলিক করার অনুরোধ: করা হয়নি। origin/token-result-এর result.json-এ Google refresh token, firebase-config-এর config.txt-এ API key। প্রস্তাব: token বাতিল, আর Actions-এর অপেক্ষার ধাপ বদলানো।
