@@ -1,0 +1,17 @@
+name: কণ্ঠ খোঁজা - শুধু পড়া
+on:
+  push:
+    branches: [wip-tts-app]
+    paths: ['tts-voice-search/probe.py']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tts-voice-search/probe.py > tts-voice-search/result.txt 2>&1 || true
+      - run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-voice-search/result.txt; git commit -m "কণ্ঠ খোঁজার ফল" && git pull -q --rebase && git push
