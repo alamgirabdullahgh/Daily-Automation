@@ -1,0 +1,22 @@
+name: স্বয়ংক্রিয় মূল্যায়ন - ছোট মডেল বনাম কণ্ঠ ১
+on:
+  workflow_dispatch:
+  push:
+    branches: [wip-tts-app]
+    paths: ['.github/workflows/auto-eval.yml', 'tts-train/auto_eval.py']
+permissions: { contents: write }
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers librosa soundfile piper-tts onnxruntime
+          gh release download tts-train-data-v2 -p dataset.zip -O ds.zip
+          mkdir -p m1 m3; gh release download kontho1-model -p 'model.onnx*' -D m1; gh release download kontho1-model-v3 -p 'model.onnx*' -D m3
+          python3 tts-train/auto_eval.py 2>&1 | grep -vE 'Warning|warn' | tail -20
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-train/eval && git commit -m "স্বয়ংক্রিয় মূল্যায়নের ফল" && git pull -q --rebase && git push
