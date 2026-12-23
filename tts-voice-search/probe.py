@@ -1,36 +1,30 @@
-import json, io, urllib.request, subprocess, os, collections, numpy as np, librosa, soundfile as sf
-import pyarrow.parquet as pq
+import json, urllib.request, subprocess, os, re, zipfile, numpy as np, librosa, soundfile as sf
 def get(u):
-    with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'probe'}), timeout=600) as r: return r.read()
-D='sulabhkatiyar/indic-tts-mini-24k'
-info=json.loads(get('https://huggingface.co/api/datasets/'+D)); files=[s['rfilename'] for s in info['siblings']]
-print('gated',info.get('gated'),'files',len(files))
-bn=[f for f in files if 'bn' in f.lower() and f.endswith('.parquet')]; print(bn[:20], files[:8])
-male=[f for f in bn if 'bn_m' in f.lower()] or bn or [f for f in files if f.endswith('.parquet')]
-open('/tmp/a.parquet','wb').write(get('https://huggingface.co/datasets/%s/resolve/main/%s'%(D,male[0])))
-pf=pq.ParquetFile('/tmp/a.parquet'); print(male[0], pf.schema_arrow.names, pf.metadata.num_rows)
-meta=[n for n in pf.schema_arrow.names if n!='audio']
-rows=pf.read(columns=meta).to_pylist()
-print('SAMPLE',rows[:3])
-for c in meta:
-    cnt=collections.Counter(str(r[c]) for r in rows)
-    if len(cnt)<40: print('COL',c,cnt.most_common(40))
+    with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'probe'}), timeout=900) as r: return r.read()
+for u in ['https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/raw/main/README.md',
+          'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/raw/main/README.md',
+          'https://raw.githubusercontent.com/mizba-grad/BanglaKontho/main/README.md']:
+    try: print('\n==',u,'\n',get(u).decode('utf-8','replace')[:1500])
+    except Exception as e: print(u,'ERR',e)
 os.makedirs('tts-voice-search/samples',exist_ok=True)
-for st,name in [('CONV','rasa_kotha'),('BOOK','rasa_golpo')]:
-    c=[r for r in rows if r['style_raw']==st and 3<r['duration_s']<15]
-    c.sort(key=lambda r:(not any(x in r['text'] for x in '!?'), r['rank']))
-    out=[]; tot=0
-    for r in c:
-        a=r['member_offset']; b=a+r['member_size']-1
-        q=urllib.request.Request('https://huggingface.co/datasets/%s/resolve/main/%s'%(D,r['shard']),headers={'Range':'bytes=%d-%d'%(a,b),'User-Agent':'probe'})
-        raw=urllib.request.urlopen(q,timeout=300).read(r['member_size'])
-        open('/tmp/c.bin','wb').write(raw)
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/c.bin','-ar','24000','-ac','1','/tmp/c.wav'],check=True)
-        y,_=librosa.load('/tmp/c.wav',sr=24000)
-        out+=[y,np.zeros(9600,dtype=np.float32)]; tot+=len(y)/24000
-        if tot>=40: break
-    y=np.concatenate(out); sf.write('/tmp/a.wav',y,24000)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-b:a','128k','tts-voice-search/samples/%s.mp3'%name],check=True)
-    f0,_,_=librosa.pyin(librosa.resample(y,orig_sr=24000,target_sr=16000),fmin=60,fmax=400,sr=16000)
-    print(name,'sec',round(tot,1),'pitch_Hz',round(float(np.nanmedian(f0))))
-print('RASA_mirrors',[(d['id'],d.get('gated')) for d in json.loads(get('https://huggingface.co/api/datasets?search=rasa&limit=100&full=true')) if any(k in d['id'].lower() for k in ('indic','beng','bn','ai4b','emo','express'))])
+open('/tmp/s.zip','wb').write(get('https://zenodo.org/records/4526477/files/SUBESCO.zip?download=1'))
+z=zipfile.ZipFile('/tmp/s.zip'); W={}
+for n in z.namelist():
+    m=re.match(r'M_(\d+)_[^_]+_S_(\d+)_([A-Z]+)_(\d+)\.wav$', n.split('/')[-1])
+    if m: W[(int(m[1]),int(m[2]),m[3],int(m[4]))]=n
+def load(k): return librosa.load(z.extract(W[k],'/tmp/x'),sr=48000)[0]
+def pitch(y):
+    f0,_,_=librosa.pyin(librosa.resample(y,orig_sr=48000,target_sr=16000),fmin=60,fmax=400,sr=16000); return float(np.nanmedian(f0))
+P={s:pitch(np.concatenate([load(k) for k in sorted(W) if k[0]==s and k[2]=='NEUTRAL' and k[3]==1][:5])) for s in sorted({k[0] for k in W})}
+print('PITCH',{s:round(v) for s,v in P.items()})
+for rank,s in enumerate(sorted(P,key=P.get)[:2],1):
+    out=[]
+    for e in ['NEUTRAL','HAPPY','SAD','ANGRY','SURPRISE']:
+        for sent in (1,2):
+            ks=[k for k in sorted(W) if k[:3]==(s,sent,e)]
+            if ks:
+                y,_=librosa.effects.trim(load(ks[0]),top_db=40); out+=[y,np.zeros(14400,dtype=np.float32)]
+        out.append(np.zeros(48000,dtype=np.float32))
+    sf.write('/tmp/a.wav',np.concatenate(out),48000)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-b:a','128k','tts-voice-search/samples/bd_abeg_%d.mp3'%rank],check=True)
+    print('speaker',s,'pitch',round(P[s]))
