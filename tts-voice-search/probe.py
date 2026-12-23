@@ -20,11 +20,3 @@ try:
         p='/tmp/i%d.wav'%n; open(p,'wb').write(get(r['row']['audio'][0]['src'])); ps.append(p)
     save('indictts_purush', ps)
 except Exception as e: print('indic ERR',e)
-try:
-    open('/tmp/f.zip','wb').write(get('https://huggingface.co/datasets/SYSPIN/LIMMITS24_target_speaker_fewshot_samples/resolve/main/fewshot_finetuning_dataset.zip'))
-    z=zipfile.ZipFile('/tmp/f.zip'); names=z.namelist()
-    print('ZIP', len(names), sorted({'/'.join(n.split('/')[:-1]) for n in names}))
-    bn=[n for n in names if n.lower().endswith('.wav') and ('bn' in n.lower() or 'beng' in n.lower())]
-    print('BN', bn[:10])
-    if bn: save('limmits_bangla', [z.extract(n,'/tmp/z') for n in bn[:12]])
-except Exception as e: print('fewshot ERR',e)
