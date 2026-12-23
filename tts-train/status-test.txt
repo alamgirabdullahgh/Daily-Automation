@@ -1,0 +1,16 @@
+অবস্থা: failure (2026-12-23 11:39:04 UTC)
+,{"stream_name":"stdout","time":511.944982428,"data":"অগ্রগতি 10 রাখা, 0 বাদ, মোট 10/40 511s\n"}
+,{"stream_name":"stdout","time":673.086058337,"data":"অগ্রগতি 15 রাখা, 0 বাদ, মোট 15/40 672s\n"}
+,{"stream_name":"stdout","time":859.357748346,"data":"অগ্রগতি 20 রাখা, 0 বাদ, মোট 20/40 858s\n"}
+,{"stream_name":"stdout","time":1053.127084891,"data":"অগ্রগতি 25 রাখা, 0 বাদ, মোট 25/40 1052s\n"}
+,{"stream_name":"stdout","time":1243.060473233,"data":"অগ্রগতি 30 রাখা, 0 বাদ, মোট 30/40 1242s\n"}
+,{"stream_name":"stdout","time":1440.559631047,"data":"অগ্রগতি 35 রাখা, 0 বাদ, মোট 35/40 1439s\n"}
+,{"stream_name":"stdout","time":1633.912570233,"data":"অগ্রগতি 40 রাখা, 0 বাদ, মোট 40/40 1633s\n"}
+,{"stream_name":"stdout","time":1634.483827254,"data":"DONE 40 বাদ 0\n"}
+,{"stream_name":"stderr","time":1641.801632103,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1641.801662698,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1642.002322568,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1642.00234625,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1642.742296593,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1643.684462433,"data":"[NbConvertApp] Writing 420791 bytes to __results__.html\n"}
+]
