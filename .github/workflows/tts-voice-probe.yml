@@ -12,8 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install -q librosa soundfile pyarrow
-      - run: python3 tts-voice-search/probe.py > tts-voice-search/result.txt 2>&1 || true
+      - run: pip install -q librosa soundfile pyarrow kaggle
+      - env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tts-voice-search/probe.py > tts-voice-search/result.txt 2>&1 || true
       - run: |
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
           git add tts-voice-search/result.txt tts-voice-search/samples; git commit -m "কণ্ঠ খোঁজার ফল" && git pull -q --rebase && git push
