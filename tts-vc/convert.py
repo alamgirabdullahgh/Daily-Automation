@@ -9,7 +9,9 @@ for n, f in enumerate(['tts-gen/voices/voice1.mp3'] + sorted(glob.glob('/tmp/ds/
 wav('tts-voice-search/samples/bd_sust_0.mp3', '/tmp/src.wav')
 vc = torch.hub.load('bshall/knn-vc', 'knn_vc', prematched=True, trust_repo=True, device='cpu')
 q = vc.get_features('/tmp/src.wav')
-m = vc.get_matching_set(refs)
+refs = [r for r in refs if sf.info(r).duration > 0.5]
+print("ref", len(refs), flush=True)
+m = vc.get_matching_set(refs, vad_trigger_level=0)
 out = vc.match(q, m, topk=4)
 sf.write('/tmp/out.wav', out.numpy(), 16000)
 import os; os.makedirs('tts-vc/out', exist_ok=True)
