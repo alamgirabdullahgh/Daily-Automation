@@ -1,81 +1,88 @@
-
-== https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/raw/main/README.md 
- ---
-language:
-- bn
-license: cc-by-4.0
-task_categories:
-- text-to-speech
-tags:
-- bangla
-- bengali
-- bangladeshi-bangla
-- tts
-- audio
-size_categories:
-- 1K<n<10K
----
-
-# Bangladeshi Bangla TTS dataset v1 (partial upload)
-
-An early, **incomplete** upload of the Bangladeshi Bangla TTS dataset. Use the complete version, split into 35
-parts: [bangladeshi-bangla-tts-dataset-part01](https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01) … `bangladeshi-bangla-tts-dataset-part35`
-(the part01 card lists all 35 with counts).
-
-> 🏠 **[Start here: Bangladeshi Bangla TTS Hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)** · Collections: [BanglaBox](https://huggingface.co/collections/EMTIAZZ/banglabox-bangladeshi-bangla-tts-6b0d97172f6a1d4f6c086f81) · [Models](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) · [Datasets](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) · [Demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) · [All repos](https://huggingface.co/EMTIAZZ)
-
-## What is here
-
-| | |
-|---|---|
-| Audio | 9,984 WAV files at the repository root (mono, 16-bit, 22,050 Hz), 2.0 GB |
-| `audio_mapping_merged.csv` | 109,982 rows of `audio_file.wav\|bangla_text`, the transcripts for the **whole** dataset |
-
-Most rows of the CSV point to clips that are not in this repo; they are in the 35 parts.
-
-## 
-
-== https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/raw/main/README.md 
- ---
-language:
-- bn
-license: cc-by-4.0
-task_categories:
-- text-to-speech
-tags:
-- bangla
-- bengali
-- bangladeshi-bangla
-- tts
-- audio
-size_categories:
-- 1K<n<10K
----
-
-# Bangladeshi Bangla TTS dataset, part 1 of 35
-
-Part 1 of a 123,970-clip Bangladeshi Bangla speech dataset for text-to-speech, split into 35
-repositories of 3,542 clips each (about 24 GB in total).
-
-> 🏠 **[Start here: Bangladeshi Bangla TTS Hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)** · Collections: [BanglaBox](https://huggingface.co/collections/EMTIAZZ/banglabox-bangladeshi-bangla-tts-6b0d97172f6a1d4f6c086f81) · [Models](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) · [Datasets](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) · [Demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) · [All repos](https://huggingface.co/EMTIAZZ)
-
-## This part
-
-| | |
-|---|---|
-| Audio | 3,542 WAV files in `audio/` (mono, 16-bit, 22,050 Hz), 0.71 GB |
-| Transcripts | `audio_mapping.csv`: 3,542 rows of `audio_file.wav\|bangla_text` |
-| Clips without a transcript | 0 |
-
-Across all 35 parts there are 109,982 transcripts for 123,970 clips;
-13,988 clips have no transcript and should be left out of TTS training.
-
-## Quick start
-
-```bash
-pip install -U "huggingface_hub[cli]"
-huggingface-cli download EMTIAZZ/bangladeshi-bangla-tts-dataset-part01 --repo-type da
-https://raw.githubusercontent.com/mizba-grad/BanglaKontho/main/README.md ERR HTTP Error 404: Not Found
-PITCH {1: 139, 2: 157, 3: 166, 4: 173, 5: 131, 6: 133, 7: 157, 8: 141, 9: 117, 10: 110}
-speaker 10 pitch 110
-speaker 9 pitch 117
+### ARCHIVE
+Q 0 o AND collection:librivoxaudio
+Q 121  AND licenseurl:*publicdomain*
+  JumuarKhutba_27082013 | Jumuar Khutba | Shaikhul Hadith Mufti Jashimuddin Rahman | None | 9608 MB | rg/publicdomain/mark/1.0/
+  AminaKhanAudio | Amina Khan -Bangla Islamic Audio library | None | None | 8653 MB | rg/publicdomain/zero/1.0/
+  bengali-abdul-basit-qirat-and-translation-mp-3-audio | Abdul Basit Qirat বাংলা কুরআন – Muniruddin Ahmed Tafaseer &  | www.alqurantranslation.com | None | 4068 MB | rg/publicdomain/mark/1.0/
+  aqidahalwaasitiyyahpart02bysheikhmotiurrahmanmadani | আক্বীদাহ আল ওয়াসেতিয়া (১২৮ বিট ভার্সন) | মতিউর রহমান মাদানী | None | 2644 MB | rg/publicdomain/zero/1.0/
+  bangla-quran-translation-and-tafaseer-by-sheikh-abdul-qayum | Bangla Quran Translation বাংলা কুরআন অনুবাদ – Sheikh Abdul Q | www.alqurantranslation.com | None | 2125 MB | rg/publicdomain/mark/1.0/
+  bangla-quran-translation-and-tafaseer-by-motiur-rahman-madni | Bangla Quran Translation বাংলা কুরআন অনুবাদ – Motiur Rahman  | www.alqurantranslation.com | None | 2097 MB | rg/publicdomain/mark/1.0/
+  VishvaBharati-PaniniiyaVyakaranam-in-Bangla | VishvaBharati-PaniniiyaVyarakanam-in-Bangla | Swarup | None | 1960 MB | rg/publicdomain/mark/1.0/
+  BVKS-Bangla | BVKS-Bangla-Archive | His Holiness Bhakti Vikasa Swami | None | 1299 MB | rg/publicdomain/mark/1.0/
+  2121BnSocializationInParadise | HereAfter Series Bangla By Anwar Al Awlaki | https://www.amuslim-mind.com/ | None | 1140 MB | rg/publicdomain/zero/1.0/
+  RasulpurMahfilFebruary_2016 | Rasulpur Mahfil February_2016 | Ha-mim Zubaer | None | 1091 MB | rg/publicdomain/mark/1.0/
+  BNG-BVKS | BNG-BVKS | His Holiness Bhakti Vikasa Swami | None | 932 MB | rg/publicdomain/mark/1.0/
+  Rasulpur-Mahfil-November-2015 | Rasulpur Mahfil November_2015 | Ha-mim Zubaer | None | 899 MB | rg/publicdomain/mark/1.0/
+  OpeningYourHeart | Opening Your Heart | None | None | 896 MB | rg/publicdomain/mark/1.0/
+  rasulpur-mahfil-november-21016 | Rasulpur Mahfil November_2016 | Ha-mim Zubaer | None | 881 MB | rg/publicdomain/mark/1.0/
+  Gojol | Gojol | Gojol | None | 859 MB | rg/publicdomain/mark/1.0/
+  1.1.QuranTafseerSuraAlFatihaPart1 | 1.1. Quran Tafseer Sura Al Fatiha Part 1 | Nadda Sarkar Bari Jame Masjid | None | 831 MB | rg/publicdomain/mark/1.0/
+  music_001 | Music | Music | None | 793 MB | rg/publicdomain/mark/1.0/
+  bengali-quran-translation-qirat-and-bangla-translation | Bangla Quran Translation বাংলা কুরআন অনুবাদ – Qirat & Bangla | www.alqurantranslation.com | None | 643 MB | rg/publicdomain/mark/1.0/
+  gaurav_das_all_works | Gaurav Das Collection | Gaurav Das | None | 567 MB | rg/publicdomain/mark/1.0/
+  chander_pahar | Chander Pahar | Gaurav Das | None | 561 MB | rg/publicdomain/mark/1.0/
+  the-hereafter_202207 | পরকালের পথে যাত্রা - The Hereafter | The Hereafter | None | 526 MB | rg/publicdomain/mark/1.0/
+  faraker-dorshon-class | Philosophy of difference study class in Bengali | Shamik Sarkar | None | 469 MB | rg/publicdomain/mark/1.0/
+  ajoymondol297_gmail_20160623 | মানবদূষণমুক্ত ও সকলমানবজাতির জন্য করুণাময়ম স্রষ্টা প্রত্যাদি | None | None | 429 MB | rg/publicdomain/mark/1.0/
+  20250325_20250325_1531 | উস্তাদ আবু সুফিয়ান (হাফিজাহুল্লাহ) এর বয়ান | আল মুনাদী মিডিয়া | None | 414 MB | rg/publicdomain/mark/1.0/
+  bengali-qirat-and-translation-mp-3-audio | Qirat Abdul Rehman Hudafi বাংলা কুরআন – Imam Azhur Islam Taf | www.alqurantranslation.com | None | 351 MB | rg/publicdomain/mark/1.0/
+  DiscussionObCaste-Bengali-1March20-SAMATARISTAHAR | DiscussionObCaste-Bengali-1March20-SAMATARISTAHAR | EM | None | 315 MB | rg/publicdomain/mark/1.0/
+  bn_audio_bible | bn_audio_bible | None | None | 312 MB | rg/publicdomain/mark/1.0/
+  Fossils-Volume-1 | Fossils (2001) | None | None | 279 MB | rg/publicdomain/zero/1.0/
+  shaikh-tamim-al-adnani_audio | Shaikh Tamim Al Adnani | Shaikh Tamim Al Adnani | None | 268 MB | rg/publicdomain/mark/1.0/
+  17_20241214 | নামাম্রিত | None | None | 252 MB | rg/publicdomain/mark/1.0/
+Q 310  AND licenseurl:*licenses\/by*
+  wbri_washington_bangla_radio_broadcasts_in_bengali | WBRi Washington Bangla Radio USA Recordings Archive 2008-201 | Supratim Sanyal | None | 39901 MB | rg/licenses/by-nc-nd/4.0/
+  SBbn1506AllBhagavatamKatha_PurushottamVrata1p | SBbn1506 Shrimad Bhagavatam katha, Purushottam Vrata, 1st pa | Shyam Das Baba | None | 23989 MB | s.org/licenses/by-sa/3.0/
+  SBbn1507AllBhagavatamKatha_PurushottamVrata2part | SBbn1507 Shrimad Bhagavatam katha, Purushottam Vrata, 1st pa | Shyam Das Baba | None | 20972 MB | s.org/licenses/by-sa/3.0/
+  islami-protishtha-1 | ইসলাম প্রতিষ্টা - সমকালিন ভাবনায় সৃষ্ট ভ্রান্তি নিরসন | ইসলামিক অডিওবুক | None | 10999 MB | s.org/licenses/by-nc/4.0/
+  SBbn2015BengaliBhagwatKatha2015SrimadBhagawatamOnPurushottamVravaByShyamDasBabaBhagawataMahapurana | SBbn2015 Bengali Bhagwat katha 2015, Srimad Bhagawatam, on P | Shyam Das Baba | None | 8594 MB | s.org/licenses/by-sa/4.0/
+  ShyamAnandaGaudiyaMathMidnapur2015AudioGaudiyaDarshanGuruTattvaGuruKripaPrabhupad | ShyamAnanda Gaudiya math, Midnapur 2015Audio, Gaudiya Darsha | Shyam Das Baba | None | 7455 MB | s.org/licenses/by-sa/3.0/
+  SBbn2014BengaliBhagwatKatha2014SrimadBhagawatamBhagawataMahapuranaParamahamsaSamhita | SBbn2014 Bengali Bhagwat katha 2014, Srimad Bhagawatam, Bhag | Shyam Das Baba | None | 7351 MB | s.org/licenses/by-sa/4.0/
+  RabindraSangeet_201504 | লসওয়াল্ডের রবীন্দ্র সংগীত সংগ্রহ Loswald's Rabindra Sangeet  | বিভিন্ন শিল্পী Many artists | None | 7229 MB | rg/licenses/by-nc-nd/3.0/
+  ShyamDasBabaHarikatha2012-13Bengali | Shyam Das Baba Harikatha 2012-13, bengali | Shyam Das Baba | None | 6270 MB | s.org/licenses/by-sa/3.0/
+  SBbn2016BengaliHarikathaOfShyamDasBaba2016 | SBbn2016 Bengali Harikatha of Shyam Das Baba 2016 | Shyam Das Baba | None | 5035 MB | s.org/licenses/by-sa/3.0/
+  sb2020All-Gaudiya-kirtans-by-Srila-ShyamBaba | SB2020 All Gaudiya Kirtans by Srila Shyam Baba | Shyam Das Baba | None | 3822 MB | s.org/licenses/by-sa/4.0/
+  audiobook-bn | দ্য রিকভারি কার্নেল সম্পূর্ণ প্রোটোকল সংকলন। Audiobook BN | J R Token | None | 3596 MB | s.org/licenses/by-nd/4.0/
+  SBbn1509061Janmastami | Janmashtami. Appearance of Sri Krishna, Srila Prabhupad - Ha | Shyam Das Baba | None | 3054 MB | s.org/licenses/by-sa/3.0/
+  TranslationOfTheMeaningsOfTheNobleQuranInBangla64kbMp3 | Quran in Bangla 64kb mp3 | JpnMuslim | None | 2672 MB | rg/licenses/by-nc-nd/3.0/
+  SBbn160103BVVamanaAvirbhavPushpanjaliVaniSvarupDikshaPracharGuruTattva | SBbn160102-3Audio BVVamana Avirbhav Pushpanjali Vani Svarup  | Shyam Das Baba | None | 2405 MB | s.org/licenses/by-sa/3.0/
+  jubaer | Maulana Zubair Ahmad Ansari | Almodina.com | None | 2313 MB | rg/licenses/by-nc-nd/3.0/
+  SBbn2017GuruTattva_GaudiyaMath_PracharSankirtan-ShyamBaba | SBbn2017GuruTattva_GaudiyaMath_PracharSankirtan-ShyamBaba | Shyam Das Baba | None | 2086 MB | s.org/licenses/by-sa/3.0/
+  SBbn150618BhagavatamMahima | Srimad Bhagavatam Mahima, beginning of Purushottam Vrata & M | Shyam Das Baba | None | 1852 MB | s.org/licenses/by-sa/3.0/
+  SBbn1506222Bhagavatam121ParamAtmaNaradaVyasaSamvatSravanaKirtananSmaranam | SBbn 150622 2 Bhagavatam 121 Param Atma Narada Vyasa Samvat  | Shyam Das Baba | None | 1405 MB | s.org/licenses/by-sa/3.0/
+  YatharthGeetaBengaliAudio | Yatharth Geeta - Srimad Bhagavad Gita - Bengali (Audio) | Swami Adgadanand | None | 1341 MB | rg/licenses/by-nc-nd/3.0/
+  SBbn1506232Bhagavatam19MayaParikshitJanmaHarikathaSevaShukadevHarikathaBhishma | SBbn 150623 2 Bhagavatam 19 Maya Parikshit Janma Harikatha S | Shyam Das Baba | None | 1292 MB | s.org/licenses/by-sa/3.0/
+  SBbn1506262Bhagavatam2GuruTattvaDikshaDivyaGyanMantraParikshitShukadevVandanaCreation | SBbn 150626 2 Bhagavatam 2 Guru Tattva Diksha Divya Gyan Man | Shyam Das Baba | None | 1270 MB | s.org/licenses/by-sa/3.0/
+  SBbn1506282Bhagavatam3ViduraUddhavSamvatMaitreyaShukadevShabdaBrahmaKrishnaVarah | SBbn 150628 2 Bhagavatam 3 Vidura Uddhav Samvat Maitreya Shu | Shyam Das Baba | None | 1246 MB | s.org/licenses/by-sa/3.0/
+  SBbn1506242Bhagavatam116GaudiyaMathMahaPrabhuShabdaBrahmanParikshitShukadevDharmaKali | SBbn 150624 2 Bhagavatam 116 Gaudiya Math is only way to Sup | Shyam Das Baba | None | 1212 MB | s.org/licenses/by-sa/3.0/
+  SBbn1506202Bhagavatam12HarinamSankirtanHarikathaGaudiyaMathBhagavatDharmaBhajan | SBbn 150620 2 Bhagavatam 1 2 Harinam Sankirtan Harikatha Gau | Shyam Das Baba | None | 1190 MB | s.org/licenses/by-sa/3.0/
+  NariPurusherOboidhoSomporkoPart2ByShaikhAbdurRazzakBinYousuf | Nari Purusher Oboidho Somporko Part 2(নারী পুরুষের অবৈধ সম্প | https://www.facebook.com/groups/Ahle.had | None | 1179 MB | rg/licenses/by-nc-nd/3.0/
+  SBbn1506172PurushottamVrataMahimaGaudiyaDarshanPravesh | SBbn 150617 2 Purushottam Vrata Mahima Gaudiya Darshan Prave | Shyam Das Baba | None | 1161 MB | s.org/licenses/by-sa/3.0/
+  SBbn1506212Bhagavatam23SadhuSangaGuruKripaRamaSutaVyasadevShukadev | SBbn 150621 2 Bhagavatam 23 Sadhu Sanga Guru Kripa Rama Suta | Shyam Das Baba | None | 1147 MB | s.org/licenses/by-sa/3.0/
+  shaikh-mufti-mahbubullah-qasemi-hafi. | Shaikh Mufti Mahbubullah Qasemi Hafi.[ Audio lectures ] | None | None | 1084 MB | rg/licenses/by-nc-nd/4.0/
+  MetaBHOR | MetaBHOR | Fractured Cynicism | None | 1080 MB | rg/licenses/by-nc-nd/4.0/
+### OPENSLR
+53 utts 218703 speakers 508 top [('b8ed8', 1023), ('f2097', 913), ('f0f95', 820), ('16877', 790), ('4c555', 782), ('a06a1', 781), ('f2b7d', 647), ('1652d', 627), ('6b437', 620), ('ce180', 592), ('0606d', 591), ('68ab7', 567)]
+37 ERR HTTP Error 404: Not Found
+37b ERR HTTP Error 404: Not Found
+### HF
+datasets 215 candidates 22
+DS EMTIAZZ/bangladeshi-bangla-tts-dataset-v1 ['cc-by-4.0'] n= None GB= None dl= 823 []
+DS Borhan72/service-atm-bangla-voice-kiosk-dataset ['cc-by-4.0'] n= None GB= None dl= 627 ['This repository contains the real-world crowdsourced Bengali voice recordings collected specifically for fine-tuning Automatic Speech Recognition (ASR', '- **Unique Speakers:** 11', '### Speaker Demographics', '- **Male:** 225 clips']
+DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part01 ['cc-by-4.0'] n= None GB= None dl= 471 []
+DS EMTIAZZ/bangla-tts-anon-upload-archive [] n= None GB= None dl= 207 []
+DS icarus77/bangla-rocksong-podcast-longform-dataset [] n= None GB= None dl= 186 []
+DS SPRINGLab/IndicTTS_Bengali ['cc-by-4.0'] n= 12852 GB= 7.7 dl= 764 ['This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers.', '- **Total Duration**: ~15.06 hours (Male: 10.05 hours, Female: 5.01 hours)', '- **Speakers**: 2 (1 male, 1 female native Bengali speakers)', '## Dataset Source']
+DS SPRINGLab/IndicVoices-R_Bengali [] n= 39904 GB= 77.0 dl= 277 []
+DS Abdullah500/IndicTTS_BengaliOLD ['cc-by-4.0'] n= 12852 GB= 7.7 dl= 208 ['This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers.', '- **Total Duration**: ~15.06 hours (Male: 10.05 hours, Female: 5.01 hours)', '- **Speakers**: 2 (1 male, 1 female native Bengali speakers)', '## Dataset Source']
+DS smam/bengali-tts-missing-v1 ['apache-2.0'] n= None GB= None dl= 182 ['In other words: source samples that were **never scored** by Whisper/Gemini in the original transcription pipeline and therefore never made it into th', '## Source', 'Each row contains the original 8 source columns (no WER/CER/Whisper outputs — those are unknown for the missing rows):', '| `uuid` | string | unique identifier (matches source) |']
+DS dipit099/bengali-tts-filtered-v3-backup ['cc-by-4.0'] n= None GB= None dl= 181 ['| speaker | Speaker name |', '- `path`: original filename (e.g., `Speaker_VideoID_chunk_NNNN.wav`)']
+DS bengaliAI/CommonVoiceBangla ['cc0-1.0'] n= None GB= None dl= 157 []
+DS intelsense/indicvoices-bengali [] n= 39904 GB= 77.5 dl= 130 []
+DS AdilShamim8/Bengali-Speaker-Diarization_dataset ['mit'] n= None GB= None dl= 116 ['This is a speaker diarization dataset. The goal is to predict who spoke when in each audio file. Training data includes audio plus time-aligned speake', 'speaker_id - speaker label (integer, per recording)', 'diarization - JSON list of {start_time, end_time, speaker_id} where times are seconds (float) and speaker_id is a label like SPEAKER_#', 'For each test audio file, predict a sequence of speaker segments with start/end times and speaker IDs.']
+DS Abdullah500/IndicTTS-Bengali ['cc-by-4.0'] n= 34269 GB= 18.3 dl= 81 ['This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers.', '- **Speakers**: 4 (2 male, 2 female native Bengali speakers)', '- **Sources**: `bengali_fem_new` `bengali_female_old` `bengali_male_new` `bengali_male_old` `english_female_old` `english_male_old`', '## Dataset Source']
+DS tareq052/bangla-emotion-male [] n= None GB= None dl= 49 []
+DS tareq052/bangla-emotion-beasc-clean-v2 [] n= 36 GB= 0.0 dl= 16 []
+DS tareq052/bangla-emotion-beasc-clean-v3 [] n= 36 GB= 0.0 dl= 15 []
+DS tareq052/bangla-emotion-beasc [] n= None GB= None dl= 13 []
