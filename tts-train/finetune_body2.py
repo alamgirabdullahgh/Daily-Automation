@@ -30,7 +30,7 @@ last = max(glob.glob('/tmp/run/**/*.ckpt', recursive=True), key=os.path.getmtime
 shutil.copy(last, W + '/last.ckpt')   # পরে এখান থেকে চালিয়ে যাওয়ার জন্য
 sh(f'cd /tmp/piper && python -m piper.train.export_onnx --checkpoint "{last}" --output-file {W}/model.onnx')
 c = json.load(open(cfg))
-open(W + '/tokens.txt', 'w', encoding='utf-8').write(''.join(f'{s} {i[0]}\n' for s, i in c['phoneme_id_map'].items()))
+open(W + '/tokens.txt', 'w', encoding='utf-8').write(''.join(f'{s} {i[0]}\n' for s, i in c['phoneme_id_map'].items() if len(s) == 1))  # sherpa-onnx: এক অক্ষরের টোকেন
 import onnx
 m = onnx.load(W + '/model.onnx')
 for k, v in dict(model_type='vits', comment='piper', language='Bengali', voice='bn', has_espeak=1, n_speakers=1, sample_rate=22050).items():

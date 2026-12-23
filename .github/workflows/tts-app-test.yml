@@ -22,7 +22,13 @@ jobs:
           curl -fsSL -o tts-app-test/app/libs/sherpa-onnx.aar $B/v1.13.8/sherpa-onnx-1.13.8.aar
           d=tts-app-test/app/src/main/assets
           mkdir -p $d
-          curl -fsSL $B/tts-models/vits-coqui-bn-custom_female.tar.bz2 | tar xj -C $d
+          m=$d/kontho1-v3
+          mkdir -p $m
+          gh release download kontho1-model-v3 -p model.onnx -p tokens.txt -D $m
+          # sherpa-onnx শুধু এক-অক্ষরের টোকেন পড়তে পারে
+          python3 -c "import sys;p=sys.argv[1];L=[l for l in open(p,encoding='utf-8').read().split(chr(10)) if l and len(l.rsplit(' ',1)[0])==1];open(p,'w',encoding='utf-8').write(chr(10).join(L)+chr(10))" $m/tokens.txt
+          curl -fsSL $B/tts-models/espeak-ng-data.tar.bz2 | tar xj -C $m
+        env: { GH_TOKEN: '${{ github.token }}' }
       - run: gradle -p tts-app-test assembleRelease --no-daemon
       - name: Release
         env: { GH_TOKEN: '${{ github.token }}' }

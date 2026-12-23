@@ -23,7 +23,7 @@ class MainActivity : Activity() {
         val shared = intent.getCharSequenceExtra("android.intent.extra.PROCESS_TEXT") ?: intent.getCharSequenceExtra("android.intent.extra.TEXT")
         if (shared != null) input.setText(shared)
         val status = TextView(this).apply { textSize = 18f; setPadding(0, 32, 0, 0) }
-        val dir = "vits-coqui-bn-custom_female"
+        val dir = "kontho1-v3"
         val play = Button(this).apply { text = "পড়ে শোনাও" }
         val stop = Button(this).apply { text = "থামাও" }
         play.setOnClickListener {
@@ -46,7 +46,8 @@ class MainActivity : Activity() {
             }
         }
         stop.setOnClickListener { run++; play.isEnabled = true; status.text = "থামানো হয়েছে" }
-        listOf(play, stop, status, input).forEach { box.addView(it) }
+        val about = TextView(this).apply { text = "কণ্ঠ ১, পরীক্ষামূলক মডেল v3" }
+        listOf(about, play, stop, status, input).forEach { box.addView(it) }
         setContentView(ScrollView(this).apply { addView(box) })
     }
 
@@ -69,8 +70,8 @@ class MainActivity : Activity() {
             val data = File(root, "espeak-ng-data")
             tts = OfflineTts(config = OfflineTtsConfig(model = OfflineTtsModelConfig(
                 vits = OfflineTtsVitsModelConfig(model = "$root/model.onnx", tokens = "$root/tokens.txt",
-                    dataDir = if (data.isDirectory) data.absolutePath else ""),
-                numThreads = 2)))
+                    dataDir = data.absolutePath, noiseScale = 0.2f, noiseScaleW = 0.4f),
+                numThreads = 2), silenceScale = 1.0f))
         }
         val audio = tts!!.generate(text = text, sid = 0)
         if (audio.samples.isEmpty() || mine != run) return
