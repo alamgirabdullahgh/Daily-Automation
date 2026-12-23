@@ -1,32 +1,31 @@
-import json, urllib.request, urllib.parse, re, subprocess, os, base64, time
-def get(u,h={}):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=dict({'User-Agent':'probe'},**h)), timeout=60) as r: return r.read().decode('utf-8','replace')
-def J(u,h={}): return json.loads(get(u,h))
-print('### KAGGLE')
-for q in ['bangla tts','bengali tts','bangla audiobook','bangla speech male','bangla voice single speaker','bangladeshi speech','sust tts','bangla emotion speech']:
-    r=subprocess.run(['kaggle','datasets','list','-s',q,'--csv'],capture_output=True,text=True)
-    print('Q',q); print('\n'.join(l[:170] for l in (r.stdout or r.stderr).splitlines()[:11]))
-print('### GITHUB')
-H={'Authorization':'Bearer '+os.environ.get('GH_TOKEN',''),'Accept':'application/vnd.github+json'}
-repos={}
-for q in ['bangla tts dataset','bengali text to speech training','bangla speech corpus','বাংলা text to speech','bangla audiobook dataset','bangla vits piper','bangladeshi voice tts','SUST TTS corpus']:
+import subprocess, os, zipfile, io, collections, numpy as np, librosa, soundfile as sf
+def sh(*a): r=subprocess.run(list(a),capture_output=True,text=True); return r.stdout+r.stderr
+os.makedirs('tts-voice-search/samples',exist_ok=True)
+for ds,tag in [('tonmoydaa/sust-tts','sust'),('mobassir/comprehensive-bangla-tts','moba')]:
     try:
-        for r in J('https://api.github.com/search/repositories?per_page=15&q='+urllib.parse.quote(q+' in:name,description,readme'),H)['items']: repos[r['full_name']]=r
-    except Exception as e: print(q,e)
-    time.sleep(3)
-print('repos',len(repos))
-for n in list(repos)[:90]:
-    try: t=get('https://api.github.com/repos/%s/readme'%n,dict(H,Accept='application/vnd.github.raw'))
-    except Exception: continue
-    if not re.search('bangla|bengali|বাংলা',t,re.I): continue
-    links=sorted(set(re.findall(r'https?://(?:drive\.google|www\.kaggle\.com/datasets|kaggle\.com/datasets|huggingface\.co/datasets|zenodo\.org|data\.mendeley)[^\s)\]"<>]+',t)))[:4]
-    hrs=[l.strip()[:120] for l in t.splitlines() if re.search(r'\d+\s*(\+\s*)?hours?|ঘণ্টা',l,re.I)][:2]
-    if links or hrs: print('R',n,hrs,links)
-print('### EMTIAZZ')
-for i in ['EMTIAZZ/bangladeshi-bangla-tts-dataset-v1','EMTIAZZ/bangladeshi-bangla-tts-dataset-part01']:
-    try:
-        print(i,[s['rfilename'] for s in J('https://huggingface.co/api/datasets/'+i)['siblings']][:12])
-        print(get('https://huggingface.co/datasets/%s/raw/main/README.md'%i)[:1200])
-        fr=J('https://datasets-server.huggingface.co/first-rows?dataset=%s&config=default&split=train'%i)
-        for row in fr['rows'][:4]: print({k:str(v)[:100] for k,v in row['row'].items()})
-    except Exception as e: print('ERR',e)
+        d='/tmp/'+tag; os.makedirs(d,exist_ok=True)
+        print('#####',ds); print(sh('kaggle','datasets','metadata',ds,'-p',d)[-200:])
+        try: print(open(d+'/dataset-metadata.json').read()[:1500])
+        except Exception as e: print(e)
+        print(sh('kaggle','datasets','download',ds,'-p',d)[-200:])
+        z=zipfile.ZipFile([d+'/'+f for f in os.listdir(d) if f.endswith('.zip')][0])
+        inf=z.infolist(); groups=collections.defaultdict(list)
+        for i in inf:
+            if i.filename.lower().endswith(('.wav','.flac','.mp3')): groups[os.path.dirname(i.filename)].append(i)
+        print('files',len(inf),'other',[i.filename for i in inf if not i.filename.lower().endswith(('.wav','.flac','.mp3'))][:12])
+        for n,(g,L) in enumerate(sorted(groups.items(),key=lambda x:-sum(i.file_size for i in x[1]))[:8]):
+            pick=L[len(L)//3:len(L)//3+40]; durs=[];ratio=[];out=[];tot=0
+            for i in pick:
+                b=z.read(i); y,sr=sf.read(io.BytesIO(b),dtype='float32')
+                if y.ndim>1: y=y.mean(1)
+                durs.append(len(y)/sr); ratio.append(len(y)/sr/i.file_size)
+                if tot<30: out+=[librosa.resample(y,orig_sr=sr,target_sr=24000),np.zeros(7200,dtype=np.float32)]; tot+=len(y)/sr
+            hours=sum(i.file_size for i in L)*np.mean(ratio)/3600
+            y=np.concatenate(out)
+            f0,_,_=librosa.pyin(librosa.resample(y,orig_sr=24000,target_sr=16000),fmin=60,fmax=400,sr=16000)
+            name='bd_%s_%d'%(tag,n)
+            print(name,'dir=',g,'clips',len(L),'hours',round(float(hours),1),'sr',sr,'pitch',round(float(np.nanmedian(f0))),'ex',L[0].filename)
+            sf.write('/tmp/a.wav',y,24000)
+            subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-b:a','96k','tts-voice-search/samples/%s.mp3'%name],check=True)
+        os.system('rm -rf '+d)
+    except Exception as e: print('ERR',ds,repr(e))
