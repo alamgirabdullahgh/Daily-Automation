@@ -1,0 +1,26 @@
+name: শুধু-পড়া - v3 মডেলে শব্দ-মাত্রা বদলে নমুনা
+on:
+  push:
+    branches: [wip-tts-app]
+    paths: ['.github/workflows/tune-infer.yml']
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          pip install -q piper-tts onnxruntime
+          mkdir -p m out && gh release download kontho1-model-v3 -p 'model.onnx' -p 'model.onnx.json' -D m
+          i=0
+          for T in '[[ ˈassalˌamu ˈalaˌikum ]], আপনি কেমন আছেন?' 'তুমি কি কখনো ভেবে দেখেছ, এই আকাশ, কে সৃষ্টি করলেন?' 'আজ আকাশ পরিষ্কার, বাতাসও বেশ মনোরম।' 'আহা! কী চমৎকার একটি সকাল!'; do
+            i=$((i+1))
+            echo "$T" | python3 -m piper -m m/model.onnx -c m/model.onnx.json --noise-scale 0.667 --noise-w-scale 0.8 -f out/a_s$i.wav 2>&1 | tail -1
+            echo "$T" | python3 -m piper -m m/model.onnx -c m/model.onnx.json --noise-scale 0.4 --noise-w-scale 0.6 -f out/b_s$i.wav 2>&1 | tail -1
+            echo "$T" | python3 -m piper -m m/model.onnx -c m/model.onnx.json --noise-scale 0.2 --noise-w-scale 0.4 -f out/c_s$i.wav 2>&1 | tail -1
+          done
+          ls -la out
+          mkdir -p tts-train/v3-tune && cp out/*.wav tts-train/v3-tune/
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-train/v3-tune && git commit -m "v3 শব্দ-মাত্রা নমুনা" && git pull -q --rebase && git push
