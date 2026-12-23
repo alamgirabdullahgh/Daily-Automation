@@ -1,23 +1,19 @@
 import json, urllib.request, urllib.parse
 def get(u):
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'probe'}), timeout=60) as r: return r.read().decode('utf-8','replace')
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'probe'}), timeout=90) as r: return r.read().decode('utf-8','replace')
     except Exception as e: return 'ERR %s' % e
-seen=set()
-for q in ['syspin','spicor','bengali tts','bangla tts','sust tts','bangla male','limmits','indic tts bengali']:
-    t=get('https://huggingface.co/api/datasets?limit=40&full=true&search='+urllib.parse.quote(q))
-    if t.startswith('ERR'): print(q,t); continue
-    for d in json.loads(t):
-        i=d['id']
-        if i in seen: continue
-        seen.add(i)
-        f=[s['rfilename'] for s in d.get('siblings',[])]
-        hit=[x for x in f if any(k in x.lower() for k in ('bn','beng','bangla','sust'))][:5]
-        if hit or any(k in i.lower() for k in ('syspin','beng','bangla','sust','spicor')):
-            print('DS',i,'gated=',d.get('gated'),'files=',len(f),hit or f[:5])
-t=get('https://syspin.iisc.ac.in/datasets'); print('SITE',t[:600])
-import re
-for js in re.findall(r'src="([^"]+\.js)"',t):
-    s=get(urllib.parse.urljoin('https://syspin.iisc.ac.in/',js))
-    print('LINKS',sorted(set(re.findall(r'https?://[^"\'` )]+',s)))[:80])
-    print('CTX',[s[max(0,m.start()-150):m.start()+200] for m in re.finditer(r'(?i)bengali_?male|bn_male|download',s)][:8])
+print('ORG', [d['id'] for d in json.loads(get('https://huggingface.co/api/datasets?author=SYSPIN&limit=50'))])
+ids=[d['id'] for d in json.loads(get('https://huggingface.co/api/datasets?author=SYSPIN&limit=50'))]
+for i in ids+['SPRINGLab/IndicTTS_Bengali','EsferSami/bangla-male-dataset']:
+    info=json.loads(get('https://huggingface.co/api/datasets/'+i))
+    print('\n=====',i,'gated',info.get('gated'),[t for t in info.get('tags',[]) if 'license' in t])
+    print('FILES',[s['rfilename'] for s in info.get('siblings',[])][:25])
+    print('README',get('https://huggingface.co/datasets/%s/raw/main/README.md'%i)[:1500])
+    sp=get('https://datasets-server.huggingface.co/splits?dataset='+i); print('SPLITS',sp[:400])
+    try:
+        s=json.loads(sp)['splits'][0]
+        fr=json.loads(get('https://datasets-server.huggingface.co/first-rows?'+urllib.parse.urlencode({'dataset':i,'config':s['config'],'split':s['split']})))
+        for row in fr['rows'][:3]:
+            print('ROW',{k:str(v)[:120] for k,v in row['row'].items()})
+    except Exception as e: print('rows ERR',e)
