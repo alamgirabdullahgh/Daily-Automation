@@ -1,0 +1,29 @@
+name: শুধু-পড়া - ছোট মডেলের কণ্ঠ-মিল মাপা
+on:
+  push:
+    branches: [wip-tts-app]
+    paths: ['.github/workflows/sim-check.yml']
+permissions: { contents: read }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers librosa soundfile
+          mkdir v1 && gh release download kontho1-model -p 'sample*.wav' -D v1
+          python3 - <<'P'
+          import glob, torch, librosa, numpy as np
+          from transformers import WavLMForXVector, AutoFeatureExtractor
+          fe = AutoFeatureExtractor.from_pretrained('microsoft/wavlm-base-plus-sv'); sv = WavLMForXVector.from_pretrained('microsoft/wavlm-base-plus-sv').eval()
+          def emb(p):
+              x, _ = librosa.load(p, sr=16000)
+              with torch.no_grad(): e = sv(**fe(x, sampling_rate=16000, return_tensors='pt')).embeddings
+              return torch.nn.functional.normalize(e, dim=-1)[0]
+          R = emb('tts-gen/voices/voice1.mp3')
+          for name, pat in [('v1 (প্রথম মডেল)', 'v1/sample*.wav'), ('v2 (৫ ঘণ্টার মডেল)', 'tts-train/v2-samples/sample*.wav')]:
+              v = [(p.split('/')[-1], round(float(torch.dot(emb(p), R)), 4)) for p in sorted(glob.glob(pat))]
+              print(name, v, 'গড়', round(float(np.mean([s for _, s in v])), 4))
+          P
