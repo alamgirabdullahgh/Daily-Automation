@@ -73,7 +73,7 @@ class MainActivity : Activity() {
                     dataDir = data.absolutePath, noiseScale = 0.2f, noiseScaleW = 0.4f),
                 numThreads = 2), silenceScale = 1.0f))
         }
-        val audio = tts!!.generate(text = text, sid = 0)
+        val audio = tts!!.generateWithConfig(text, GenerationConfig().apply { silenceScale = 1.0f })
         if (audio.samples.isEmpty() || mine != run) return
         val track = AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
