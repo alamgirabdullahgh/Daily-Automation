@@ -43,4 +43,5 @@ for mname, mdir in [('v1', 'm1'), ('v3', 'm3')]:
             if s: R['rough'].append(s[0]); R['f0std'].append(s[1])
         res[f'{mname} {sname}'] = {k: round(float(np.mean(v)), 4) for k, v in R.items()}
         print(mname, sname, res[f'{mname} {sname}'], flush=True)
+os.makedirs('tts-train/eval', exist_ok=True)
 json.dump(dict(teacher=teacher, models=res, sentences=len(rows)), open('tts-train/eval/scoreboard.json', 'w'), ensure_ascii=False, indent=1)
