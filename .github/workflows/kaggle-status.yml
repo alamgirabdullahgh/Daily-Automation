@@ -1,0 +1,35 @@
+name: Kaggle - শুধু অবস্থা দেখা (পড়া-মাত্র)
+on:
+  push:
+    branches: [wip-tts-app]
+    paths: ['.github/workflows/kaggle-status.yml']
+permissions: { contents: read }
+env:
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q kaggle
+          for K in kontho1-finetune tts-bn-job tts-auto-job; do
+            echo "=== $K"; kaggle kernels status "$KAGGLE_USERNAME/$K" 2>&1 | sed -E 's/KGAT_[0-9a-f]+/***/g' | tail -3
+          done
+          rm -rf /tmp/o; mkdir -p /tmp/o
+          kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune" -p /tmp/o >/dev/null 2>&1 || echo "output নামানো ব্যর্থ"
+          echo "=== আউটপুট ফাইল"; find /tmp/o -type f -printf '%s %P\n' | sort -k2 | head -50
+          python3 - <<'P'
+          import json,glob,re
+          s=''
+          for f in glob.glob('/tmp/o/*.log'):
+              try: s+=''.join(e.get('data','') for e in json.load(open(f)))
+              except Exception as e: s+=open(f,errors='ignore').read()
+          L=[x[:220] for x in s.replace('\r','\n').split('\n') if x.strip()]
+          print('=== লগের মোট লাইন', len(L))
+          t=[k for k,x in enumerate(L) if 'Traceback' in x or 'Error' in x or 'ERROR' in x]
+          print('=== প্রথম ত্রুটি-চিহ্ন লাইন:', t[:5])
+          print('=== শেষ ৩০ লাইন'); print('\n'.join(re.sub(r'KGAT_[0-9a-f]+','***',x) for x in L[-30:]))
+          if t: print('=== ত্রুটির আশপাশ'); print('\n'.join(L[max(0,t[0]-5):t[0]+15]))
+          P
