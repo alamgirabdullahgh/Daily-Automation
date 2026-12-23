@@ -7,7 +7,7 @@ for u in ['https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-datase
     try: print('\n==',u,'\n',get(u).decode('utf-8','replace')[:1500])
     except Exception as e: print(u,'ERR',e)
 os.makedirs('tts-voice-search/samples',exist_ok=True)
-open('/tmp/s.zip','wb').write(get('https://zenodo.org/records/4526477/files/SUBESCO.zip?download=1'))
+subprocess.run('curl -sSL --retry 10 -C - -o /tmp/s.zip "https://zenodo.org/records/4526477/files/SUBESCO.zip?download=1"',shell=True,check=True)
 z=zipfile.ZipFile('/tmp/s.zip'); W={}
 for n in z.namelist():
     m=re.match(r'M_(\d+)_[^_]+_S_(\d+)_([A-Z]+)_(\d+)\.wav$', n.split('/')[-1])
