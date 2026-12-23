@@ -3,7 +3,7 @@ on:
   push:
     branches: [wip-tts-app]
     paths: ['.github/workflows/kaggle-fetch.yml']
-permissions: { contents: read }
+permissions: { contents: write }
 env:
   KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
   KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -18,5 +18,8 @@ jobs:
           kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune" -p /tmp/o >/dev/null 2>&1
           cd /tmp/o && cp model.onnx model.onnx.json tokens.txt config.json sample0.wav sample1.wav sample2.wav sample3.wav /tmp/pack/
           ls -la /tmp/pack
-      - uses: actions/upload-artifact@v4
-        with: { name: kontho1-v2, path: /tmp/pack, retention-days: 7 }
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tts-train/v2-samples && cp /tmp/pack/sample*.wav tts-train/v2-samples/
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-train/v2-samples && git commit -m "v2 ট্রেনিংয়ের চারটা নমুনা" && git pull -q --rebase && git push
