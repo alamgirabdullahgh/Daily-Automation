@@ -1,0 +1,33 @@
+name: শুধু-পড়া - v3 নমুনা আনা ও মাপা
+on:
+  push:
+    branches: [wip-tts-app]
+    paths: ['.github/workflows/v3-fetch.yml']
+permissions: { contents: write }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers librosa soundfile
+          mkdir -p v1 tts-train/v3-samples
+          gh release download kontho1-model -p 'sample*.wav' -D v1
+          gh release download kontho1-model-v3 -p 'sample*.wav' -D tts-train/v3-samples
+          python3 - <<'P'
+          import glob, torch, librosa, numpy as np
+          from transformers import WavLMForXVector, AutoFeatureExtractor
+          fe = AutoFeatureExtractor.from_pretrained('microsoft/wavlm-base-plus-sv'); sv = WavLMForXVector.from_pretrained('microsoft/wavlm-base-plus-sv').eval()
+          def emb(p):
+              x, _ = librosa.load(p, sr=16000)
+              with torch.no_grad(): e = sv(**fe(x, sampling_rate=16000, return_tensors='pt')).embeddings
+              return torch.nn.functional.normalize(e, dim=-1)[0]
+          R = emb('tts-gen/voices/voice1.mp3')
+          for name, pat in [('v1', 'v1/sample*.wav'), ('v2', 'tts-train/v2-samples/sample*.wav'), ('v3', 'tts-train/v3-samples/sample*.wav')]:
+              v = [(p.split('/')[-1], round(float(torch.dot(emb(p), R)), 4)) for p in sorted(glob.glob(pat))]
+              print('RESULT', name, v, 'গড়', round(float(np.mean([s for _, s in v])), 4))
+          P
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add tts-train/v3-samples && git commit -m "v3 নমুনা" && git pull -q --rebase && git push
