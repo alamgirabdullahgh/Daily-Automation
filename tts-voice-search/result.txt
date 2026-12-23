@@ -1,16 +1,81 @@
-gated False files 198
-['index/parts/bn_F.parquet', 'index/parts/bn_M.parquet', 'qa/bn_F_qa.parquet', 'qa/bn_M_qa.parquet'] ['.gitattributes', 'README.md', 'index/all.parquet', 'index/manifest.json', 'index/parts/as_F.json', 'index/parts/as_F.parquet', 'index/parts/as_M.json', 'index/parts/as_M.parquet']
-index/parts/bn_M.parquet ['id', 'language', 'speaker', 'gender', 'style_class', 'style_raw', 'duration_s', 'shard', 'member_offset', 'member_size', 'split', 'text', 'source_dataset', 'source_split', 'source_shard_path', 'text_normalized_sha256', 'rank'] 11596
-SAMPLE [{'id': 'a3cc379481667fcda5287f0e3c2f2ec7fb196f611b3a690ab0d5c605b1b99060', 'language': 'bn', 'speaker': 'bn_M', 'gender': 'male', 'style_class': 'read', 'style_raw': 'SANGRAH', 'duration_s': 13.048, 'shard': 'shards/bn/bn_M/bn_M_00000.tar', 'member_offset': 2048, 'member_size': 267531, 'split': 'val', 'text': 'তাছাড়া নেপালের সাবেক প্রধানমন্ত্রী বাবুরাম ভট্টরাঈয়ের নেতৃত্বাধীন নয়া শক্তি পার্টির সাথে জোট গঠন করে এবং আগামী নির্বাচনগুলোতে একই প্রার্থী এবং একই প্রতীকে লড়াই করার ঘোষণা দেয়', 'source_dataset': 'ai4bharat/Rasa', 'source_split': 'train', 'source_shard_path': 'data/rasa/6fe1f493caea2fdba5927146/00000.tar', 'text_normalized_sha256': 'be6c72fa789c08e1696b48939a2779dd3c2ae018511db0feb6334c1f4d4d49b8', 'rank': '0000d75598ee1f5942674c5b8b75ed3c4c69b8446b4aa84506001d5fb9a9a8e8'}, {'id': 'b9694bdff00fba6fe49284eb113db0af8d95b0ec8745e4bac9f2232912523cbb', 'language': 'bn', 'speaker': 'bn_M', 'gender': 'male', 'style_class': 'read', 'style_raw': 'WIKI', 'duration_s': 7.917, 'shard': 'shards/bn/bn_M/bn_M_00000.tar', 'member_offset': 271360, 'member_size': 152154, 'split': 'eval', 'text': 'গুন্ডোলাভের তীরে, মুখম বিলাস এবং ভৈরু ঘাটের মতো অনেক চড়ুইভাতির স্থান এবং ধর্মীয় স্থান রয়েছে।', 'source_dataset': 'ai4bharat/Rasa', 'source_split': 'test', 'source_shard_path': 'data/rasa/6a95d4ca65439654e18bebcc/00001.tar', 'text_normalized_sha256': '2e29de4744a16071efd76764895300d01787f0ff255660882e704d02acec7a52', 'rank': '00085f7c887e25c9bb0ac9d58558b93d72ffa9bc546b93d43dde06ce0eec0bc3'}, {'id': '84df5a0702c9c648abed4d5a1b056c04562c5a5ab2c9076b0bc02a4b00ddc87b', 'language': 'bn', 'speaker': 'bn_M', 'gender': 'male', 'style_class': 'read', 'style_raw': 'NEWS', 'duration_s': 15.991, 'shard': 'shards/bn/bn_M/bn_M_00000.tar', 'member_offset': 425984, 'member_size': 313266, 'split': 'val', 'text': 'দক্ষিণ জেলা, ধলাই ও গোমতী জেলার জেলাশাসকগণ পৃথক পৃথক আদেশে কোভিড নাইন্টিনের সংক্রমণ প্রতিরোধে ভারতীয় ফৌজদারি দন্ডবিধির একশো চুয়াল্লিশ ধারা অনুযায়ী স্ব স্ব জেলায় কিছু বিধিনিষেধ আরোপ করেছেন।', 'source_dataset': 'ai4bharat/Rasa', 'source_split': 'train', 'source_shard_path': 'data/rasa/b36f21a24e9515c7a1ff6902/00001.tar', 'text_normalized_sha256': 'c0a18973f2044bf7102de5570ff3b1879252ea335cdfc01591a7a104ea725761', 'rank': '000a54ea84b791151ee948814220f3b66f32c87d736015f5344d94337de07ec1'}]
-COL language [('bn', 11596)]
-COL speaker [('bn_M', 11596)]
-COL gender [('male', 11596)]
-COL style_class [('read', 8105), ('conv', 3193), ('command', 298)]
-COL style_raw [('CONV', 3193), ('WIKI', 1991), ('SANGRAH', 1790), ('BOOK', 1377), ('NEWS', 1180), ('INDIC', 886), ('UMANG', 389), ('ALEXA', 298), ('BB', 249), ('DIGI', 243)]
-COL shard [('shards/bn/bn_M/bn_M_00001.tar', 4281), ('shards/bn/bn_M/bn_M_00000.tar', 4272), ('shards/bn/bn_M/bn_M_00002.tar', 3043)]
-COL split [('train', 10331), ('test', 1015), ('eval', 150), ('val', 100)]
-COL source_dataset [('ai4bharat/Rasa', 11596)]
-COL source_split [('train', 10431), ('test', 1165)]
-rasa_kotha sec 40.2 pitch_Hz 181
-rasa_golpo sec 43.8 pitch_Hz 138
-RASA_mirrors [('ai4bharat/Rasa', 'auto'), ('rasa/command-generation-calm-demo-v1', False), ('ithsirs/Rasa_Male_Bn_ipa', 'manual'), ('maddi99/bengali-rasa', False)]
+
+== https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/raw/main/README.md 
+ ---
+language:
+- bn
+license: cc-by-4.0
+task_categories:
+- text-to-speech
+tags:
+- bangla
+- bengali
+- bangladeshi-bangla
+- tts
+- audio
+size_categories:
+- 1K<n<10K
+---
+
+# Bangladeshi Bangla TTS dataset v1 (partial upload)
+
+An early, **incomplete** upload of the Bangladeshi Bangla TTS dataset. Use the complete version, split into 35
+parts: [bangladeshi-bangla-tts-dataset-part01](https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01) … `bangladeshi-bangla-tts-dataset-part35`
+(the part01 card lists all 35 with counts).
+
+> 🏠 **[Start here: Bangladeshi Bangla TTS Hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)** · Collections: [BanglaBox](https://huggingface.co/collections/EMTIAZZ/banglabox-bangladeshi-bangla-tts-6b0d97172f6a1d4f6c086f81) · [Models](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) · [Datasets](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) · [Demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) · [All repos](https://huggingface.co/EMTIAZZ)
+
+## What is here
+
+| | |
+|---|---|
+| Audio | 9,984 WAV files at the repository root (mono, 16-bit, 22,050 Hz), 2.0 GB |
+| `audio_mapping_merged.csv` | 109,982 rows of `audio_file.wav\|bangla_text`, the transcripts for the **whole** dataset |
+
+Most rows of the CSV point to clips that are not in this repo; they are in the 35 parts.
+
+## 
+
+== https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/raw/main/README.md 
+ ---
+language:
+- bn
+license: cc-by-4.0
+task_categories:
+- text-to-speech
+tags:
+- bangla
+- bengali
+- bangladeshi-bangla
+- tts
+- audio
+size_categories:
+- 1K<n<10K
+---
+
+# Bangladeshi Bangla TTS dataset, part 1 of 35
+
+Part 1 of a 123,970-clip Bangladeshi Bangla speech dataset for text-to-speech, split into 35
+repositories of 3,542 clips each (about 24 GB in total).
+
+> 🏠 **[Start here: Bangladeshi Bangla TTS Hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)** · Collections: [BanglaBox](https://huggingface.co/collections/EMTIAZZ/banglabox-bangladeshi-bangla-tts-6b0d97172f6a1d4f6c086f81) · [Models](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) · [Datasets](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) · [Demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) · [All repos](https://huggingface.co/EMTIAZZ)
+
+## This part
+
+| | |
+|---|---|
+| Audio | 3,542 WAV files in `audio/` (mono, 16-bit, 22,050 Hz), 0.71 GB |
+| Transcripts | `audio_mapping.csv`: 3,542 rows of `audio_file.wav\|bangla_text` |
+| Clips without a transcript | 0 |
+
+Across all 35 parts there are 109,982 transcripts for 123,970 clips;
+13,988 clips have no transcript and should be left out of TTS training.
+
+## Quick start
+
+```bash
+pip install -U "huggingface_hub[cli]"
+huggingface-cli download EMTIAZZ/bangladeshi-bangla-tts-dataset-part01 --repo-type da
+https://raw.githubusercontent.com/mizba-grad/BanglaKontho/main/README.md ERR HTTP Error 404: Not Found
+PITCH {1: 139, 2: 157, 3: 166, 4: 173, 5: 131, 6: 133, 7: 157, 8: 141, 9: 117, 10: 110}
+speaker 10 pitch 110
+speaker 9 pitch 117
