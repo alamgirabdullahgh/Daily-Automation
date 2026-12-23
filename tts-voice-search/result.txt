@@ -1,88 +1,180 @@
-### ARCHIVE
-Q 0 o AND collection:librivoxaudio
-Q 121  AND licenseurl:*publicdomain*
-  JumuarKhutba_27082013 | Jumuar Khutba | Shaikhul Hadith Mufti Jashimuddin Rahman | None | 9608 MB | rg/publicdomain/mark/1.0/
-  AminaKhanAudio | Amina Khan -Bangla Islamic Audio library | None | None | 8653 MB | rg/publicdomain/zero/1.0/
-  bengali-abdul-basit-qirat-and-translation-mp-3-audio | Abdul Basit Qirat বাংলা কুরআন – Muniruddin Ahmed Tafaseer &  | www.alqurantranslation.com | None | 4068 MB | rg/publicdomain/mark/1.0/
-  aqidahalwaasitiyyahpart02bysheikhmotiurrahmanmadani | আক্বীদাহ আল ওয়াসেতিয়া (১২৮ বিট ভার্সন) | মতিউর রহমান মাদানী | None | 2644 MB | rg/publicdomain/zero/1.0/
-  bangla-quran-translation-and-tafaseer-by-sheikh-abdul-qayum | Bangla Quran Translation বাংলা কুরআন অনুবাদ – Sheikh Abdul Q | www.alqurantranslation.com | None | 2125 MB | rg/publicdomain/mark/1.0/
-  bangla-quran-translation-and-tafaseer-by-motiur-rahman-madni | Bangla Quran Translation বাংলা কুরআন অনুবাদ – Motiur Rahman  | www.alqurantranslation.com | None | 2097 MB | rg/publicdomain/mark/1.0/
-  VishvaBharati-PaniniiyaVyakaranam-in-Bangla | VishvaBharati-PaniniiyaVyarakanam-in-Bangla | Swarup | None | 1960 MB | rg/publicdomain/mark/1.0/
-  BVKS-Bangla | BVKS-Bangla-Archive | His Holiness Bhakti Vikasa Swami | None | 1299 MB | rg/publicdomain/mark/1.0/
-  2121BnSocializationInParadise | HereAfter Series Bangla By Anwar Al Awlaki | https://www.amuslim-mind.com/ | None | 1140 MB | rg/publicdomain/zero/1.0/
-  RasulpurMahfilFebruary_2016 | Rasulpur Mahfil February_2016 | Ha-mim Zubaer | None | 1091 MB | rg/publicdomain/mark/1.0/
-  BNG-BVKS | BNG-BVKS | His Holiness Bhakti Vikasa Swami | None | 932 MB | rg/publicdomain/mark/1.0/
-  Rasulpur-Mahfil-November-2015 | Rasulpur Mahfil November_2015 | Ha-mim Zubaer | None | 899 MB | rg/publicdomain/mark/1.0/
-  OpeningYourHeart | Opening Your Heart | None | None | 896 MB | rg/publicdomain/mark/1.0/
-  rasulpur-mahfil-november-21016 | Rasulpur Mahfil November_2016 | Ha-mim Zubaer | None | 881 MB | rg/publicdomain/mark/1.0/
-  Gojol | Gojol | Gojol | None | 859 MB | rg/publicdomain/mark/1.0/
-  1.1.QuranTafseerSuraAlFatihaPart1 | 1.1. Quran Tafseer Sura Al Fatiha Part 1 | Nadda Sarkar Bari Jame Masjid | None | 831 MB | rg/publicdomain/mark/1.0/
-  music_001 | Music | Music | None | 793 MB | rg/publicdomain/mark/1.0/
-  bengali-quran-translation-qirat-and-bangla-translation | Bangla Quran Translation বাংলা কুরআন অনুবাদ – Qirat & Bangla | www.alqurantranslation.com | None | 643 MB | rg/publicdomain/mark/1.0/
-  gaurav_das_all_works | Gaurav Das Collection | Gaurav Das | None | 567 MB | rg/publicdomain/mark/1.0/
-  chander_pahar | Chander Pahar | Gaurav Das | None | 561 MB | rg/publicdomain/mark/1.0/
-  the-hereafter_202207 | পরকালের পথে যাত্রা - The Hereafter | The Hereafter | None | 526 MB | rg/publicdomain/mark/1.0/
-  faraker-dorshon-class | Philosophy of difference study class in Bengali | Shamik Sarkar | None | 469 MB | rg/publicdomain/mark/1.0/
-  ajoymondol297_gmail_20160623 | মানবদূষণমুক্ত ও সকলমানবজাতির জন্য করুণাময়ম স্রষ্টা প্রত্যাদি | None | None | 429 MB | rg/publicdomain/mark/1.0/
-  20250325_20250325_1531 | উস্তাদ আবু সুফিয়ান (হাফিজাহুল্লাহ) এর বয়ান | আল মুনাদী মিডিয়া | None | 414 MB | rg/publicdomain/mark/1.0/
-  bengali-qirat-and-translation-mp-3-audio | Qirat Abdul Rehman Hudafi বাংলা কুরআন – Imam Azhur Islam Taf | www.alqurantranslation.com | None | 351 MB | rg/publicdomain/mark/1.0/
-  DiscussionObCaste-Bengali-1March20-SAMATARISTAHAR | DiscussionObCaste-Bengali-1March20-SAMATARISTAHAR | EM | None | 315 MB | rg/publicdomain/mark/1.0/
-  bn_audio_bible | bn_audio_bible | None | None | 312 MB | rg/publicdomain/mark/1.0/
-  Fossils-Volume-1 | Fossils (2001) | None | None | 279 MB | rg/publicdomain/zero/1.0/
-  shaikh-tamim-al-adnani_audio | Shaikh Tamim Al Adnani | Shaikh Tamim Al Adnani | None | 268 MB | rg/publicdomain/mark/1.0/
-  17_20241214 | নামাম্রিত | None | None | 252 MB | rg/publicdomain/mark/1.0/
-Q 310  AND licenseurl:*licenses\/by*
-  wbri_washington_bangla_radio_broadcasts_in_bengali | WBRi Washington Bangla Radio USA Recordings Archive 2008-201 | Supratim Sanyal | None | 39901 MB | rg/licenses/by-nc-nd/4.0/
-  SBbn1506AllBhagavatamKatha_PurushottamVrata1p | SBbn1506 Shrimad Bhagavatam katha, Purushottam Vrata, 1st pa | Shyam Das Baba | None | 23989 MB | s.org/licenses/by-sa/3.0/
-  SBbn1507AllBhagavatamKatha_PurushottamVrata2part | SBbn1507 Shrimad Bhagavatam katha, Purushottam Vrata, 1st pa | Shyam Das Baba | None | 20972 MB | s.org/licenses/by-sa/3.0/
-  islami-protishtha-1 | ইসলাম প্রতিষ্টা - সমকালিন ভাবনায় সৃষ্ট ভ্রান্তি নিরসন | ইসলামিক অডিওবুক | None | 10999 MB | s.org/licenses/by-nc/4.0/
-  SBbn2015BengaliBhagwatKatha2015SrimadBhagawatamOnPurushottamVravaByShyamDasBabaBhagawataMahapurana | SBbn2015 Bengali Bhagwat katha 2015, Srimad Bhagawatam, on P | Shyam Das Baba | None | 8594 MB | s.org/licenses/by-sa/4.0/
-  ShyamAnandaGaudiyaMathMidnapur2015AudioGaudiyaDarshanGuruTattvaGuruKripaPrabhupad | ShyamAnanda Gaudiya math, Midnapur 2015Audio, Gaudiya Darsha | Shyam Das Baba | None | 7455 MB | s.org/licenses/by-sa/3.0/
-  SBbn2014BengaliBhagwatKatha2014SrimadBhagawatamBhagawataMahapuranaParamahamsaSamhita | SBbn2014 Bengali Bhagwat katha 2014, Srimad Bhagawatam, Bhag | Shyam Das Baba | None | 7351 MB | s.org/licenses/by-sa/4.0/
-  RabindraSangeet_201504 | লসওয়াল্ডের রবীন্দ্র সংগীত সংগ্রহ Loswald's Rabindra Sangeet  | বিভিন্ন শিল্পী Many artists | None | 7229 MB | rg/licenses/by-nc-nd/3.0/
-  ShyamDasBabaHarikatha2012-13Bengali | Shyam Das Baba Harikatha 2012-13, bengali | Shyam Das Baba | None | 6270 MB | s.org/licenses/by-sa/3.0/
-  SBbn2016BengaliHarikathaOfShyamDasBaba2016 | SBbn2016 Bengali Harikatha of Shyam Das Baba 2016 | Shyam Das Baba | None | 5035 MB | s.org/licenses/by-sa/3.0/
-  sb2020All-Gaudiya-kirtans-by-Srila-ShyamBaba | SB2020 All Gaudiya Kirtans by Srila Shyam Baba | Shyam Das Baba | None | 3822 MB | s.org/licenses/by-sa/4.0/
-  audiobook-bn | দ্য রিকভারি কার্নেল সম্পূর্ণ প্রোটোকল সংকলন। Audiobook BN | J R Token | None | 3596 MB | s.org/licenses/by-nd/4.0/
-  SBbn1509061Janmastami | Janmashtami. Appearance of Sri Krishna, Srila Prabhupad - Ha | Shyam Das Baba | None | 3054 MB | s.org/licenses/by-sa/3.0/
-  TranslationOfTheMeaningsOfTheNobleQuranInBangla64kbMp3 | Quran in Bangla 64kb mp3 | JpnMuslim | None | 2672 MB | rg/licenses/by-nc-nd/3.0/
-  SBbn160103BVVamanaAvirbhavPushpanjaliVaniSvarupDikshaPracharGuruTattva | SBbn160102-3Audio BVVamana Avirbhav Pushpanjali Vani Svarup  | Shyam Das Baba | None | 2405 MB | s.org/licenses/by-sa/3.0/
-  jubaer | Maulana Zubair Ahmad Ansari | Almodina.com | None | 2313 MB | rg/licenses/by-nc-nd/3.0/
-  SBbn2017GuruTattva_GaudiyaMath_PracharSankirtan-ShyamBaba | SBbn2017GuruTattva_GaudiyaMath_PracharSankirtan-ShyamBaba | Shyam Das Baba | None | 2086 MB | s.org/licenses/by-sa/3.0/
-  SBbn150618BhagavatamMahima | Srimad Bhagavatam Mahima, beginning of Purushottam Vrata & M | Shyam Das Baba | None | 1852 MB | s.org/licenses/by-sa/3.0/
-  SBbn1506222Bhagavatam121ParamAtmaNaradaVyasaSamvatSravanaKirtananSmaranam | SBbn 150622 2 Bhagavatam 121 Param Atma Narada Vyasa Samvat  | Shyam Das Baba | None | 1405 MB | s.org/licenses/by-sa/3.0/
-  YatharthGeetaBengaliAudio | Yatharth Geeta - Srimad Bhagavad Gita - Bengali (Audio) | Swami Adgadanand | None | 1341 MB | rg/licenses/by-nc-nd/3.0/
-  SBbn1506232Bhagavatam19MayaParikshitJanmaHarikathaSevaShukadevHarikathaBhishma | SBbn 150623 2 Bhagavatam 19 Maya Parikshit Janma Harikatha S | Shyam Das Baba | None | 1292 MB | s.org/licenses/by-sa/3.0/
-  SBbn1506262Bhagavatam2GuruTattvaDikshaDivyaGyanMantraParikshitShukadevVandanaCreation | SBbn 150626 2 Bhagavatam 2 Guru Tattva Diksha Divya Gyan Man | Shyam Das Baba | None | 1270 MB | s.org/licenses/by-sa/3.0/
-  SBbn1506282Bhagavatam3ViduraUddhavSamvatMaitreyaShukadevShabdaBrahmaKrishnaVarah | SBbn 150628 2 Bhagavatam 3 Vidura Uddhav Samvat Maitreya Shu | Shyam Das Baba | None | 1246 MB | s.org/licenses/by-sa/3.0/
-  SBbn1506242Bhagavatam116GaudiyaMathMahaPrabhuShabdaBrahmanParikshitShukadevDharmaKali | SBbn 150624 2 Bhagavatam 116 Gaudiya Math is only way to Sup | Shyam Das Baba | None | 1212 MB | s.org/licenses/by-sa/3.0/
-  SBbn1506202Bhagavatam12HarinamSankirtanHarikathaGaudiyaMathBhagavatDharmaBhajan | SBbn 150620 2 Bhagavatam 1 2 Harinam Sankirtan Harikatha Gau | Shyam Das Baba | None | 1190 MB | s.org/licenses/by-sa/3.0/
-  NariPurusherOboidhoSomporkoPart2ByShaikhAbdurRazzakBinYousuf | Nari Purusher Oboidho Somporko Part 2(নারী পুরুষের অবৈধ সম্প | https://www.facebook.com/groups/Ahle.had | None | 1179 MB | rg/licenses/by-nc-nd/3.0/
-  SBbn1506172PurushottamVrataMahimaGaudiyaDarshanPravesh | SBbn 150617 2 Purushottam Vrata Mahima Gaudiya Darshan Prave | Shyam Das Baba | None | 1161 MB | s.org/licenses/by-sa/3.0/
-  SBbn1506212Bhagavatam23SadhuSangaGuruKripaRamaSutaVyasadevShukadev | SBbn 150621 2 Bhagavatam 23 Sadhu Sanga Guru Kripa Rama Suta | Shyam Das Baba | None | 1147 MB | s.org/licenses/by-sa/3.0/
-  shaikh-mufti-mahbubullah-qasemi-hafi. | Shaikh Mufti Mahbubullah Qasemi Hafi.[ Audio lectures ] | None | None | 1084 MB | rg/licenses/by-nc-nd/4.0/
-  MetaBHOR | MetaBHOR | Fractured Cynicism | None | 1080 MB | rg/licenses/by-nc-nd/4.0/
-### OPENSLR
-53 utts 218703 speakers 508 top [('b8ed8', 1023), ('f2097', 913), ('f0f95', 820), ('16877', 790), ('4c555', 782), ('a06a1', 781), ('f2b7d', 647), ('1652d', 627), ('6b437', 620), ('ce180', 592), ('0606d', 591), ('68ab7', 567)]
-37 ERR HTTP Error 404: Not Found
-37b ERR HTTP Error 404: Not Found
-### HF
-datasets 215 candidates 22
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-v1 ['cc-by-4.0'] n= None GB= None dl= 823 []
-DS Borhan72/service-atm-bangla-voice-kiosk-dataset ['cc-by-4.0'] n= None GB= None dl= 627 ['This repository contains the real-world crowdsourced Bengali voice recordings collected specifically for fine-tuning Automatic Speech Recognition (ASR', '- **Unique Speakers:** 11', '### Speaker Demographics', '- **Male:** 225 clips']
-DS EMTIAZZ/bangladeshi-bangla-tts-dataset-part01 ['cc-by-4.0'] n= None GB= None dl= 471 []
-DS EMTIAZZ/bangla-tts-anon-upload-archive [] n= None GB= None dl= 207 []
-DS icarus77/bangla-rocksong-podcast-longform-dataset [] n= None GB= None dl= 186 []
-DS SPRINGLab/IndicTTS_Bengali ['cc-by-4.0'] n= 12852 GB= 7.7 dl= 764 ['This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers.', '- **Total Duration**: ~15.06 hours (Male: 10.05 hours, Female: 5.01 hours)', '- **Speakers**: 2 (1 male, 1 female native Bengali speakers)', '## Dataset Source']
-DS SPRINGLab/IndicVoices-R_Bengali [] n= 39904 GB= 77.0 dl= 277 []
-DS Abdullah500/IndicTTS_BengaliOLD ['cc-by-4.0'] n= 12852 GB= 7.7 dl= 208 ['This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers.', '- **Total Duration**: ~15.06 hours (Male: 10.05 hours, Female: 5.01 hours)', '- **Speakers**: 2 (1 male, 1 female native Bengali speakers)', '## Dataset Source']
-DS smam/bengali-tts-missing-v1 ['apache-2.0'] n= None GB= None dl= 182 ['In other words: source samples that were **never scored** by Whisper/Gemini in the original transcription pipeline and therefore never made it into th', '## Source', 'Each row contains the original 8 source columns (no WER/CER/Whisper outputs — those are unknown for the missing rows):', '| `uuid` | string | unique identifier (matches source) |']
-DS dipit099/bengali-tts-filtered-v3-backup ['cc-by-4.0'] n= None GB= None dl= 181 ['| speaker | Speaker name |', '- `path`: original filename (e.g., `Speaker_VideoID_chunk_NNNN.wav`)']
-DS bengaliAI/CommonVoiceBangla ['cc0-1.0'] n= None GB= None dl= 157 []
-DS intelsense/indicvoices-bengali [] n= 39904 GB= 77.5 dl= 130 []
-DS AdilShamim8/Bengali-Speaker-Diarization_dataset ['mit'] n= None GB= None dl= 116 ['This is a speaker diarization dataset. The goal is to predict who spoke when in each audio file. Training data includes audio plus time-aligned speake', 'speaker_id - speaker label (integer, per recording)', 'diarization - JSON list of {start_time, end_time, speaker_id} where times are seconds (float) and speaker_id is a label like SPEAKER_#', 'For each test audio file, predict a sequence of speaker segments with start/end times and speaker IDs.']
-DS Abdullah500/IndicTTS-Bengali ['cc-by-4.0'] n= 34269 GB= 18.3 dl= 81 ['This dataset is derived from the Indic TTS Database project, specifically using the Bengali monolingual recordings from both male and female speakers.', '- **Speakers**: 4 (2 male, 2 female native Bengali speakers)', '- **Sources**: `bengali_fem_new` `bengali_female_old` `bengali_male_new` `bengali_male_old` `english_female_old` `english_male_old`', '## Dataset Source']
-DS tareq052/bangla-emotion-male [] n= None GB= None dl= 49 []
-DS tareq052/bangla-emotion-beasc-clean-v2 [] n= 36 GB= 0.0 dl= 16 []
-DS tareq052/bangla-emotion-beasc-clean-v3 [] n= 36 GB= 0.0 dl= 15 []
-DS tareq052/bangla-emotion-beasc [] n= None GB= None dl= 13 []
+### KAGGLE
+Q bangla tts
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+mobassir/comprehensive-bangla-tts,comprehensive bangla tts,5860311293,2023-08-24 07:49:28.087000,620,10,0.6875
+koushikrudra/bleach-clean-dataset,Dialect Based Bangla Language dataset,5550529,2026-05-31 09:07:59.363000,123,14,1
+abujakaria316/bangla-tts,bangla-tts,1695,2026-12-02 07:13:45.830000,5,0,0.25
+inanxr/project-shobdo,Project Shobdo,8342153,2025-12-26 05:11:12.533000,66,1,0.9411765
+keshan/multi-speaket-tts-dataset-sinhala,Multi speaket TTS dataset - Sinhala,1720747733,2021-08-11 03:48:35.493000,429,3,0.8235294
+sabitkhan02/pocket-tts-bangla-assets,Pocket TTS Bangla Assets,73168,2026-11-04 17:23:21.123000,19,0,0.25
+ahanaf101/bangla-deepfake-dataset,Bangla DeepFakes,4933107150,2026-01-16 09:05:34.433000,46,1,0.4375
+ashifahmedshuvo/hazardnet-weekly-forecasts,HazardNet Live Advisory,521463,2026-12-22 23:07:36.297000,409,0,0.9411765
+thesabbirr/zara-audio,zara-audio,1777484,2026-09-29 19:57:38.903000,4,0,0.4375
+ahanaf101/bangla-deepfake,Bangla DeepFake Dataset,4933117550,2026-09-21 15:06:04.873000,0,1,0.3125
+Q bengali tts
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+shuvokumarbasak4004/bengali-speech-recognition-dataset-bsrd,Bengali Speech Recognition Dataset (BSRD),300882482,2025-01-14 06:17:29.233000,188,20,0.9375
+koushikrudra/bleach-clean-dataset,Dialect Based Bangla Language dataset,5550529,2026-05-31 09:07:59.363000,123,14,1
+mdrezuwanhassan/regspeech12,RegSpeech12,9812915580,2025-08-24 09:46:42.850000,5963,5,0.47058824
+inanxr/project-shobdo,Project Shobdo,8342153,2025-12-26 05:11:12.533000,66,1,0.9411765
+kamruzzamanasif/bengali-tts,Bengali-TTS,19672771445,2024-12-19 05:50:34.823000,12,0,0.3125
+sanjit12/sanjitdev-motion-graphics-catalog,Motion Graphics Design Tokens & SVG Asset Catalog,4520,2026-12-22 13:03:32.210000,12,1,1
+ahanaf101/bangla-deepfake-dataset,Bangla DeepFakes,4933107150,2026-01-16 09:05:34.433000,46,1,0.4375
+mdmahbubenoor/bengali-openslr-noisy-data-for-speech-enhancement,Bengali Speech Enhancement Dataset,5267922439,2026-04-24 12:05:44.130000,47,0,1
+smraj0198/chat-tts,Chat-TTS_SM,402453565,2026-05-22 19:13:05.083000,8,5,0.29411766
+harrywill007/durood-e-ibrahimi-multilingual-text,Durood e Ibrahimi Multilingual Text,2023,2026-09-03 01:40:38.310000,10,0,0.5
+Q bangla audiobook
+No datasets found
+Q bangla speech male
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+naurosromim/bdshs,BD-SHS,2339076,2022-06-21 09:14:02.727000,1626,9,0.88235295
+jabedcse/baser-dataset,BASER-DATASET,149262288,2023-12-16 14:29:43.180000,119,1,0.75
+yasout141516/banglamuse-bangla-textaudio-sentiment-dataset,BanglaMUSE: Bangla Text–Audio Sentiment Dataset,306676882,2026-01-08 15:37:36.517000,119,0,0.64705884
+mostakimhossain52/banglamood-8-emotion-bangla-speech-dataset,BanglaMOOD: 8-Emotion Bangla Speech Dataset,897518945,2026-09-04 12:18:08.267000,235,1,1
+mobassir/comprehensive-bangla-tts,comprehensive bangla tts,5860311293,2023-08-24 07:49:28.087000,620,10,0.6875
+ahanaf101/emotion-dataset-bengali,Emotion Dataset Bengali,3052266424,2026-01-16 08:01:42.920000,18,1,0.3529412
+mehrabhosain/bangla-isolated-speech-dataset,Bangla Isolated Speech Dataset,195867018,2025-07-11 18:02:19.030000,26,0,0.625
+suranjansarker/becmead,MISHRON,177357264,2026-12-14 21:10:18.790000,9,0,0.5294118
+rimondevnath/kuet-bangla-emotional-speech-kbes,KUET Bangla Emotional Speech (KBES),353544878,2024-11-04 07:03:47.033000,123,0,0.5
+Q bangla voice single speaker
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+toiyobhn/bangla-speaker-recognistion,Bangla_Speaker_Recognistion,6225895424,2021-10-22 19:07:46.477000,34,2,0.4375
+mahirshariyer/bengali-dual-dataset-available,Bengali Dual Dataset available,10858677,2026-10-12 10:32:50.600000,7,1,0.4375
+mahirshariyer/spanish-cc-dataset,Spanish CC dataset,9259361,2026-11-02 17:23:32.397000,9,0,0.625
+hosen42/bengali-deepfake-forensics-dataset,Bengali Deepfake Forensics Dataset (BSCAN),29235036,2026-10-03 19:06:26.447000,97,0,0.64705884
+Q bangladeshi speech
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+keshan/large-sinhala-asr-training-dataset,Large Sinhala ASR training dataset,12920478475,2021-07-12 06:47:51.217000,362,5,0.64705884
+keshan/large-bengali-asr-dataset,Large Bengali ASR dataset,12601097992,2021-07-27 10:56:43.827000,200,3,0.64705884
+aibuzz/speech-recognition-recognize-bengali-speech,Speech Recognition-Recognize Bengali speech,13561225936,2023-08-19 12:09:07.603000,46,6,0.47058824
+mdmahbubenoor/bengali-openslr-noisy-data-for-speech-enhancement,Bengali Speech Enhancement Dataset,5267922439,2026-04-24 12:05:44.130000,47,0,1
+taksimulhasandip/krishinexus-bangla-agri-sft,KrishiNexus Bangla Agri-Advisor SFT,230659,2026-11-09 08:56:39.187000,120,0,0.75
+Q sust tts
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+ahanaf101/bangla-deepfake-dataset,Bangla DeepFakes,4933107150,2026-01-16 09:05:34.433000,46,1,0.4375
+hosen42/bengali-deepfake-forensics-dataset,Bengali Deepfake Forensics Dataset (BSCAN),29235036,2026-10-03 19:06:26.447000,97,0,0.64705884
+ahanaf101/bangla-deepfake,Bangla DeepFake Dataset,4933117550,2026-09-21 15:06:04.873000,0,1,0.3125
+tonmoydaa/sust-tts,SUST_TTS,587746107,2025-02-21 09:25:22.313000,20,0,0.23529412
+Q bangla emotion speech
+ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating
+sushmit0109/subescobangla-speech-emotion-dataset,SUBESCO-Bangla Speech Emotion Dataset,1665963586,2022-04-21 20:39:27.720000,1189,8,0.4375
+nit003/bangla-youtube-sentiment-and-emotion-datasets,Bangla YouTube Sentiment and Emotion datasets,439462,2019-09-09 03:57:56.307000,1595,12,0.5294118
+mostakimhossain52/banglamood-8-emotion-bangla-speech-dataset,BanglaMOOD: 8-Emotion Bangla Speech Dataset,897518945,2026-09-04 12:18:08.267000,235,1,1
+jabedcse/baser-dataset,BASER-DATASET,149262288,2023-12-16 14:29:43.180000,119,1,0.75
+koushikrudra/bleach-clean-dataset,Dialect Based Bangla Language dataset,5550529,2026-05-31 09:07:59.363000,123,14,1
+rimondevnath/kuet-bangla-emotional-speech-kbes,KUET Bangla Emotional Speech (KBES),353544878,2024-11-04 07:03:47.033000,123,0,0.5
+ahanaf101/emotion-dataset-bengali,Emotion Dataset Bengali,3052266424,2026-01-16 08:01:42.920000,18,1,0.3529412
+anikkantibormon/kuet-bangla-emotional-speech-dataset,Bangla Emotional Speech Dataset,353525878,2025-02-10 16:53:06.890000,15,0,0.25
+suranjansarker/becmead,MISHRON,177357264,2026-12-14 21:10:18.790000,9,0,0.5294118
+mdriazhasan/kuet-bangla-emotional-speech-kbes-dataset,KUET Bangla Emotional Speech (KBES) Dataset,353544878,2025-09-01 15:11:42.343000,9,0,0.125
+### GITHUB
+repos 84
+R banglakit/awesome-bangla [] ['https://data.mendeley.com/datasets/24xd7w7dhp/1', 'https://data.mendeley.com/datasets/743k6dm543/', 'https://data.mendeley.com/datasets/hf6sf8zrkc/2', 'https://data.mendeley.com/datasets/r43wkvdk4w/1']
+R Foysal87/Bangla-NLP-Dataset [] ['https://data.mendeley.com/datasets/23dp3t88vk/1', 'https://data.mendeley.com/datasets/4dnrwbxt8n/2', 'https://data.mendeley.com/datasets/743k6dm543/1', 'https://data.mendeley.com/datasets/998m4jy3m9/2']
+R zabir-nabil/bangla-tts ['[বাংলাদেশে গত ২৪ ঘণ্টায় ৩০৬ জন কোভিড-১৯ আক্রান্ত হয়েছেন। এই সময়ের মধ্যে মৃত্যু হয়েছে ৯ জনের। এ নিয়ে দেশটিতে মোট আক্'] []
+R SuperKogito/SER-datasets ['| <sub>[nEmo](https://github.com/amu-cai/nEMO)</sub>                                                                    ', '| <sub>[EMNS](http://www.openslr.org/136/)</sub>                                                                        '] ['https://data.mendeley.com/datasets/cy34mh68j9/5', 'https://data.mendeley.com/datasets/rdwn4bs5ky/2', 'https://data.mendeley.com/datasets/t9h6p943xy/3', 'https://data.mendeley.com/datasets/t9h6p943xy/5']
+R AI4Bharat/indicnlp_catalog ['- [Vakyansh CLSRIL-23](https://github.com/Open-Speech-EkStep/vakyansh-models): Pretrained wav2vec2 model trained on 10,0', '- [Microsoft-IITB Marathi Speech Corpus](https://www.cse.iitb.ac.in/~pjyothi/indiccorpora/#marathi): 109 hours of speech'] ['https://drive.google.com/drive/folders/1Q-xdT99SeaCghihGa7nRkcXGwRGUIsKN?usp=sharing', 'https://drive.google.com/drive/folders/1XlY9yOfk0XcfHNO5k0QGsbLQU1nMekG-', 'https://drive.google.com/drive/folders/1fEt7aIzYWGQKto3Nt51M5CdjtzxMqdCz?usp=sharing', 'https://drive.google.com/file/d/1Md9N7Ux2P9JCky1_9RgL2KjXRGb_lpXj/view?usp=sharing']
+R mobassir94/comprehensive-bangla-tts [] ['https://drive.google.com/drive/folders/1Yq2l76Tgp8zgB9x5wxb6u9NT8fB1LLiI?usp=share_link', 'https://www.kaggle.com/datasets/mobassir/comprehensive-bangla-tts']
+R sabbirhossainujjal/Awesome_Bangla_Datasets [] ['https://data.mendeley.com/datasets/743k6dm543/4', 'https://huggingface.co/datasets/ai4bharat/BPCC', 'https://huggingface.co/datasets/ai4bharat/IndicCorpV2', 'https://huggingface.co/datasets/ai4bharat/IndicQuestionGeneration']
+R Open-Speech-EkStep/ULCA-asr-dataset-corpus ['### `Hindi Labelled ` _Total Duration is 2398.76 hours_', '### `Tamil Labelled`  _Total Duration is 1160.24 hours_'] []
+R keon/awesome-nlp ['- [VIVOS](https://zenodo.org/records/7068130) - free Vietnamese speech corpus, 15 hours of recorded speech (HCMUS AILab)'] ['https://huggingface.co/datasets/BGPT-OFFICIAL/refute', 'https://huggingface.co/datasets/HuggingFaceFW/fineweb', 'https://huggingface.co/datasets/HuggingFaceFW/fineweb-2', 'https://huggingface.co/datasets/MBZUAI/ArabicMMLU']
+R Wikidepia/indonesian-tts ['- 4 hours of Audiobook dataset', '- 4 hours of Audiobook dataset'] []
+R saiful9379/Bangla_TTS [] ['https://www.kaggle.com/datasets/mobassir/comprehensive-bangla-tts']
+R halsay/ASR-TTS-paper-daily ['|**2025-05-27**|**Loquacious Set: 25,000 Hours of Transcribed and Diverse English Speech Recognition Data for Research a', '|**2025-05-20**|**From Weak Labels to Strong Results: Utilizing 5,000 Hours of Noisy Classroom Transcripts with Minimal '] []
+R Open-Speech-EkStep/vakyansh-models ['| [Vakyansh-Conformer-SSL](https://storage.googleapis.com/vakyansh-open-models/pretrained_models/vakyansh-conformer-ssl/', '| [CLSRIL-23](https://storage.googleapis.com/vakyansh-open-models/pretrained_models/clsril-23/CLSRIL-23.pt) | Cross Ling'] []
+R n4ze3m/tiny-voca ['The released weights took 7.7 hours on one RTX 4090. More about the model and', '- [tiny-voca-nl](https://github.com/tetsuo/tiny-voca-nl): Dutch, one voice, trained from scratch on an M4 Pro in about 5'] ['https://huggingface.co/datasets/n4ze3m/tiny-voca']
+R coqui-ai/open-speech-corpora ['| Common Voice | Multilingual | >15,000 hours (validated); >20,000 hours (total) | Multi-speaker | <https://voice.mozill', '| LJ Speech Corpus | English | ~24 hours | [one female](https://librivox.org/reader/11049) | <https://data.keithito.com/'] ['https://drive.google.com/uc?export=download&confirm=PecV&id=1B_Vq8MDSE4fBQefVxqCGSl-EcKAcjJLb', 'https://drive.google.com/uc?export=download&confirm=SrvW&id=1Nf849u-27CYRzJqedLaI-FaZfMRO7FT', 'https://drive.google.com/uc?export=download&confirm=XFfF&id=1nZ8L9nJTt4blFC0RGT9Y7XRu02aAvDIo', 'https://zenodo.org/record/4110812#.X9j0RmBOkYM']
+R sagorbrur/bangla-bert [] ['https://huggingface.co/datasets/wikiann']
+R SayanoAI/RVC-Studio [] ['https://huggingface.co/datasets/SayanoAI/RVC-Studio/tree/main']
+R dubverse-ai/MahaTTS ['- [x] Smolie Indic (`smolie-in`): Trained on 400 hour of IIT Madras TTS audio data across 9 Indian languages'] []
+R csebuetnlp/banglabert [] ['https://huggingface.co/datasets/csebuetnlp/squad_bn', 'https://huggingface.co/datasets/csebuetnlp/xnli_bn']
+R juand-r/entity-recognition-datasets [] ['https://data.mendeley.com/datasets/cdcztymf4k/1', 'https://data.mendeley.com/datasets/fwc7jrc5jr/1', 'https://drive.google.com/file/d/177xu-O2FTJ7VJQ-0ohCWjVd1qu61Tvml/view', 'https://huggingface.co/datasets/adsabs/WIESP2022-NER']
+R RichardLitt/low-resource-languages ['* [Vakyansh / EkStep](https://github.com/Open-Speech-EkStep/vakyansh-models) - Open-source speech-to-text models for Ind'] ['https://huggingface.co/datasets/google/WaxalNLP']
+R emo-box/EmoBox [] ['https://data.mendeley.com/datasets/cy34mh68j9/5', 'https://huggingface.co/datasets/Aniemore/resd_annotated', 'https://www.kaggle.com/datasets/dejolilandry/asvpesdspeech-nonspeech-emotional-utterances', 'https://www.kaggle.com/datasets/ejlok1/surrey-audiovisual-expressed-emotion-savee']
+R sagorbrur/bangla-corpus [] ['https://drive.google.com/file/d/1cQ8AoSdiX5ATYOzcTjCqpLCV1efB9QzT/view?usp=sharing', 'https://huggingface.co/datasets/ai4bharat/IndicParaphrase', 'https://huggingface.co/datasets/ai4bharat/sangraha', 'https://huggingface.co/datasets/csebuetnlp/BanglaParaphrase']
+R saadkamal/opensky ['| Connection                               | 1 hour | 5 hours | 8 hours |'] []
+R MycroftAI/mimic3-voices [] ['https://data.mendeley.com/datasets/vbvj6j6pm9/1']
+R rohitg00/ai-engineering-from-scratch ['| New to programming and AI | Phase 0 — Setup | ~306 hours |', '| Know Python, new to ML | Phase 1 — Math Foundations | ~270 hours |'] []
+R imxtx/awesome-controllable-speech-synthesis [] ['https://huggingface.co/datasets/ASLP-lab/DRAMA-Eval', 'https://huggingface.co/datasets/AmhTTS/TestDataset', 'https://huggingface.co/datasets/Banglabox/bangla-corpus', 'https://huggingface.co/datasets/Banglabox/banglaeval']
+R riverbornai/bangla-speech-to-text-benchmark [] ['https://huggingface.co/datasets/SUST-CSE-Speech/banspeech', 'https://zenodo.org/badge/DOI/10.5281/zenodo.22946242.svg']
+R Suprio85/DL-Sprint-4.0_Bengali-Long-form-Speech-Recognition ['We trained with **[Bengali-Loop: A Long-Form Bangla Speech Corpus](https://huggingface.co/datasets/Suprio85/Bangla_Speec'] ['https://huggingface.co/datasets/Suprio85/Bangla_Speech_Corpus', 'https://huggingface.co/datasets/Suprio85/Bangla_Speech_Corpus}']
+R mhNayeem01/Bilingual_ASR_System ['- **Comparison:** Original Whisper trained on 680,000 hours of multilingual data', '- Collect 50,000+ hours of Bangla audio'] ['https://drive.google.com/drive/folders/1w4HHxVtxludoX-36KCN3WBaSbjXAf3_S?usp=sharing']
+R hassan-31x/orpheus-ft-aslp-urdutts [] ['https://huggingface.co/datasets/ASLP-lab/UrduSpeech', 'https://huggingface.co/datasets/kaab4321/UrduTTS']
+R Foysal87/NLP-colab-trainer [] ['https://huggingface.co/datasets/BanglaLLM/bangla-alpaca', 'https://huggingface.co/datasets/BanglaLLM/bangla-alpaca-orca', 'https://huggingface.co/datasets/Divyanshu/indicxnli', 'https://huggingface.co/datasets/ai4bharat/BPCC']
+R ImtiazAhammad/SHEFA-the-Medical-receptionist-voice-agent ['account for 15 minutes. Passwords are stored as slow salted hashes; sign-ins last 12 hours.'] []
+R Abdulkader69/KothaCraft-AI-Studio ['minutes a reel, so 3–5 hours end to end. Generated motion (`motion: "ai"`) adds 1–3'] []
+R EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning [] ['https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-corpus', 'https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval', 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-60voice', 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01']
+R jim-schwoebel/awesome_ai_agents ['- [Prompt2UI by sullyo](https://github.com/sullyo/prompt2ui) - An open-source project that converts prompts to user inte', '- Gain access to the freshest content updated **every 24 hours**.'] ['https://www.kaggle.com/datasets/juhibhoja…']
+R RanaKhan77/Awesome-Bangladesh ['- [Common Voice Scripted Speech 27.0 (Bengali)](https://mozilladatacollective.com/datasets/cmu5kut0d00pomh07yay2f34r) - '] ['https://data.mendeley.com/datasets/hf6sf8zrkc/2', 'https://huggingface.co/datasets/Ashik2380/bdlaws', 'https://huggingface.co/datasets/BanglishRev/bangla-english-and-code-mixed-ecommerce-review-dataset', 'https://huggingface.co/datasets/Eamin-sust/BanglaEng-SynCorpus']
+R shakeraema/shakeraema ['A transcribed corpus of spontaneous Bangla–English code-mixed call-center speech (8 kHz telephone audio) to fine-tune an'] []
+R Shafayet-jamil/Damadami ['On a 4-core CPU with no GPU, a full run takes about 4–5 hours.'] []
+### EMTIAZZ
+EMTIAZZ/bangladeshi-bangla-tts-dataset-v1 ['.gitattributes', 'README.md', 'audio10.wav', 'audio100021.wav', 'audio100036.wav', 'audio100049.wav', 'audio100072.wav', 'audio100084.wav', 'audio100100.wav', 'audio100114.wav', 'audio100138.wav', 'audio10015.wav']
+---
+language:
+- bn
+license: cc-by-4.0
+task_categories:
+- text-to-speech
+tags:
+- bangla
+- bengali
+- bangladeshi-bangla
+- tts
+- audio
+size_categories:
+- 1K<n<10K
+---
+
+# Bangladeshi Bangla TTS dataset v1 (partial upload)
+
+An early, **incomplete** upload of the Bangladeshi Bangla TTS dataset. Use the complete version, split into 35
+parts: [bangladeshi-bangla-tts-dataset-part01](https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01) … `bangladeshi-bangla-tts-dataset-part35`
+(the part01 card lists all 35 with counts).
+
+> 🏠 **[Start here: Bangladeshi Bangla TTS Hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)** · Collections: [BanglaBox](https://huggingface.co/collections/EMTIAZZ/banglabox-bangladeshi-bangla-tts-6b0d97172f6a1d4f6c086f81) · [Models](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) · [Datasets](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) · [Demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) · [All repos](https://huggingface.co/EMTIAZZ)
+
+## What is here
+
+| | |
+|---|---|
+|
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/resolve/5c657b27"}
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/resolve/5c657b27"}
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/resolve/5c657b27"}
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-v1/resolve/5c657b27"}
+EMTIAZZ/bangladeshi-bangla-tts-dataset-part01 ['.gitattributes', 'README.md', 'audio/audio1.wav', 'audio/audio10.wav', 'audio/audio100.wav', 'audio/audio1000.wav', 'audio/audio10000.wav', 'audio/audio100001.wav', 'audio/audio100002.wav', 'audio/audio100003.wav', 'audio/audio100004.wav', 'audio/audio100005.wav']
+---
+language:
+- bn
+license: cc-by-4.0
+task_categories:
+- text-to-speech
+tags:
+- bangla
+- bengali
+- bangladeshi-bangla
+- tts
+- audio
+size_categories:
+- 1K<n<10K
+---
+
+# Bangladeshi Bangla TTS dataset, part 1 of 35
+
+Part 1 of a 123,970-clip Bangladeshi Bangla speech dataset for text-to-speech, split into 35
+repositories of 3,542 clips each (about 24 GB in total).
+
+> 🏠 **[Start here: Bangladeshi Bangla TTS Hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub)** · Collections: [BanglaBox](https://huggingface.co/collections/EMTIAZZ/banglabox-bangladeshi-bangla-tts-6b0d97172f6a1d4f6c086f81) · [Models](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) · [Datasets](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) · [Demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) · [All repos](https://huggingface.co/EMTIAZZ)
+
+## This part
+
+| | |
+|---|---|
+| Audio | 3,542 WAV files in `audio/` (mono, 16-bit, 22,050 Hz), 0.71 GB |
+| Transcripts | `audio_mapping.csv`: 3,542 rows of `audio_file.wav\|bangla_text` |
+| Clips without a transcr
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/resolve/c28c"}
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/resolve/c28c"}
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/resolve/c28c"}
+{'audio': "[{'src': 'https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01/resolve/c28c"}
