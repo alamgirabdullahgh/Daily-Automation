@@ -11,11 +11,6 @@ COL shard [('shards/bn/bn_M/bn_M_00001.tar', 4281), ('shards/bn/bn_M/bn_M_00000.
 COL split [('train', 10331), ('test', 1015), ('eval', 150), ('val', 100)]
 COL source_dataset [('ai4bharat/Rasa', 11596)]
 COL source_split [('train', 10431), ('test', 1165)]
-labelled False {'expressive': 200}
-Traceback (most recent call last):
-  File "/home/runner/work/Daily-Automation/Daily-Automation/tts-voice-search/probe.py", line 30, in <module>
-    audio=pf.read(columns=['audio']).column('audio')
-  File "pyarrow/table.pxi", line 1778, in pyarrow.lib._Tabular.column
-  File "pyarrow/table.pxi", line 1715, in pyarrow.lib._Tabular._ensure_integer_index
-    raise KeyError(f'Field "{i}" does not exist in schema')
-KeyError: 'Field "audio" does not exist in schema'
+rasa_kotha sec 40.2 pitch_Hz 181
+rasa_golpo sec 43.8 pitch_Hz 138
+RASA_mirrors [('ai4bharat/Rasa', 'auto'), ('rasa/command-generation-calm-demo-v1', False), ('ithsirs/Rasa_Male_Bn_ipa', 'manual'), ('maddi99/bengali-rasa', False)]
