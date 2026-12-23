@@ -1,0 +1,23 @@
+name: Kaggle - ট্রেনিংয়ের আউটপুট নামানো (আর্টিফ্যাক্টে)
+on:
+  push:
+    branches: [wip-tts-app]
+    paths: ['.github/workflows/kaggle-fetch.yml']
+permissions: { contents: read }
+env:
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q kaggle
+          mkdir -p /tmp/o /tmp/pack
+          kaggle kernels output "$KAGGLE_USERNAME/kontho1-finetune" -p /tmp/o >/dev/null 2>&1
+          cd /tmp/o && cp model.onnx model.onnx.json tokens.txt config.json /tmp/pack/
+          for i in 0 1 2 3; do ffmpeg -y -loglevel error -i sample$i.wav -b:a 96k /tmp/pack/sample$i.mp3; done
+          ls -la /tmp/pack
+      - uses: actions/upload-artifact@v4
+        with: { name: kontho1-v2, path: /tmp/pack, retention-days: 7 }
