@@ -15,28 +15,22 @@ print('SAMPLE',rows[:3])
 for c in meta:
     cnt=collections.Counter(str(r[c]) for r in rows)
     if len(cnt)<40: print('COL',c,cnt.most_common(40))
-def isbn(r): return any(str(v)=='bn_M' for v in r.values()) or ('bn_m' in male[0].lower())
-emo=['happy','sad','angry','surprise','fear','neutral']
-pick={}
-for i,r in enumerate(rows):
-    if not isbn(r): continue
-    blob=' '.join(str(r[c]) for c in meta if c not in ('text',)).lower()
-    for e in emo:
-        if e in blob: pick.setdefault(e,[]).append(i)
-labelled=bool(pick)
-if not labelled:
-    pick={'expressive':[i for i,r in enumerate(rows) if isbn(r) and ('!' in str(r.get('text','')))][:200]}
-print('labelled',labelled,{k:len(v) for k,v in pick.items()})
-audio=pf.read(columns=['audio']).column('audio')
 os.makedirs('tts-voice-search/samples',exist_ok=True)
-for e,ix in pick.items():
+for st,name in [('CONV','rasa_kotha'),('BOOK','rasa_golpo')]:
+    c=[r for r in rows if r['style_raw']==st and 3<r['duration_s']<15]
+    c.sort(key=lambda r:(not any(x in r['text'] for x in '!?'), r['rank']))
     out=[]; tot=0
-    for i in ix:
-        a=audio[i].as_py(); y,sr=sf.read(io.BytesIO(a['bytes']),dtype='float32')
-        y=librosa.resample(y,orig_sr=sr,target_sr=24000)
+    for r in c:
+        a=r['member_offset']; b=a+r['member_size']-1
+        q=urllib.request.Request('https://huggingface.co/datasets/%s/resolve/main/%s'%(D,r['shard']),headers={'Range':'bytes=%d-%d'%(a,b),'User-Agent':'probe'})
+        raw=urllib.request.urlopen(q,timeout=300).read(r['member_size'])
+        open('/tmp/c.bin','wb').write(raw)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/c.bin','-ar','24000','-ac','1','/tmp/c.wav'],check=True)
+        y,_=librosa.load('/tmp/c.wav',sr=24000)
         out+=[y,np.zeros(9600,dtype=np.float32)]; tot+=len(y)/24000
-        if tot>=(12 if labelled else 45): break
-    if not out: continue
-    sf.write('/tmp/a.wav',np.concatenate(out),24000)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-b:a','128k','tts-voice-search/samples/rasa_%s.mp3'%e],check=True)
-    print(e,round(tot,1))
+        if tot>=40: break
+    y=np.concatenate(out); sf.write('/tmp/a.wav',y,24000)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-b:a','128k','tts-voice-search/samples/%s.mp3'%name],check=True)
+    f0,_,_=librosa.pyin(librosa.resample(y,orig_sr=24000,target_sr=16000),fmin=60,fmax=400,sr=16000)
+    print(name,'sec',round(tot,1),'pitch_Hz',round(float(np.nanmedian(f0))))
+print('RASA_mirrors',[(d['id'],d.get('gated')) for d in json.loads(get('https://huggingface.co/api/datasets?search=rasa&limit=100&full=true')) if any(k in d['id'].lower() for k in ('indic','beng','bn','ai4b','emo','express'))])
