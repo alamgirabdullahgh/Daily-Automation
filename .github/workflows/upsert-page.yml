@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: token-result
           path: tr
@@ -37,7 +38,7 @@ jobs:
           h={'Authorization':'Bearer '+t,'Content-Type':'application/json'}
           base=f"https://www.googleapis.com/blogger/v3/blogs/{e['BLOG']}/{e['KIND']}"
           old=next((p for p in call(base+'?fetchBodies=false&maxResults=100',h=h).get('items',[]) if p.get('title')==(e.get('OLD') or e['TITLE'])),None)
-          body=json.dumps({'title':e['TITLE'],'content':base64.b64decode(e['B64']).decode()}).encode()
+          body=json.dumps({'title':e['TITLE'],'content':open('tmp-page.html',encoding='utf-8').read()}).encode()
           r=call(base+('/'+old['id'] if old else ''),body,h,'PUT' if old else 'POST')
           print('OK',r.get('url'))
           PY
