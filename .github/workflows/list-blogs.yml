@@ -11,10 +11,10 @@ jobs:
   list:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: token-result
-          path: tr
+      - name: টোকেন ফাইল তৈরি
+        env:
+          TOKEN_JSON: ${{ secrets.BLOGGER_TOKEN_JSON }}
+        run: mkdir -p tr && printf '%s' "$TOKEN_JSON" > tr/result.json
       - name: List blogs
         env:
           CID: ${{ secrets.BLOGGER_CLIENT_ID }}

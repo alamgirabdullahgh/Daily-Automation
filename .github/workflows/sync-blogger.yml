@@ -2,7 +2,7 @@ name: Sync Daily Ruqyah app to Blogger
 
 # Blogger-এ "Daily Ruqyah অ্যাপ" নামে একটি পেজ তৈরি/আপডেট করে।
 # পেজের ভেতরে GitHub Pages-এ চলা লাইভ অ্যাপ দেখা যায়, তাই অ্যাপ আপডেট হলে ব্লগেও নিজে থেকে নতুন রূপ আসে।
-# টোকেন পড়া হয় token-result ব্রাঞ্চের result.json থেকে (প্রাইভেট রিপোজিটরি)।
+# টোকেন পড়া হয় BLOGGER_TOKEN_JSON সিক্রেট থেকে।
 
 on:
   workflow_dispatch:
@@ -15,11 +15,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout token branch
-        uses: actions/checkout@v4
-        with:
-          ref: token-result
-          path: tr
+      - name: টোকেন ফাইল তৈরি
+        env:
+          TOKEN_JSON: ${{ secrets.BLOGGER_TOKEN_JSON }}
+        run: mkdir -p tr && printf '%s' "$TOKEN_JSON" > tr/result.json
 
       - name: Publish app page to Blogger
         env:

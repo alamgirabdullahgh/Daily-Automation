@@ -12,11 +12,10 @@ jobs:
   delete:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout token branch
-        uses: actions/checkout@v4
-        with:
-          ref: token-result
-          path: tr
+      - name: টোকেন ফাইল তৈরি
+        env:
+          TOKEN_JSON: ${{ secrets.BLOGGER_TOKEN_JSON }}
+        run: mkdir -p tr && printf '%s' "$TOKEN_JSON" > tr/result.json
 
       - name: Backup then delete pages
         env:
