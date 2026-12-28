@@ -7,12 +7,15 @@ android {
         resValue 'string', 'app_name', 'বাংলা পড়ুয়া'
         minSdk 24
         targetSdk 34
-        versionCode 4
-        versionName '4'
+        versionCode((System.getenv('APP_VERSION') ?: '5') as int)
+        versionName(System.getenv('APP_VERSION') ?: '5')
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
     }
-    signingConfigs { debug { enableV1Signing true; enableV2Signing true } }
-    buildTypes { release { signingConfig signingConfigs.debug; minifyEnabled false } }
+    signingConfigs { fixed {
+        storeFile file(System.getenv('KS_FILE') ?: 'missing.p12'); storeType 'pkcs12'
+        storePassword System.getenv('KS_PASS'); keyAlias 'poruya'; keyPassword System.getenv('KS_PASS')
+        enableV1Signing true; enableV2Signing true } }
+    buildTypes { release { signingConfig signingConfigs.fixed; minifyEnabled false } }
     packaging { jniLibs { useLegacyPackaging true } }
     lint { checkReleaseBuilds false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

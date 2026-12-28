@@ -47,9 +47,14 @@ class MainActivity : Activity() {
         }
         stop.setOnClickListener { run++; play.isEnabled = true; status.text = "থামানো হয়েছে" }
         val about = TextView(this).apply { text = "কণ্ঠ ১, পরীক্ষামূলক মডেল v3" }
-        listOf(about, play, stop, status, input).forEach { box.addView(it) }
+        val update = Button(this).apply { text = "আপডেট দেখুন (সংস্করণ ${Updater.current(this@MainActivity)})" }
+        update.setOnClickListener { Updater.check(this, true) }
+        if (state == null) Updater.check(this, false)
+        listOf(about, play, stop, status, input, update).forEach { box.addView(it) }
         setContentView(ScrollView(this).apply { addView(box) })
     }
+
+    override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); Updater.onResult(this, intent) }
 
     override fun onDestroy() { run++; super.onDestroy() }
 

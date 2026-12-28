@@ -29,7 +29,15 @@ jobs:
           python3 -c "import sys;p=sys.argv[1];L=[l for l in open(p,encoding='utf-8').read().split(chr(10)) if l and len(l.rsplit(' ',1)[0])==1];open(p,'w',encoding='utf-8').write(chr(10).join(L)+chr(10))" $m/tokens.txt
           curl -fsSL $B/tts-models/espeak-ng-data.tar.bz2 | tar xj -C $m
         env: { GH_TOKEN: '${{ github.token }}' }
-      - run: gradle -p tts-app-test assembleRelease --no-daemon
+      - name: সই করে বিল্ড
+        env:
+          KS_B64: ${{ secrets.TTS_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.TTS_KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks.p12"
+          export KS_FILE="$RUNNER_TEMP/ks.p12" APP_VERSION=$((GITHUB_RUN_NUMBER+10))
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          gradle -p tts-app-test assembleRelease --no-daemon
       - name: Release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
@@ -37,3 +45,5 @@ jobs:
           $ANDROID_HOME/build-tools/34.0.0/apksigner verify bangla-poruya.apk
           gh release view bangla-poruya >/dev/null 2>&1 || gh release create bangla-poruya --target "$GITHUB_SHA" --title "বাংলা পড়ুয়া" --notes "অফলাইনে বাংলা পড়ার অ্যাপ"
           gh release upload bangla-poruya bangla-poruya.apk --clobber
+          echo "{\"versionCode\": $APP_VERSION}" > version.json
+          gh release upload bangla-poruya version.json --clobber
