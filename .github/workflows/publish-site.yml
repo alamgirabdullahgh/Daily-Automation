@@ -1,0 +1,13 @@
+name: Publish shop site
+on:
+  workflow_dispatch:
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TOKEN_JSON: ${{ secrets.BLOGGER_TOKEN_JSON }}
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+        run: python3 tools/site/publish.py
