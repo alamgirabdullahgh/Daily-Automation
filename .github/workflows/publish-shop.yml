@@ -1,0 +1,30 @@
+name: publish-shop
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: token-result, path: tr}
+      - env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+        run: |
+          cat > /tmp/p.py <<'PY'
+          import os,json,urllib.request as u,urllib.parse as p
+          def call(url,d=None,h={},m=None): return json.load(u.urlopen(u.Request(url,data=d,headers=h,method=m),timeout=60))
+          rt=json.load(open('tr/result.json'))['refresh_token']
+          t=call('https://oauth2.googleapis.com/token',p.urlencode(dict(client_id=os.environ['CID'],client_secret=os.environ['CSEC'],refresh_token=rt,grant_type='refresh_token')).encode())['access_token']
+          h={'Authorization':'Bearer '+t,'Content-Type':'application/json'}
+          base='https://www.googleapis.com/blogger/v3/blogs/4213894411094397555/pages'
+          title='Noor Fashion Knitwear'
+          old=next((x for x in call(base+'?fetchBodies=false',h=h).get('items',[]) if x.get('title')==title),None)
+          r=call(base+('/'+old['id'] if old else ''),json.dumps({'title':title,'content':open('shop/page.html',encoding='utf-8').read()}).encode(),h,'PUT' if old else 'POST')
+          open('/tmp/url.txt','w').write(r['url'])
+          PY
+          python3 /tmp/p.py
+      - run: |
+          url=$(cat /tmp/url.txt); git config user.name bot; git config user.email noreply@github.com
+          git checkout -q --orphan shop-result; git rm -rfq --cached .; echo "$url" > url.txt; git add url.txt; git commit -qm url; git push -qf origin shop-result
