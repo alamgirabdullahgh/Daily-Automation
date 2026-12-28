@@ -1,0 +1,44 @@
+{
+ "blogs": [
+  {
+   "id": "6569286210554232706",
+   "name": "Alamgir Abdullah",
+   "url": "https://alamgirabdullah.blogspot.com/",
+   "pages": 1,
+   "posts": 0
+  },
+  {
+   "id": "4213894411094397555",
+   "name": "Alamgir Abdullah Blog",
+   "url": "https://alamgirabdullahblog.blogspot.com/",
+   "pages": 3,
+   "posts": 0
+  },
+  {
+   "id": "5152133250894117151",
+   "name": "Modabbir Abdul Kahhar",
+   "url": "https://modabbirabdulkahhar.blogspot.com/",
+   "pages": 1,
+   "posts": 46
+  },
+  {
+   "id": "8664097481732164438",
+   "name": "Daily Ruqyah",
+   "url": "https://dailyruqyah.blogspot.com/",
+   "pages": 33,
+   "posts": 0
+  }
+ ],
+ "has_refresh_token": true,
+ "result_json_keys": [
+  "ok",
+  "refresh_token",
+  "scope"
+ ],
+ "has_CID": true,
+ "has_CSEC": true,
+ "token_http": 200,
+ "token_error": " ",
+ "scope": "https://www.googleapis.com/auth/blogger",
+ "blogs_http": 200
+}
