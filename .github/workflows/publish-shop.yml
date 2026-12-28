@@ -18,11 +18,23 @@ jobs:
           rt=json.load(open('tr/result.json'))['refresh_token']
           t=call('https://oauth2.googleapis.com/token',p.urlencode(dict(client_id=os.environ['CID'],client_secret=os.environ['CSEC'],refresh_token=rt,grant_type='refresh_token')).encode())['access_token']
           h={'Authorization':'Bearer '+t,'Content-Type':'application/json'}
-          base='https://www.googleapis.com/blogger/v3/blogs/4213894411094397555/pages'
-          title='Noor Fashion Knitwear'
-          old=next((x for x in call(base+'?fetchBodies=false',h=h).get('items',[]) if x.get('title')==title),None)
-          r=call(base+('/'+old['id'] if old else ''),json.dumps({'title':title,'content':open('shop/page.html',encoding='utf-8').read()}).encode(),h,'PUT' if old else 'POST')
-          open('/tmp/url.txt','w').write(r['url'])
+          api='https://www.googleapis.com/blogger/v3/'
+          blogs=call(api+'users/self/blogs',h=h).get('items',[])
+          out=['%s | %s | posts %s | %s'%(x['name'],x['url'],x.get('posts',{}).get('totalItems'),x['id']) for x in blogs]
+          wrong='4213894411094397555'; title='Noor Fashion Knitwear'
+          match=[x for x in blogs if x['name'].strip()=='Alamgir Abdullah' and x.get('posts',{}).get('totalItems',0)>0]
+          if len(match)==1:
+              base=api+'blogs/'+match[0]['id']+'/pages'
+              old=next((x for x in call(base+'?fetchBodies=false',h=h).get('items',[]) if x.get('title')==title),None)
+              r=call(base+('/'+old['id'] if old else ''),json.dumps({'title':title,'content':open('shop/page.html',encoding='utf-8').read()}).encode(),h,'PUT' if old else 'POST')
+              out.append('PUBLISHED '+r['url'])
+              if match[0]['id']!=wrong:
+                  w=api+'blogs/'+wrong+'/pages'
+                  for x in call(w+'?fetchBodies=false',h=h).get('items',[]):
+                      if x.get('title')==title:
+                          u.urlopen(u.Request(w+'/'+x['id'],headers=h,method='DELETE'),timeout=60); out.append('REMOVED from '+x['url'])
+          else: out.append('NOMATCH %d'%len(match))
+          open('/tmp/url.txt','w').write(chr(10).join(out))
           PY
           python3 /tmp/p.py
       - run: |
