@@ -28,3 +28,4 @@ jobs:
           L=[re.sub(r'KGAT_\w+','***',x[:200]) for x in s.replace('\r','\n').split('\n') if x.strip()]
           if L: print('::notice::LOG '+'%0A'.join(x.replace('%','%25') for x in L[-15:]))
           P
+# 11:38
