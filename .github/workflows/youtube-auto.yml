@@ -1,0 +1,48 @@
+name: youtube-auto
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: preview | publish-preview | auto
+        default: preview
+concurrency: youtube-auto
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode || 'auto' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install -q edge-tts
+      - name: history
+        run: git fetch -q origin youtube-state && git show FETCH_HEAD:history.json > history.json || true
+      - name: preview থেকে নেওয়া
+        if: env.MODE == 'publish-preview'
+        run: |
+          git fetch -q origin youtube-preview
+          git show FETCH_HEAD:video.mp4 > video.mp4
+          git show FETCH_HEAD:story.json > story.json
+      - name: বানানো ও আপলোড
+        run: |
+          mkdir -p out
+          UPLOAD=$([ "$MODE" = preview ] && echo 0 || echo 1) python3 youtube/auto.py $([ "$MODE" = publish-preview ] && echo --upload-only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      - name: ফল রাখা
+        run: |
+          mkdir /tmp/r
+          if [ "$MODE" = preview ]; then B=youtube-preview; cp out/video.mp4 out/story.json /tmp/r/
+            ffmpeg -loglevel error -i out/video.mp4 -vf "fps=1/8,scale=270:-1,tile=4x3" -frames:v 1 /tmp/r/sheet.jpg
+          else B=youtube-state; cp history.json /tmp/r/; fi
+          git checkout -q --orphan tmp && git rm -rfq --cached . && git clean -fdxq
+          cp /tmp/r/* . && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$B [skip ci]"
+          git push -qf origin HEAD:$B
