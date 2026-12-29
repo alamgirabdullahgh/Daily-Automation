@@ -7,9 +7,7 @@ def http(url, data=None, h={}, method=None):
 tok = http("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": E["YOUTUBE_CLIENT_ID"], "client_secret": E["YOUTUBE_CLIENT_SECRET"], "refresh_token": E["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())[0]["access_token"]
 h = {"Authorization": "Bearer " + tok}
 data = open("out/video.mp4", "rb").read()
-meta = {"snippet": {"title": "He said he wasn't hungry… Dad lied a lot 💔 #shorts", "categoryId": "1",
-        "description": "A short story about a father's quiet love.\nCall your dad today.\n\n#shorts #dad #family #motivation #stickman", "tags": ["dad", "father", "family", "stickman animation", "emotional story", "shorts"]},
-        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+meta = json.load(open("out/meta.json"))
 _, rh = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(),
              {**h, "Content-Type": "application/json", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))})
 vid = http(rh["Location"], data, {**h, "Content-Type": "video/mp4"}, "PUT")[0]["id"]
