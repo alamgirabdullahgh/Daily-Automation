@@ -11,3 +11,8 @@
 - eaZhIxLXCfQ: ভিউ 1004, লাইক 18, মন্তব্য 1; বিশ্লেষণ পাওয়া যায়নি (HTTP Error 403: Forbidden) {   "error": {     "code": 403,     "message": "YouTube Analytics API has not been used in project 5428124392 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=5428124392 then retry. If you enabled this API
 - ET6lnyAWBSU: ভিউ 481, লাইক 6, মন্তব্য 0; বিশ্লেষণ পাওয়া যায়নি (HTTP Error 403: Forbidden) {   "error": {     "code": 403,     "message": "YouTube Analytics API has not been used in project 5428124392 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=5428124392 then retry. If you enabled this API
 - 5GRn6z_j1Ik: ভিউ 0, লাইক 0, মন্তব্য 0; বিশ্লেষণ পাওয়া যায়নি (HTTP Error 403: Forbidden) {   "error": {     "code": 403,     "message": "YouTube Analytics API has not been used in project 5428124392 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=5428124392 then retry. If you enabled this API
+
+## 2026-12-29 20:37 UTC
+- eaZhIxLXCfQ: ভিউ 1009, লাইক 18, মন্তব্য 1; গড় দেখার তথ্য এখনো আসেনি
+- ET6lnyAWBSU: ভিউ 481, লাইক 6, মন্তব্য 0; গড় দেখার তথ্য এখনো আসেনি
+- 5GRn6z_j1Ik: ভিউ 1, লাইক 0, মন্তব্য 0; গড় দেখার তথ্য এখনো আসেনি
