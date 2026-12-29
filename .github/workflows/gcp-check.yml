@@ -1,0 +1,16 @@
+name: gcp-check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-auth requests
+      - run: python3 youtube/gcp_check.py
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          RAHCARE_PWA_BLOGGER_CLIENT_ID: ${{ secrets.RAHCARE_PWA_BLOGGER_CLIENT_ID }}
