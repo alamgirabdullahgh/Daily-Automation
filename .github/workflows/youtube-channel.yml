@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       ids: {required: true}
+      script: {default: channel.py}
 permissions:
   contents: read
 jobs:
@@ -13,7 +14,7 @@ jobs:
       - run: python3 "youtube/${SCRIPT}"
         env:
           IDS: ${{ inputs.ids }}
-          SCRIPT: ${{ github.ref_name == 'main' && 'channel.py' || 'study.py' }}
+          SCRIPT: ${{ inputs.script }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

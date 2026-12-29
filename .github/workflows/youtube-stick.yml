@@ -17,8 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
-          pip install -q pillow numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core >/dev/null
+          pip install -q pillow numpy pycairo
           python3 "youtube/$STORY"
       - run: python3 youtube/publish.py "youtube/videos/$FOLDER"
         env:
