@@ -10,9 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 youtube/channel.py
+      - run: python3 "youtube/${SCRIPT}"
         env:
           IDS: ${{ inputs.ids }}
+          SCRIPT: ${{ github.ref_name == 'main' && 'channel.py' || 'study.py' }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
