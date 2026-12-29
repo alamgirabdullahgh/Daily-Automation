@@ -23,7 +23,7 @@ jobs:
       - env:
           FOLDER: ${{ steps.gen.outputs.folder }}
         run: |
-          python3 youtube/anim.py
+          python3 youtube/anim.py 2> /tmp/err.txt || { echo "::error::$(tail -c 900 /tmp/err.txt | tr "\n" " ")"; exit 1; }
           D=youtube/videos/$FOLDER
           mkdir /tmp/r && cp out/video.mp4 out/sheet.jpg $D/spec.json $D/script.md $D/meta.json $D/thumb.jpg /tmp/r/
           echo "$FOLDER" > /tmp/r/folder.txt
