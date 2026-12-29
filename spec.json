@@ -1,0 +1,38 @@
+{
+ "thumb": "PLAN VS ACTION",
+ "name_a": "LEO",
+ "name_b": "MAX",
+ "unit": "DAY",
+ "label_a": "Draws plays",
+ "label_b": "Shoots hoops",
+ "test": "Game day shot",
+ "fail": "Miss",
+ "win": "Score",
+ "score_a": "0",
+ "score_b": "1",
+ "amount": 6,
+ "bill": 24,
+ "lesson": [
+  "Plans cannot score.",
+  "Practice wins."
+ ],
+ "question": "Do you plan or practice?",
+ "description": "Watch how daily basketball practice beats perfect theory when game day arrives. See why real action always outperforms drawing plans on paper.",
+ "tags": [
+  "basketball practice",
+  "practice vs theory",
+  "action beats planning",
+  "basketball training",
+  "animation short",
+  "drawing plays",
+  "basketball shooting",
+  "consistency mindset"
+ ],
+ "hook": [
+  "He drew every play.",
+  "One took the shot.",
+  "Who scored?"
+ ],
+ "title": "Why Planning Every Play Still Failed",
+ "format": "practice"
+}
