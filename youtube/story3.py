@@ -8,7 +8,6 @@ from toon import *
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOTAL = 34.0
 RED, BLUE, GREEN = (228, 82, 60), (66, 138, 216), (112, 176, 110)
-BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 AX, SX, DX, JX = 265, 790, 540, 968  # আরমান, সামি, বাবা, জার
 AY, DY = GY + 40, GY - 80
 BS = 1.1  # দুই ভাইয়ের আকার
@@ -25,7 +24,7 @@ def moneybag(c, x, y, s=1.0):
     c.save(); c.translate(x, y); c.scale(s, s)
     poly(c, [(-14, -34), (14, -34), (38, 6), (34, 34), (-34, 34), (-38, 6)], (196, 152, 92), 6)
     poly(c, [(-20, -52), (20, -52), (12, -34), (-12, -34)], (170, 128, 76), 5)
-    c.restore(); text(c, "৳", x, y + 4 * s, int(36 * s), fill=(70, 44, 20), edge=(255, 230, 170), width=1)
+    c.restore(); text(c, "$", x, y + 4 * s, int(36 * s), fill=(70, 44, 20), edge=(255, 230, 170), width=1)
 
 def item(c, kind, x, y):
     if kind in ("phone", "phones"):
@@ -61,7 +60,7 @@ def meter(c, k, filled, t):
     rrect(c, -w / 2, 4, w, 66, 33, (80, 66, 92), 6)
     if filled > 0: rrect(c, -w / 2 + 6, 10, max(54, (w - 12) * filled), 54, 27, mix((255, 186, 60), GREEN, ease(seg(filled, .8, 1))))
     c.restore()
-    text(c, "চিকিৎসার খরচ" if filled < 1 else "খরচ জোগাড় হলো", x, y - 52 * z, 54, k)
+    text(c, "HOSPITAL BILL" if filled < 1 else "BILL PAID", x, y - 52 * z, 54, k)
 
 def arm_up(p, k, dx=62, dy=-300): return blend(p, pose(p, h0=(dx - 26, dy), h1=(dx, dy)), k)
 
@@ -193,24 +192,24 @@ def scene(c, t):
     motes(c, t, dark); rain(c, t, wet)
 
     # নাম ও ঘটনার ছোট লেখা
-    for name, x, col, until in (("আরমান", ax, RED, TOTAL), ("সামি", sx, BLUE, TOTAL)):
+    for name, x, col, until in (("ARMAN", ax, RED, TOTAL), ("SAMI", sx, BLUE, TOTAL)):
         if True:
             rrect(c, x - 82, AY + 30, 164, 70, 18, col, 6); text(c, name, x, AY + 63, 40, width=4)
-    if .9 <= t < 2.9: text(c, "বাবা", DX, DY - 460, 56, seg(t, .9, 1.2))
-    if 7.9 <= t < 9.4: text(c, "হা হা!", AX + 30, 870, 76, seg(t, 7.9, 8.2), fill=(255, 220, 90))
-    if 18.9 <= t < 21.0: text(c, "খালি!", AX - 60, 880, 84, seg(t, 18.9, 19.2), fill=(255, 130, 110))
-    if 21.6 <= t < 23.4: text(c, "এতে হবে না", AX, 850, 64, seg(t, 21.6, 21.9), fill=(255, 130, 110))
-    if 32.1 <= t: text(c, "আজ থেকে", 190, 880, 60, seg(t, 32.1, 32.4), fill=(160, 236, 150))
+    if .9 <= t < 2.9: text(c, "DAD", DX, DY - 460, 56, seg(t, .9, 1.2))
+    if 7.9 <= t < 9.4: text(c, "HA HA!", AX + 30, 870, 76, seg(t, 7.9, 8.2), fill=(255, 220, 90))
+    if 18.9 <= t < 21.0: text(c, "EMPTY!", AX - 60, 880, 84, seg(t, 18.9, 19.2), fill=(255, 130, 110))
+    if 21.6 <= t < 23.4: text(c, "NOT ENOUGH", AX, 850, 64, seg(t, 21.6, 21.9), fill=(255, 130, 110))
+    if 32.1 <= t: text(c, "DAY ONE", 190, 880, 60, seg(t, 32.1, 32.4), fill=(160, 236, 150))
     c.restore()
 
     # ওপরের শিরোনাম (ক্যামেরার বাইরে)
-    if t < 3.0: text(c, "দুই ভাই, একই বেতন", W / 2, 320, 84, seg(t, 0, .25) + .4)
+    if t < 3.0: text(c, "2 BROTHERS. SAME PAY.", W / 2, 320, 84, seg(t, 0, .25) + .4)
     m = sum(t >= a for a in PAYDAY)
-    if 3.0 <= t < 13.8 and m: text(c, f"মাস {str(m).translate(BN)}", W / 2, 320, 92, seg(t, PAYDAY[m - 1], PAYDAY[m - 1] + .2) + .5, fill=(255, 224, 120))
-    if 15.6 <= t < 18.4: text(c, "বাবা অসুস্থ", W / 2, 340, 96, seg(t, 15.6, 15.9), fill=(255, 150, 130))
+    if 3.0 <= t < 13.8 and m: text(c, f"MONTH {m}", W / 2, 320, 92, seg(t, PAYDAY[m - 1], PAYDAY[m - 1] + .2) + .5, fill=(255, 224, 120))
+    if 15.6 <= t < 18.4: text(c, "DAD IS SICK", W / 2, 340, 96, seg(t, 15.6, 15.9), fill=(255, 150, 130))
     if t >= 32.3:
-        text(c, "বেতন সমান", W / 2, 300, 100, seg(t, 32.3, 32.6))
-        text(c, "অভ্যাস আলাদা", W / 2, 440, 100, seg(t, 32.7, 33.0), fill=(255, 224, 120))
+        text(c, "SAME SALARY", W / 2, 300, 100, seg(t, 32.3, 32.6))
+        text(c, "DIFFERENT HABIT", W / 2, 440, 100, seg(t, 32.7, 33.0), fill=(255, 224, 120))
 
 def frame(t):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); scene(c, t); s.flush()

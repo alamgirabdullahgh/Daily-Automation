@@ -1,11 +1,11 @@
-# স্টিক-ফিগার মঞ্চ (cairo): স্তরওয়ালা ব্যাকগ্রাউন্ড, বাহ্যরেখাসহ চরিত্র, বাংলা লেখা (PIL+raqm দিয়ে আকার)।
+# স্টিক-ফিগার মঞ্চ (cairo): স্তরওয়ালা ব্যাকগ্রাউন্ড, বাহ্যরেখাসহ চরিত্র, পর্দার লেখা PIL দিয়ে (ইংরেজি)।
 import math, random
 import cairo
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, GY = 1080, 1920, 30, 1390
 OUT = (32, 26, 40)
-FONT = "/usr/share/fonts/truetype/noto/NotoSansBengali-Bold.ttf"
+FONT = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x): x = clamp(x); return x * x * (3 - 2 * x)
