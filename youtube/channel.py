@@ -8,7 +8,7 @@ tok = get("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client
 def yt(path, **q): return get(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode(q), h={"Authorization": "Bearer " + tok})
 def secs(d): return sum(int(n) * {"H": 3600, "M": 60, "S": 1}[u] for n, u in re.findall(r"(\d+)([HMS])", d))
 for seed in E["IDS"].split(","):
-    cid = yt("videos", part="snippet", id=seed)["items"][0]["snippet"]["channelId"]
+    cid = yt("channels", part="id", forHandle=seed)["items"][0]["id"] if seed.startswith("@") else yt("videos", part="snippet", id=seed)["items"][0]["snippet"]["channelId"]
     c = yt("channels", part="snippet,statistics,contentDetails", id=cid)["items"][0]
     ids, page = [], ""
     while len(ids) < 100:
@@ -25,9 +25,9 @@ for seed in E["IDS"].split(","):
     row = lambda v: f"{v[0]} | {v[1]} ভিউ | {v[2]}s | {v[3]} | {v[4]}"
     top = sorted(vs, key=lambda v: -v[1])[:6]
     out = [head, "প্রথম ৮টি:"] + [row(v) for v in vs[:8]] + ["সেরা ৬টি:"] + [row(v) for v in top]
-    for v in top[:2]:
+    for v in top[:int(E.get("ANALYZE", "4"))]:
         q = {"contents": [{"parts": [{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v[4]}},
-             {"text": "বাংলায় ১২০ শব্দে: ০-৩ সেকেন্ডে কী দেখা যায়, দৃশ্য কত সেকেন্ড পরপর বদলায়, আঁকার ধরন, ব্যাকগ্রাউন্ড, পর্দার লেখা, শব্দ (বাদ্যযন্ত্র/কণ্ঠ/শুধু ইফেক্ট), শেষ কীভাবে, সাবস্ক্রাইবের ডাক আছে কি। লেখা হুবহু উদ্ধৃত করবে না।"}]}]}
+             {"text": "বাংলায় ৩০০ শব্দে: ব্যাকগ্রাউন্ডে কী কী থাকে ও কতটা বিস্তারিত, চরিত্র দেখতে কেমন, চরিত্র ও ক্যামেরা কীভাবে নড়ে (হাঁটা, হাত, মুখভঙ্গি, জুম, ট্রানজিশন), কোন ঘটনায় কোন শব্দ, গল্প কীভাবে কথা ছাড়া বোঝানো হয়, ০-৩ সেকেন্ডে কী দেখা যায়, দৃশ্য কত সেকেন্ড পরপর বদলায়, আঁকার ধরন, ব্যাকগ্রাউন্ড, পর্দার লেখা, শব্দ (বাদ্যযন্ত্র/কণ্ঠ/শুধু ইফেক্ট), শেষ কীভাবে, সাবস্ক্রাইবের ডাক আছে কি। লেখা হুবহু উদ্ধৃত করবে না।"}]}]}
         for t in range(4):
             try:
                 r = get(f"https://generativelanguage.googleapis.com/v1beta/models/{'gemini-2.5-flash' if t < 2 else 'gemini-flash-latest'}:generateContent", json.dumps(q).encode(), {"x-goog-api-key": E["GEMINI_API_KEY"], "Content-Type": "application/json"})
