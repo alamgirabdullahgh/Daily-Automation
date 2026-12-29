@@ -19,7 +19,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORMAT: ${{ inputs.format }}
-        run: python3 youtube/gen.py | tee -a "$GITHUB_OUTPUT"
+        run: |
+          python3 youtube/gen.py > /tmp/o.txt 2> /tmp/err.txt || { echo "::error::$(tail -c 900 /tmp/err.txt | tr "\n" " ")"; exit 1; }
+          grep "^folder=" /tmp/o.txt >> "$GITHUB_OUTPUT"
       - env:
           FOLDER: ${{ steps.gen.outputs.folder }}
         run: |
