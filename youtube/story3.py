@@ -6,12 +6,12 @@ from stick import W, H, FPS, GY, GOLD, INK, F, DAD as BLUE, KID as ORANGE, man, 
 
 GREY = (205, 205, 215)
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = [(2.4, "One night, only one son could help.", "heartbeat"), (2.0, "Two brothers. Same salary.", "step"),
-          (1.8, "Then came payday.", "drops"), (2.2, "Arman bought a new phone.", "step"),
-          (2.3, "Sami saved a little first.", "drops"), (1.8, "Arman laughed at him.", "wind"),
-          (2.4, "Month after month...", "wind"), (2.4, "Then Dad fell sick.", "rain"),
-          (2.2, "Arman's wallet was empty.", "gasp"), (2.4, "Sami opened his jar.", "breath"),
-          (3.0, "Same salary. Different habit. Follow for #4.", "water")]
+SCENES = [(2.4, "One night, only one son could help."), (2.0, "Two brothers. Same salary."),
+          (1.8, "Then came payday."), (2.2, "Arman bought a new phone."),
+          (2.3, "Sami saved a little first."), (1.8, "Arman laughed at him."),
+          (2.4, "Month after month..."), (2.4, "Then Dad fell sick."),
+          (2.2, "Arman's wallet was empty."), (2.4, "Sami opened his jar."),
+          (3.0, "Same salary. Different habit. Follow for #4.")]
 BG = {"home": room(True), "dim": room(False), "day": city((72, 60, 108), (238, 138, 100), sun=1010, seed=9),
       "night": city((6, 8, 24), (32, 36, 70), moon=True)}
 
@@ -78,6 +78,25 @@ def scene(n, p, t):
     z = 1 + .07 * p; cw, ch = W / z, H / z; top = (GY - 200) * (1 - 1 / z)
     return im.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, top, (W - cw) / 2 + cw, top + ch))
 
+def soundtrack(path):
+    # প্রতিটি শব্দ পর্দার ঘটনার সময়ে; সময়গুলো scene()-এর একই সূত্র থেকে
+    T = [sum(d for d, _ in SCENES[:i]) for i in range(len(SCENES) + 1)]
+    at = lambda n, p: T[n] + p * SCENES[n][0]
+    cues = [(at(0, .25), "cough1", .35)]  # অসুস্থ বাবা
+    cues += [(at(1, 0) + .05, "foot1", .5), (at(1, 0) + .11, "foot2", .4), (at(1, .51), "foot2", .5), (at(1, .53), "foot1", .4)]  # দুই ভাইয়ের পা পড়া
+    cues += [(at(2, .02), "paper1", .6), (at(2, .3), "paper2", .55)]  # হাতে বেতন
+    cues += [(at(3, .05), "paper2", .5), (at(3, .35), "paper1", .45), (at(3, .65), "paper2", .35)]  # টাকা উড়ে যাচ্ছে
+    cues += [(at(4, k / 3) - (.05 if k == 3 else 0), "coin", .65) for k in (1, 2, 3)]  # কয়েন জারে পড়ে
+    cues += [(at(5, .03), "laugh", .6), (at(5, .52), "laugh", .45)]  # HA HA
+    cues += [(at(6, k / 3), "bag", .45) for k in (0, 1, 2)]  # একটা করে ব্যাগ
+    cues += [(at(6, (k / 18 - .3) / .7), "coin", .25) for k in range(6, 18)]  # জার ভরছে
+    cues += [(at(7, .04), "cough2", .7), (at(7, 1 / 1.8), "cane", .9)]  # কাশি, লাঠি মাটিতে
+    cues += [(at(8, .05), "wallet", .7)]  # খালি মানিব্যাগ
+    cues += [(at(9, .03), "coins", .8), (at(9, .25), "paper1", .45), (at(9, .45), "paper2", .4)]  # জার খোলা
+    beds = [(0, T[7], "room", .006), (T[7], T[8], "rain", .07), (T[8], T[10], "rain", .022), (T[10], T[-1], "room", .006)]
+    nature.mix(path, T[-1], beds, cues)
+    return cues
+
 def frame(n, p, t):
     im = scene(n, p, t); caption(im, SCENES[n][1], max(p, .2) if n == 0 else p); return im
 
@@ -91,12 +110,12 @@ def thumb(path):
 if __name__ == "__main__":
     folder = os.path.join(HERE, "videos", "003-brothers")
     os.makedirs("out", exist_ok=True)
-    nature.render("out/a.wav", [(dur, s) for dur, _, s in SCENES])
+    soundtrack("out/a.wav")
     if not os.path.exists(os.path.join(folder, "thumb.jpg")): thumb(os.path.join(folder, "thumb.jpg"))
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-i", "out/a.wav", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", "-movflags", "+faststart", "out/video.mp4"], stdin=subprocess.PIPE)
+        "-i", "out/a.wav", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-af", "volume=10dB,alimiter=limit=0.85:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "out/video.mp4"], stdin=subprocess.PIPE)
     t = 0
-    for n, (dur, _, _) in enumerate(SCENES):
+    for n, (dur, _) in enumerate(SCENES):
         for k in range(round(dur * FPS)):
             ff.stdin.write(frame(n, k / (dur * FPS), t).tobytes()); t += 1 / FPS
     ff.stdin.close(); assert ff.wait() == 0

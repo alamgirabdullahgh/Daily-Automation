@@ -6,3 +6,18 @@
 - step.ogg: sounds/jinglescript-sfx/footstep-concrete.wav (CC0, github.com/Robj1925/free-sfx-library)
 - breath.ogg: sounds/lavender-cc0-sounds/80-CC0-creature-SFX/breath.ogg (CC0, github.com/Robj1925/free-sfx-library); মানুষের গলার শব্দ
 - gasp.ogg: sounds/lavender-cc0-sounds/warfork-cc0/sounds/players/male/gasp.ogg (CC0, github.com/Robj1925/free-sfx-library); মানুষের গলার শব্দ
+
+## ঘটনার শব্দ (story3.py)
+- coin.ogg: sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/item_coins_01.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- coins.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- paper1.ogg: sounds/lavender-cc0-sounds/100-CC0-SFX/paper_01.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- paper2.ogg: sounds/lavender-cc0-sounds/100-CC0-SFX/paper_02.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- cane.ogg: sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_01.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- foot1.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep00.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- foot2.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep01.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- bag.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth1.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- wallet.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- cough1.ogg: sounds/lavender-cc0-sounds/80-CC0-creature-SFX/cough_01.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- cough2.ogg: sounds/lavender-cc0-sounds/80-CC0-creature-SFX/cough_02.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- laugh.ogg: sounds/sound-cc0/wahaha.wav (CC0, github.com/Robj1925/free-sfx-library)
+- room.ogg: sounds/barty-motion-graphics/ambience/fs-329569-roomtone-bedroom-yew.ogg (CC0, github.com/Robj1925/free-sfx-library)

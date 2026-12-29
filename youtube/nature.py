@@ -26,5 +26,19 @@ def render(path, scenes):
     with wave.open(path, "wb") as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((a * 32767).astype(np.int16).tobytes())
 
+def mix(path, total, beds, cues):
+    # beds: [(শুরু, শেষ, নাম, গড় জোর)]; cues: [(মুহূর্ত, নাম, সর্বোচ্চ জোর)]। সময় সেকেন্ডে।
+    a = np.zeros(int(total * SR))
+    for start, end, name, level in beds:
+        i, j = int(start * SR), min(int(end * SR), len(a))
+        s = load(name); s = np.resize(s * level / max(np.sqrt((s * s).mean()), 1e-9), j - i)
+        a[i:j] += s * np.clip(np.minimum(np.arange(j - i), j - i - np.arange(j - i)) / (.2 * SR), 0, 1)
+    for at, name, peak in cues:
+        i = int(at * SR); s = load(name)[:len(a) - i] * peak
+        a[i:i + len(s)] += s
+    a *= min(1, .9 / max(np.abs(a).max(), 1e-9))
+    with wave.open(path, "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((a * 32767).astype(np.int16).tobytes())
+
 if __name__ == "__main__":
     render(sys.argv[1], [(4, "wind"), (4, "heartbeat"), (4, "rain"), (3, "step"), (4, "water")])
