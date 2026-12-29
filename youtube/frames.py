@@ -22,5 +22,3 @@ for v in vs[:10]:
     done += 1
     if done == 3: break
 print("DONE", done)
-open("cert.pem", "wb").write(base64.b64decode(E["CERT"]))
-subprocess.run("tar czf f.tgz *_*.jpg 2>/dev/null; ls *_*.jpg > names.txt; python3 youtube/frames_push.py", shell=True, check=True)
