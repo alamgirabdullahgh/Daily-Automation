@@ -1,0 +1,28 @@
+name: youtube-link
+# Allow-লিংক বানায়। Client ID গোপন নয় (লিংকেই থাকে); Client Secret ছোঁয়া হয় না।
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.parse
+          s = "https://www.googleapis.com/auth/"
+          q = urllib.parse.urlencode({
+              "client_id": os.environ["CID"].strip(),
+              "redirect_uri": "https://developers.google.com/oauthplayground",
+              "response_type": "code",
+              "scope": " ".join(s + x for x in ["youtube.upload", "youtube.force-ssl", "yt-analytics.readonly"]),
+              "access_type": "offline",
+              "prompt": "consent select_account"})
+          open("link.txt", "w").write("https://accounts.google.com/o/oauth2/v2/auth?" + q + "\n")
+          PY
+          git init -q -b youtube-link
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add link.txt; git commit -q -m "youtube auth link"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" youtube-link

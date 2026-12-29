@@ -1,0 +1,19 @@
+name: youtube-exchange
+on:
+  workflow_dispatch:
+    inputs:
+      code: {required: true}
+      pubkey: {required: true}
+permissions:
+  contents: read
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pynacl && python3 youtube/exchange.py
+        env:
+          CODE: ${{ inputs.code }}
+          PUBKEY: ${{ inputs.pubkey }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
