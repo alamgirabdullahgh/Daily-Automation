@@ -11,4 +11,4 @@
 4. (12-15s) কিনারায় উঠে বসে, সূর্যোদয়। লেখা: "And climbed."
 5. (15-18s) লেখা: "Lesson #3. Follow for #4."
 ## শব্দ
-1 tense; 2 sad; 3 hope; 4 joy; 5 calm
+1 heartbeat; 2 wind; 3 drops; 4 step; 5 water

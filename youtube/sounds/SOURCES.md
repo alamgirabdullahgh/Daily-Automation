@@ -1,0 +1,6 @@
+- rain.ogg: sounds/lavender-cc0-sounds/30-cc0-sfx-loops/rain.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- water.ogg: sounds/lavender-cc0-sounds/30-cc0-sfx-loops/water_flowing.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- wind.ogg: sounds/redeclipse-ambience/eerie_wind.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- drops.ogg: sounds/redeclipse-ambience/water_drops.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- heartbeat.ogg: sounds/plinkfx/alert/heartbeat-1.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- step.ogg: sounds/jinglescript-sfx/footstep-concrete.wav (CC0, github.com/Robj1925/free-sfx-library)
