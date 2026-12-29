@@ -27,3 +27,7 @@
 - বাস্তবের মতো দেখতে AI দৃশ্য/কণ্ঠ থাকলে প্রকাশের সময় `status.containsSyntheticMedia=true`।
 - ধর্ম, স্বাস্থ্য, রাজনীতি, খবর: উৎস যাচাই ছাড়া প্রকাশ নয়।
 - রিপো পাবলিক: চাবি শুধু Actions Secrets-এ (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`)।
+
+## স্কিল (`.claude/skills/yt-*`)
+উৎস: github.com/Jakeschincariol/youtube-agent-skill (MIT, কমিট a2feb21)। ধাপ ১: yt-viral, yt-plan; ২: yt-script; ৫-৬: yt-package, yt-seo, yt-chapters; ৮-৯: yt-retention, yt-audit, yt-comment; বাড়তি: yt-shorts, yt-edit।
+স্কিলের .py স্কোরার ইংরেজি ধরে বানানো; বাংলা লেখায় এদের নম্বর ধরে সিদ্ধান্ত নয়। এই রিপোর বাঁধা নিয়ম স্কিলের উপরে।
