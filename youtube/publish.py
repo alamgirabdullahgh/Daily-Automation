@@ -7,7 +7,7 @@ miss = [f for f in ("script.md", "meta.json", "thumb.jpg") if not os.path.exists
 if not os.path.exists("out/video.mp4"): miss.append("out/video.mp4")
 if miss: sys.exit("থামানো হলো, বাকি ধাপ: " + ", ".join(miss))
 script = open(p("script.md"), encoding="utf-8").read()
-for h in ("## কেন এই টপিক", "## আগের ভিডিও থেকে শেখা", "## দৃশ্য"):
+for h in ("## কেন এই টপিক", "## আগের ভিডিও থেকে শেখা", "## দৃশ্য", "## শব্দ"):
     if h not in script: sys.exit("থামানো হলো, script.md-তে নেই: " + h)
 meta = json.load(open(p("meta.json"), encoding="utf-8"))
 if "--check" in sys.argv: sys.exit(0)

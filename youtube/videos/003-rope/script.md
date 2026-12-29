@@ -10,3 +10,5 @@
 3. (7-12s) এক হাত এক হাত করে ওঠে। লেখা: "So he stopped waiting."
 4. (12-15s) কিনারায় উঠে বসে, সূর্যোদয়। লেখা: "And climbed."
 5. (15-18s) লেখা: "Lesson #3. Follow for #4."
+## শব্দ
+1 tense; 2 sad; 3 hope; 4 joy; 5 calm
