@@ -39,6 +39,9 @@ def problems(s):
     if s.get("unit") not in ("DAY", "WEEK", "MONTH"): bad.append("unit")
     if not (isinstance(s.get("amount"), int) and isinstance(s.get("bill"), int) and 5 <= s["amount"] <= 500 and 3 * s["amount"] <= s["bill"] <= 6 * s["amount"]): bad.append("amount/bill")
     if not all(isinstance(x, str) and x.isascii() for x in [json.dumps(s, ensure_ascii=False)]): bad.append("ascii")
+    said = " ".join([*s["hook"], s["title"], *s["lesson"], s["description"], s["thumb"], s["question"]])
+    allowed = {"1", "2", "6"} | ({str(s["amount"]), str(s["bill"])} if s["format"] == "money" else set())
+    if any(n not in allowed for n in re.findall(r"\d+", said)): bad.append("numbers the video does not show (it shows exactly 6 steps)")
     return bad
 
 old = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(VID + "/*/spec.json"))]
@@ -54,7 +57,7 @@ Recent results: {stats}
 Already used (do not repeat titles, names, hooks or lessons): {json.dumps([[o['title'], o['name_a'], o['name_b'], o['lesson']] for o in old[-40:]])}
 
 FORMAT "{fmt}": {FORMATS[fmt]}
-Everything on screen must be logical for that action. No religion, politics, health claims, violence, romance, real people or invented statistics. Simple English, ASCII only.
+The video shows exactly 6 steps and two characters; never claim any other count of days, shots, pages or weeks. Everything on screen must be logical for that action. No religion, politics, health claims, violence, romance, real people or invented statistics. Simple English, ASCII only.
 Return JSON with exactly: hooks (5 options, each an array of 3 lines, max 20 chars per line), titles (8 options, under 60 chars), thumb (max 3 words, 16 chars, different from the titles),
 name_a, name_b (max 8 chars, capitals), unit (DAY|WEEK|MONTH), label_a, label_b (max 16 chars), test (max 18), fail, win (max 12), score_a, score_b (max 2 chars),
 amount (integer 5-500), bill (integer between 3*amount and 6*amount), lesson (2 lines, max 20 chars), question (max 30 chars),
@@ -68,6 +71,7 @@ for attempt in range(3):
         s["hook"], s["title"] = hooks[0][1], titles[0][1]
     except (KeyError, IndexError, TypeError) as e:
         print("আবার চেষ্টা:", e, file=sys.stderr); continue
+    s["format"] = fmt
     bad = problems(s)
     if bad: print("আবার চেষ্টা, ভুল:", bad, file=sys.stderr); prompt += f"\nYour last answer broke the limits for: {bad}."; continue
     check = ask(f"You are a strict editor. Format: {FORMATS[fmt]}\nStory: {json.dumps(s)}\nReject if anything is illogical for the pictures, ungrammatical, unsafe, or a claim the video does not show. JSON: {{\"ok\": bool, \"why\": str}}")
