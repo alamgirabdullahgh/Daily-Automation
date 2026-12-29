@@ -1,5 +1,5 @@
 name: youtube-queue
-# প্রতিদিন সারি থেকে একটি ভিডিও বানিয়ে প্রকাশ করে; সারি খালি হলে কিছু করে না।
+# প্রতিদিন সারি থেকে একটি ভিডিও বানিয়ে প্রকাশ করে; সারি খালি হলে, youtube/AUTO_ON থাকলে, নতুন গল্প বানায়।
 on:
   workflow_dispatch:
   schedule:
@@ -14,25 +14,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: next
-        run: |
-          python3 youtube/queue.py | tee -a "$GITHUB_OUTPUT"
-          grep -q '^folder=.' "$GITHUB_OUTPUT" || echo "::warning::সারি খালি: নতুন ভিডিও তৈরি করতে হবে"
-      - if: steps.next.outputs.folder != ''
         env:
-          STORY: ${{ steps.next.outputs.story }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core libcairo2-dev pkg-config >/dev/null
           pip install -q pillow numpy pycairo
-          python3 "youtube/$STORY"
+          N=$(python3 youtube/queue.py)
+          if ! echo "$N" | grep -q '^folder=.' && [ -f youtube/AUTO_ON ]; then
+            python3 youtube/gen.py
+            N=$(python3 youtube/queue.py)
+          fi
+          echo "$N" | tee -a "$GITHUB_OUTPUT"
+          echo "$N" | grep -q '^folder=.' || echo "::warning::সারি খালি, স্বয়ংক্রিয় তৈরি বন্ধ (youtube/AUTO_ON নেই)"
       - if: steps.next.outputs.folder != ''
         env:
+          STORY: ${{ steps.next.outputs.story }}
           FOLDER: ${{ steps.next.outputs.folder }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
+          python3 "youtube/$STORY"
           python3 youtube/publish.py "youtube/videos/$FOLDER"
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add "youtube/videos/$FOLDER/published.txt"
+          git add "youtube/videos/$FOLDER"
           git commit -m "YouTube প্রকাশিত [skip ci]" && git pull --rebase && git push

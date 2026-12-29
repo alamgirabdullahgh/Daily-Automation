@@ -1,0 +1,33 @@
+name: youtube-gen
+# নমুনা: নতুন গল্প বানিয়ে youtube-preview-gen ব্রাঞ্চে রাখে। কিছু প্রকাশ করে না।
+on:
+  workflow_dispatch:
+    inputs:
+      format: {default: ""}
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core libcairo2-dev pkg-config >/dev/null
+          pip install -q pillow numpy pycairo
+      - id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORMAT: ${{ inputs.format }}
+        run: python3 youtube/gen.py | tee -a "$GITHUB_OUTPUT"
+      - env:
+          FOLDER: ${{ steps.gen.outputs.folder }}
+        run: |
+          python3 youtube/anim.py
+          D=youtube/videos/$FOLDER
+          mkdir /tmp/r && cp out/video.mp4 out/sheet.jpg $D/spec.json $D/script.md $D/meta.json $D/thumb.jpg /tmp/r/
+          echo "$FOLDER" > /tmp/r/folder.txt
+          git checkout -q --orphan tmp && git rm -rfq --cached . && git clean -fdxq
+          cp /tmp/r/* . && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "preview [skip ci]"
+          git push -qf origin HEAD:youtube-preview-gen
