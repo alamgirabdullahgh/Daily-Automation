@@ -1,0 +1,22 @@
+name: youtube-research
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 youtube/research.py
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      - run: |
+          cp research.json /tmp/
+          git checkout --orphan youtube-research
+          git rm -rfq .
+          cp /tmp/research.json .
+          git add research.json
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "youtube research [skip ci]"
+          git push -qf origin youtube-research
