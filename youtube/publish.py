@@ -1,5 +1,16 @@
-# stick.py-র ভিডিও YouTube-এ public আপলোড, তারপর আসল অবস্থা দেখা।
-import json, os, time, urllib.parse, urllib.request
+# পাইপলাইনের দরজা: script.md, meta.json, thumb.jpg না থাকলে বা আগে প্রকাশিত হলে আপলোড হবে না।
+# চালানো: python3 youtube/publish.py youtube/videos/NNN-নাম [--check]
+import json, os, sys, urllib.parse, urllib.request
+d = sys.argv[1]; p = lambda f: os.path.join(d, f)
+if os.path.exists(p("published.txt")): sys.exit("থামানো হলো: এই ভিডিও আগে প্রকাশিত, নতুন গল্প লাগবে")
+miss = [f for f in ("script.md", "meta.json", "thumb.jpg") if not os.path.exists(p(f))]
+if not os.path.exists("out/video.mp4"): miss.append("out/video.mp4")
+if miss: sys.exit("থামানো হলো, বাকি ধাপ: " + ", ".join(miss))
+script = open(p("script.md"), encoding="utf-8").read()
+for h in ("## কেন এই টপিক", "## আগের ভিডিও থেকে শেখা", "## দৃশ্য"):
+    if h not in script: sys.exit("থামানো হলো, script.md-তে নেই: " + h)
+meta = json.load(open(p("meta.json"), encoding="utf-8"))
+if "--check" in sys.argv: sys.exit(0)
 E = os.environ
 def http(url, data=None, h={}, method=None):
     with urllib.request.urlopen(urllib.request.Request(url, data, h, method=method), timeout=300) as r:
@@ -7,10 +18,12 @@ def http(url, data=None, h={}, method=None):
 tok = http("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": E["YOUTUBE_CLIENT_ID"], "client_secret": E["YOUTUBE_CLIENT_SECRET"], "refresh_token": E["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())[0]["access_token"]
 h = {"Authorization": "Bearer " + tok}
 data = open("out/video.mp4", "rb").read()
-meta = json.load(open("out/meta.json"))
 _, rh = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(),
              {**h, "Content-Type": "application/json", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))})
 vid = http(rh["Location"], data, {**h, "Content-Type": "video/mp4"}, "PUT")[0]["id"]
-time.sleep(120)
-st = http("https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails&id=" + vid, h=h)[0]["items"][0]
-print(f"::notice::VIDEO {vid} {json.dumps(st['status'])}")
+open(p("published.txt"), "w").write(vid + "\n")
+print("::notice::VIDEO " + vid)
+try:
+    http("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + vid, open(p("thumb.jpg"), "rb").read(), {**h, "Content-Type": "image/jpeg"})
+except Exception as e:
+    print(f"::warning::থাম্বনেইল বসেনি: {e}")

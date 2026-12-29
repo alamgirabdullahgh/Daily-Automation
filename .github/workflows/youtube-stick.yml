@@ -2,24 +2,31 @@ name: youtube-stick
 on:
   workflow_dispatch:
     inputs:
-      story: {required: true, default: story2.py}
+      story: {required: true}
+      folder: {required: true}
 concurrency: youtube-stick
 permissions:
-  contents: read
+  contents: write
 jobs:
   video:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      STORY: ${{ inputs.story }}
+      FOLDER: ${{ inputs.folder }}
     steps:
       - uses: actions/checkout@v4
-      - env:
-          STORY: ${{ inputs.story }}
-        run: |
+      - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           pip install -q pillow numpy
           python3 "youtube/$STORY"
-      - run: python3 youtube/publish.py
+      - run: python3 youtube/publish.py "youtube/videos/$FOLDER"
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add "youtube/videos/$FOLDER/published.txt"
+          git commit -m "YouTube প্রকাশিত [skip ci]" && git pull --rebase && git push

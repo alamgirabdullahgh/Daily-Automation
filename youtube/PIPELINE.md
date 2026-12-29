@@ -31,3 +31,9 @@
 ## স্কিল (`.claude/skills/yt-*`)
 উৎস: github.com/Jakeschincariol/youtube-agent-skill (MIT, কমিট a2feb21)। ধাপ ১: yt-viral, yt-plan; ২: yt-script; ৫-৬: yt-package, yt-seo, yt-chapters; ৮-৯: yt-retention, yt-audit, yt-comment; বাড়তি: yt-shorts, yt-edit।
 স্কিলের .py স্কোরার ইংরেজি ধরে বানানো; বাংলা লেখায় এদের নম্বর ধরে সিদ্ধান্ত নয়। এই রিপোর বাঁধা নিয়ম স্কিলের উপরে।
+
+## কোডে বাধ্যতামূলক (২০২৬-১২-২৯ থেকে)
+- মালিকের নির্দেশে প্রকাশ সরাসরি public (ধাপ ৭-এর "আগে private" বাতিল)।
+- `publish.py` থামিয়ে দেবে: videos/NNN-নাম/ ফোল্ডারে script.md (শিরোনাম: কেন এই টপিক, আগের ভিডিও থেকে শেখা, দৃশ্য), meta.json, thumb.jpg না থাকলে, বা published.txt থাকলে।
+- `youtube-stats` দিনে দুবার ফল youtube/stats.md-তে লেখে (ধাপ ৮)। পরের স্ক্রিপ্টের আগে সেটা পড়তে হবে (ধাপ ৯)।
+- কথা ছাড়া ভিডিওতে ধাপ ৩ (ভয়েস) প্রযোজ্য নয়; বাদ্যযন্ত্র নয়।
