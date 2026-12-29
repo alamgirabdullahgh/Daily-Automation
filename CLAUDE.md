@@ -3,3 +3,4 @@
 - ব্লগারের টোকেন: BLOGGER_TOKEN_JSON। Firebase কনফিগ: FIREBASE_WEB_CONFIG।
 - অসমাপ্ত কাজের খাতা: wip-tts-app ব্রাঞ্চের tts-kaggle/WORKLOG.md।
 - YouTube-এর কাজ: আগে youtube/PIPELINE.md ও youtube/WORKLOG.md পড়ো।
+- YouTube-এর যেকোনো ভিডিওতে হাত দেওয়ার আগে `.claude/skills/yt-*/SKILL.md` খুলে পড়ো ও তাদের স্কোরার চালাও; ফল script.md-র "## স্কিল যাচাই"-এ লেখো (না থাকলে publish.py থামায়)।

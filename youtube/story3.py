@@ -6,7 +6,21 @@ import nature
 from toon import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOTAL = 34.0
+TOTAL = 35.0  # দৃশ্যের ঘড়ি
+# ধীর অংশ ছোট করা (yt-retention): (দৃশ্য-সময়ের শুরু, শেষ, পর্দায় কত সেকেন্ড)
+WARP = [(0, 9.4, 9.4), (9.4, 13.6, 3.0), (13.6, 16.5, 2.9), (16.5, 18.6, 1.3), (18.6, 23.6, 4.6), (23.6, 27.0, 2.8), (27.0, TOTAL, TOTAL - 27.0)]
+LENGTH = sum(d for _, _, d in WARP)
+def scene_time(o):
+    for a, b, d in WARP:
+        if o < d: return a + o / d * (b - a)
+        o -= d
+    return TOTAL
+def out_time(t):
+    o = 0
+    for a, b, d in WARP:
+        if t <= b: return o + (t - a) / (b - a) * d
+        o += d
+    return LENGTH
 RED, BLUE, GREEN = (228, 82, 60), (66, 138, 216), (112, 176, 110)
 AX, SX, DX, JX = 265, 790, 540, 968  # আরমান, সামি, বাবা, জার
 AY, DY = GY + 40, GY - 80
@@ -24,7 +38,7 @@ def moneybag(c, x, y, s=1.0):
     c.save(); c.translate(x, y); c.scale(s, s)
     poly(c, [(-14, -34), (14, -34), (38, 6), (34, 34), (-34, 34), (-38, 6)], (196, 152, 92), 6)
     poly(c, [(-20, -52), (20, -52), (12, -34), (-12, -34)], (170, 128, 76), 5)
-    c.restore(); text(c, "$", x, y + 4 * s, int(36 * s), fill=(70, 44, 20), edge=(255, 230, 170), width=1)
+    c.restore(); text(c, "$", x, y + 4 * s, max(1, int(36 * s)), fill=(70, 44, 20), edge=(255, 230, 170), width=1)
 
 def item(c, kind, x, y):
     if kind in ("phone", "phones"):
@@ -117,14 +131,39 @@ def dad(t):
         if t > 29.3: p = blend(p, pose(h0=(-60, -200), h1=(98, -262), head=(18, -360)), ease(seg(t, 29.3, 30.0)))
     return p, cane, fall
 
+def house(c, dark):
+    # বাবার ঘর, সামনের দেয়াল খোলা: তিনি সবসময় ছাদের নিচে
+    x0, x1, top, floor = 325, 755, 880, DY + 40
+    rrect(c, x0, top, x1 - x0, floor - top, 6, mix((236, 206, 164), (150, 112, 100), dark), 8)
+    poly(c, [(x0 - 55, top + 8), (DX, 748), (x1 + 55, top + 8)], mix((178, 82, 66), (104, 54, 62), dark), 8)
+    rrect(c, x1 - 140, top + 70, 100, 100, 8, mix((150, 204, 236), (32, 38, 74), dark), 8)
+    stroke(c, [(x1 - 90, top + 76), (x1 - 90, top + 164)], (112, 78, 60), 7, 0); stroke(c, [(x1 - 134, top + 120), (x1 - 46, top + 120)], (112, 78, 60), 7, 0)
+    for r_, a in ((150, .10), (90, .16)): circle(c, x0 + 95, top + 100, r_, (255, 204, 120), a=a * dark)
+    stroke(c, [(x0 + 95, top + 8), (x0 + 95, top + 70)], OUT, 4, 0)
+    poly(c, [(x0 + 70, top + 70), (x0 + 120, top + 70), (x0 + 140, top + 108), (x0 + 50, top + 108)], (244, 180, 90), 6)
+    rrect(c, x0 - 14, floor - 16, x1 - x0 + 28, 28, 6, (132, 88, 66), 6)
+
+def doctor(c, t):
+    a = ease(seg(t, 27.0, 27.4)) - ease(seg(t, 29.5, 30.0))
+    if a <= 0: return
+    k = seg(t, 27.0, 27.8); x = lerp(330, 420, k)
+    p = walk(k * 180) if k < 1 else pose(neck=(18, -290), head=(30, -350), h1=(112, -190))
+    c.push_group()
+    P = man(c, x, DY, p, 1, (70, 178, 170), .84, t, 3.0)
+    nx, ny = lerp(P["neck"][0], P["hip"][0], .45), lerp(P["neck"][1], P["hip"][1], .45)
+    rrect(c, nx - 6, ny - 18, 12, 36, 2, (230, 66, 66)); rrect(c, nx - 18, ny - 6, 36, 12, 2, (230, 66, 66))
+    hx, hy = P["h1"]; rrect(c, hx - 30, hy, 60, 46, 10, (58, 48, 62), 6); rrect(c, hx - 5, hy + 10, 10, 26, 2, (240, 240, 244)); rrect(c, hx - 13, hy + 18, 26, 10, 2, (240, 240, 244))
+    c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
+    if 27.5 <= t < 29.5: text(c, "DOCTOR", x - 20, DY - 400, 44, seg(t, 27.5, 27.8))
+
 def scene(c, t):
     dark = ease(seg(t, 13.6, 15.0)) - ease(seg(t, 27.4, 29.4))
-    wet = ease(seg(t, 13.8, 14.6)) - ease(seg(t, 26.8, 28.6))
     pal = sky_at([(0, "morning"), (8.5, "morning"), (12.6, "gold"), (13.6, "gold"), (15.0, "storm"), (27.4, "storm"), (29.6, "dawn")], t)
     z = 1 + .035 * (ease(seg(t, 14.6, 18.0)) - ease(seg(t, 29.6, 31.6)))
     shake = 9 * math.sin(t * 90) * (1 - seg(t, 15.55, 15.95)) if t >= 15.55 else 0
     c.save(); c.translate(W / 2, 1150 + shake); c.scale(z, z); c.translate(-W / 2, -1150)
     background(c, t, pal, dark)
+    house(c, dark)
 
     # বাবার পাটি, তারপর বাবা
     rrect(c, DX - 215, DY - 8, 390, 30, 12, (150, 84, 92), 5); rrect(c, DX - 250, DY - 48, 84, 44, 20, (238, 232, 214), 5)
@@ -134,6 +173,8 @@ def scene(c, t):
     elif t < 28: stroke(c, [(DX + 110, DY + 6), (DX + 260, DY + 22)], (150, 100, 66), 14)
     man(c, DX, DY, p, 1, (150, 140, 160), .84, t, 2.0, shawl=True)
     if fall > 0 and t < 28: rrect(c, DX - 130, DY - 62, 260, 62, 30, (92, 130, 100), 5, a=ease(seg(t, 15.6, 16.2)))
+
+    doctor(c, t)
 
     # আরমানের কেনা জিনিস
     for at, kind in BUY:
@@ -189,13 +230,13 @@ def scene(c, t):
                 circle(c, -r * .8, 0, r, (240, 92, 112), a=1 - q); circle(c, r * .8, 0, r, (240, 92, 112), a=1 - q)
                 poly(c, [(-r * 1.65, r * .35), (r * 1.65, r * .35), (0, r * 2)], (240, 92, 112), a=1 - q); c.restore()
 
-    motes(c, t, dark); rain(c, t, wet)
+    motes(c, t, dark)
 
     # নাম ও ঘটনার ছোট লেখা
     for name, x, col, until in (("ARMAN", ax, RED, TOTAL), ("SAMI", sx, BLUE, TOTAL)):
         if True:
             rrect(c, x - 82, AY + 30, 164, 70, 18, col, 6); text(c, name, x, AY + 63, 40, width=4)
-    if .9 <= t < 2.9: text(c, "DAD", DX, DY - 460, 56, seg(t, .9, 1.2))
+    if .9 <= t < 2.9: text(c, "DAD", DX, DY - 408, 56, seg(t, .9, 1.2))
     if 7.9 <= t < 9.4: text(c, "HA HA!", AX + 30, 870, 76, seg(t, 7.9, 8.2), fill=(255, 220, 90))
     if 18.9 <= t < 21.0: text(c, "EMPTY!", AX - 60, 880, 84, seg(t, 18.9, 19.2), fill=(255, 130, 110))
     if 21.6 <= t < 23.4: text(c, "NOT ENOUGH", AX, 850, 64, seg(t, 21.6, 21.9), fill=(255, 130, 110))
@@ -203,13 +244,16 @@ def scene(c, t):
     c.restore()
 
     # ওপরের শিরোনাম (ক্যামেরার বাইরে)
-    if t < 3.0: text(c, "2 BROTHERS. SAME PAY.", W / 2, 320, 84, seg(t, 0, .25) + .4)
+    if t < 3.0:  # হুক (yt-script-এর স্কোরারে বাছা)
+        for i, (line, col) in enumerate((("SAME PAY.", (255, 255, 255)), ("1 YEAR LATER, ONLY 1", (255, 224, 120)), ("CAN SAVE DAD. WHY?", (255, 224, 120)))):
+            text(c, line, W / 2, 270 + i * 112, 82, seg(t, i * .2, i * .2 + .25) + (.4 if i == 0 else 0), fill=col)
     m = sum(t >= a for a in PAYDAY)
     if 3.0 <= t < 13.8 and m: text(c, f"MONTH {m}", W / 2, 320, 92, seg(t, PAYDAY[m - 1], PAYDAY[m - 1] + .2) + .5, fill=(255, 224, 120))
     if 15.6 <= t < 18.4: text(c, "DAD IS SICK", W / 2, 340, 96, seg(t, 15.6, 15.9), fill=(255, 150, 130))
     if t >= 32.3:
         text(c, "SAME SALARY", W / 2, 300, 100, seg(t, 32.3, 32.6))
         text(c, "DIFFERENT HABIT", W / 2, 440, 100, seg(t, 32.7, 33.0), fill=(255, 224, 120))
+    if t >= 33.3: text(c, "WHICH ONE ARE YOU?", W / 2, 600, 76, seg(t, 33.3, 33.6), fill=(160, 236, 150))  # একটাই ডাক; শুরুতে ফিরে যায়
 
 def frame(t):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); scene(c, t); s.flush()
@@ -226,9 +270,10 @@ def soundtrack(path):
              (16.4, "gasp", .55), (18.7, "wallet", .8), (19.6, "wallet", .6), (21.1, "paper1", .3), (22.65, "foot1", .5), (22.95, "foot2", .5), (23.25, "foot1", .5),
              (23.9, "coins", .8), (25.3, "coins", .7), (26.6, "coins", .6), (27.7, "foot2", .45), (28.0, "foot1", .45), (28.35, "foot2", .45), (28.6, "foot1", .45),
              (28.1, "breath", .7), (30.45, "bag", .4), (32.08, "coin", .8)]
+    cues += [(27.1, "foot1", .45), (27.4, "foot2", .45), (27.7, "foot1", .4)]  # ডাক্তার আসেন
     cues += [(f + .68, "coin", .2) for f in FLY[::3]]
-    beds = [(0, 13.8, "room", .006), (13.6, 27.8, "rain", .05), (27.6, TOTAL, "room", .006)]
-    nature.mix(path, TOTAL, beds, cues)
+    beds = [(0, 13.6, "room", .006), (13.6, 27.8, "room", .012), (27.6, TOTAL, "room", .006)]
+    nature.mix(path, LENGTH, [(out_time(a), out_time(b), n, v) for a, b, n, v in beds], [(out_time(at), n, v) for at, n, v in cues])
 
 if __name__ == "__main__":
     folder = os.path.join(HERE, "videos", "003-brothers"); os.makedirs("out", exist_ok=True)
@@ -236,12 +281,14 @@ if __name__ == "__main__":
         soundtrack("out/a.wav")
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
             "-i", "out/a.wav", "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-af", "volume=10dB,alimiter=limit=0.85:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "out/video.mp4"], stdin=subprocess.PIPE)
-        for k in range(round(TOTAL * FPS)): ff.stdin.write(bytes(frame(k / FPS).get_data()))
+        for k in range(round(LENGTH * FPS)): ff.stdin.write(bytes(frame(scene_time(k / FPS)).get_data()))
         ff.stdin.close(); assert ff.wait() == 0
         if not os.path.exists(os.path.join(folder, "thumb.jpg")):
-            image(19.6).crop((0, 440, 1080, 1560)).resize((694, 720)).save("out/t.jpg")
-            th = Image.new("RGB", (1280, 720), (24, 24, 44)); th.paste(Image.open("out/t.jpg"), (293, 0)); th.save(os.path.join(folder, "thumb.jpg"), quality=90)
-    times = [1.5, 4.0, 8.3, 11.5, 14.6, 17.5, 19.8, 22.0, 25.5, 29.6, 31.8, 33.5]
-    sheet = Image.new("RGB", (6 * 360, 2 * 640))
-    for i, t in enumerate(times): sheet.paste(image(t).resize((360, 640)), (i % 6 * 360, i // 6 * 640))
+            th = image(17.8).crop((0, 800, 1080, 1408)).resize((1280, 720))
+            s = text_surface("SAME SALARY?", 120, fill=(255, 224, 120))
+            d = Image.frombuffer("RGBa", s[2], bytes(s[1]), "raw", "BGRa", 0, 1).convert("RGBA")
+            th.paste(d, ((1280 - d.width) // 2, 30), d); th.save(os.path.join(folder, "thumb.jpg"), quality=90)
+    times = [1.5, 33.9, 4.0, 8.3, 11.5, 14.6, 17.5, 19.8, 22.0, 25.5, 29.6, 31.8, 33.5]
+    sheet = Image.new("RGB", (7 * 360, 2 * 640))
+    for i, t in enumerate(times): sheet.paste(image(t).resize((360, 640)), (i % 7 * 360, i // 7 * 640))
     sheet.save("out/sheet.jpg", quality=88)
