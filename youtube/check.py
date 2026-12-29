@@ -1,5 +1,12 @@
 # চাবি কী কী করতে পারে ও বাংলাদেশের ট্রেন্ডিং তালিকা। কোনো টোকেন ছাপে না।
-import json, os, urllib.parse, urllib.request, urllib.error
+import atexit, builtins, json, os, urllib.parse, urllib.request, urllib.error
+
+OUT = []
+def print(*a):
+    OUT.append(" ".join(str(x) for x in a))
+    builtins.print(*a)
+# লগ না নামিয়েও ফল পড়ার জন্য annotation
+atexit.register(lambda: builtins.print("::notice::" + "%0A".join(OUT).replace("\r", "")))
 
 def call(url, data=None, headers={}):
     try:
@@ -17,7 +24,8 @@ t = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode({
     "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"],
     "grant_type": "refresh_token"}).encode())
 if "access_token" not in t:
-    raise SystemExit("টোকেন কাজ করছে না: " + str(t.get("_error")))
+    print("TOKEN ERROR:", t.get("_error"))
+    raise SystemExit(1)
 print("SCOPES:", t.get("scope"))
 h = {"Authorization": "Bearer " + t["access_token"]}
 api = "https://www.googleapis.com/youtube/v3/"
