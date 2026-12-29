@@ -10,6 +10,7 @@ script = open(p("script.md"), encoding="utf-8").read()
 for h in ("## কেন এই টপিক", "## আগের ভিডিও থেকে শেখা", "## স্কিল যাচাই", "## দৃশ্য", "## শব্দ"):
     if h not in script: sys.exit("থামানো হলো, script.md-তে নেই: " + h)
 meta = json.load(open(p("meta.json"), encoding="utf-8"))
+meta["snippet"].setdefault("defaultLanguage", "en"); meta["snippet"].setdefault("defaultAudioLanguage", "en")
 if "--check" in sys.argv: sys.exit(0)
 E = os.environ
 def http(url, data=None, h={}, method=None):
