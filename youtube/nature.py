@@ -1,10 +1,10 @@
 # দৃশ্য অনুযায়ী আসল রেকর্ড করা প্রাকৃতিক শব্দ (CC0, youtube/sounds/SOURCES.md)।
-# render("out/a.wav", [(সেকেন্ড, নাম বা None), ...])  নাম: rain water wind drops heartbeat step
+# render("out/a.wav", [(সেকেন্ড, নাম বা None), ...])  নাম: rain water wind drops heartbeat step breath gasp
 import os, subprocess, sys, wave
 import numpy as np
 SR = 44100
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sounds")
-EVERY = {"heartbeat": .8, "step": .5}  # ছোট শব্দ: কত সেকেন্ড পরপর
+EVERY = {"heartbeat": .8, "step": .5, "breath": 1.1, "gasp": 9}  # ছোট শব্দ: কত সেকেন্ড পরপর
 
 def load(name):
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"{DIR}/{name}.ogg", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout

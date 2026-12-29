@@ -4,3 +4,5 @@
 - drops.ogg: sounds/redeclipse-ambience/water_drops.ogg (CC0, github.com/Robj1925/free-sfx-library)
 - heartbeat.ogg: sounds/plinkfx/alert/heartbeat-1.ogg (CC0, github.com/Robj1925/free-sfx-library)
 - step.ogg: sounds/jinglescript-sfx/footstep-concrete.wav (CC0, github.com/Robj1925/free-sfx-library)
+- breath.ogg: sounds/lavender-cc0-sounds/80-CC0-creature-SFX/breath.ogg (CC0, github.com/Robj1925/free-sfx-library); মানুষের গলার শব্দ
+- gasp.ogg: sounds/lavender-cc0-sounds/warfork-cc0/sounds/players/male/gasp.ogg (CC0, github.com/Robj1925/free-sfx-library); মানুষের গলার শব্দ
