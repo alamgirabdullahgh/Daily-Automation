@@ -9,13 +9,15 @@
 - yt-seo: খোঁজ: saving money story, two brothers salary, animated motivation story; প্রথম দুই লাইনে আছে।
 - yt-shorts: প্রথম ২ সেকেন্ডে পর্দার লেখা; শেষ প্রশ্ন শুরুতে ফেরায়।
 - yt-retention: এই ভিডিওর তথ্য নেই; মাসের ধারা ও অপেক্ষার অংশ ছোট করা হলো।
+- motion-design: ঢোকা-বেরোনোয় ease, ছায়া ও ভাসমান কণা (তিন স্তরের নড়াচড়া); ফাইল রেন্ডারের বাইরের MCP পরামর্শ প্রযোজ্য নয়।
 - প্রযোজ্য নয়: yt-edit ও yt-chapters (কথা/ট্রান্সক্রিপ্ট নেই), yt-comment, yt-audit, yt-plan।
 ## দৃশ্য
-1. [ON SCREEN: হুক] দুই ভাইয়ের হাতে সমান বেতন; পেছনে বাবা।
+মঞ্চ: কাটা-খোলা দোতলা বাড়ি; ওপরে দুই ভাইয়ের ঘর, নিচে বাবার ঘর।
+1. [ON SCREEN: হুক] দুই ভাই সমান বেতনের খাম নিয়ে নিজ ঘরে ঢোকে; নিচে বাবা।
 2. [ON SCREEN: MONTH 1-12] আরমান কেনে ও হাসে; সামি জারে রাখে।
-3. [ON SCREEN: DAD IS SICK] সন্ধ্যায় নিজের ঘরে বাবা পড়ে যান।
+3. [ON SCREEN: DAD IS SICK] বাবা নিচের ঘরে পড়ে যান; ডাক্তার আসেন; দুই ভাই সিঁড়ি বেয়ে নামে।
 4. [ON SCREEN: HOSPITAL BILL, EMPTY!] আরমান পারে না।
-5. [ON SCREEN: BILL PAID, DOCTOR] সামি জার ঢালে; ডাক্তার আসেন; বাবা ওঠেন।
+5. [ON SCREEN: BILL PAID, DOCTOR] সামি হাতে করে আনা জার ঢালে; বাবা ওঠেন।
 6. [ON SCREEN: SAME SALARY / DIFFERENT HABIT / WHICH ONE ARE YOU?] আরমান প্রথম কয়েন রাখে।
 ## শব্দ
 পর্দার ঘটনার মুহূর্তে (story3.py-র soundtrack)। বাদ্যযন্ত্র নেই।

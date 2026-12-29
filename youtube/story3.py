@@ -301,7 +301,7 @@ if __name__ == "__main__":
         for k in range(round(LENGTH * FPS)): ff.stdin.write(bytes(frame(scene_time(k / FPS)).get_data()))
         ff.stdin.close(); assert ff.wait() == 0
         if not os.path.exists(os.path.join(folder, "thumb.jpg")):
-            th = image(20.0).crop((0, 940, 1080, 1548)).resize((1280, 720))
+            th = image(24.6).crop((0, 932, 1080, 1540)).resize((1280, 720))
             s = text_surface("SAME SALARY?", 120, fill=(255, 224, 120))
             d = Image.frombuffer("RGBa", s[2], bytes(s[1]), "raw", "BGRa", 0, 1).convert("RGBA")
             th.paste(d, ((1280 - d.width) // 2, 30), d); th.save(os.path.join(folder, "thumb.jpg"), quality=90)
