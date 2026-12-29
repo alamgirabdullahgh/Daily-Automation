@@ -26,7 +26,7 @@ def ask(prompt):
 def score(script, *args):
     out = subprocess.run([sys.executable, script, "--json", *args], capture_output=True, text=True, check=True).stdout
     d = json.loads(out); d = d[0] if isinstance(d, list) else d
-    for k in ("score", "total", "overall"):
+    for k in ("score", "verdict"):
         if k in d: return d[k]
     sys.exit(f"স্কোর পড়া গেল না: {out[:200]}")
 
