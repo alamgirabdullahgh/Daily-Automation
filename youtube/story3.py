@@ -76,7 +76,7 @@ def meter(c, k, filled, t):
     rrect(c, -w / 2, 4, w, 66, 33, (80, 66, 92), 6)
     if filled > 0: rrect(c, -w / 2 + 6, 10, max(54, (w - 12) * filled), 54, 27, mix((255, 186, 60), GREEN, ease(seg(filled, .8, 1))))
     c.restore()
-    text(c, "HOSPITAL BILL" if filled < 1 else "BILL PAID", x, y - 52 * z, 54, k)
+    text(c, "HOSPITAL BILL  $2,000" if filled < 1 else "BILL PAID", x, y - 52 * z, 54, k)
 
 def arm_up(p, k, dx=62, dy=-300): return blend(p, pose(p, h0=(dx - 26, dy), h1=(dx, dy)), k)
 HOLD = dict(h0=(30, -250), h1=(66, -250))
@@ -162,8 +162,17 @@ def house(c, t, dark):
     for x, y in ((390, 715), (590, 715), (70, 1125)):  # জানালা
         rrect(c, x, y, 108, 100, 8, mix((150, 204, 236), (32, 38, 74), dark), 8)
         stroke(c, [(x + 54, y + 6), (x + 54, y + 94)], (112, 78, 60), 7, 0); stroke(c, [(x + 6, y + 50), (x + 102, y + 50)], (112, 78, 60), 7, 0)
-    for x in (270, 800):  # ঘরের বাতি
-        circle(c, x, 750, 120, (255, 204, 120), a=.14 * dark)
+    for x in range(88, 1010, 46):  # ওপরতলার দেয়ালের ডোরা
+        if abs(x - 540) > 16: rrect(c, x - 6, 670, 12, UF - 697, 4, (255, 255, 255), a=.16 - .08 * dark)
+    for row, y in enumerate(range(UF + 60, LF - 30, 42)):  # নিচতলার ইটের নকশা
+        stroke(c, [(60, y), (1020, y)], night((206, 176, 128)), 3, 0)
+        for x in range(90 + 45 * (row % 2), 1010, 90): stroke(c, [(x, y - 42 if row else y - 26), (x, y)], night((206, 176, 128)), 3, 0)
+    for x, floor in ((130, UF), (950, UF), (330, LF)):  # বাতির আলো
+        top = 735 if floor == UF else UF + 100
+        poly(c, [(x - 34, top), (x + 34, top), (x + 120, floor - 22), (x - 120, floor - 22)], (255, 214, 140), a=.14 + .1 * dark)
+    stroke(c, [(330, UF + 36), (330, UF + 70)], OUT, 4, 0); poly(c, [(306, UF + 70), (354, UF + 70), (372, UF + 100), (288, UF + 100)], (244, 180, 90), 6)
+    for x in (130, 950):  # ঘরের বাতি
+        circle(c, x, 750, 90, (255, 204, 120), a=.14 * dark)
         stroke(c, [(x, 668), (x, 705)], OUT, 4, 0); poly(c, [(x - 24, 705), (x + 24, 705), (x + 42, 735), (x - 42, 735)], (244, 180, 90), 6)
     for i in range(11):  # সিঁড়ি
         x = lerp(STAIR0[0], STAIR1[0], i / 11); y = lerp(LF, STAIR1[1], (i + 1) / 11)
@@ -183,7 +192,6 @@ def doctor(c, t):
     rrect(c, nx - 6, ny - 18, 12, 36, 2, (230, 66, 66)); rrect(c, nx - 18, ny - 6, 36, 12, 2, (230, 66, 66))
     hx, hy = P["h1"]; rrect(c, hx - 30, hy, 60, 46, 10, (58, 48, 62), 6); rrect(c, hx - 5, hy + 10, 10, 26, 2, (240, 240, 244)); rrect(c, hx - 13, hy + 18, 26, 10, 2, (240, 240, 244))
     c.pop_group_to_source(); c.paint_with_alpha(clamp(a))
-    if 17.0 <= t < 18.8: text(c, "DOCTOR", x, LF - 370, 44, seg(t, 17.0, 17.3))
 
 def scene(c, t):
     dark = ease(seg(t, 13.6, 15.0)) - ease(seg(t, 27.4, 29.4))
@@ -253,8 +261,13 @@ def scene(c, t):
                 poly(c, [(-r * 1.65, r * .35), (r * 1.65, r * .35), (0, r * 2)], (240, 92, 112), a=1 - q); c.restore()
     motes(c, t, dark)
 
+    m = sum(t >= a for a in PAYDAY)
+    if 3.0 <= t < 15.4:  # কে কী করে, আর হাতে কত জমল
+        for label, x, col in (("SPENDS  $0", AX - 40, (190, 60, 50)), (f"SAVES  ${200 * m:,}", SX + 70, (50, 140, 80))):
+            rrect(c, x - 125, 684, 250, 58, 20, col, 6); text(c, label, x, 713, 38, width=4)
     for name, x, y, col in (("ARMAN", ax, ay, RED), ("SAMI", sx, sy, BLUE)):
         rrect(c, x - 66, y + 4, 132, 46, 14, col, 5); text(c, name, x, y + 27, 32, width=4)
+    if 17.0 <= t < 18.8: text(c, "DOCTOR", lerp(975, 455, seg(t, 16.6, 18.4)), LF - 385, 44, seg(t, 17.0, 17.3))
     if .9 <= t < 2.9: text(c, "DAD", DX, LF - 375, 52, seg(t, .9, 1.2))
     if 7.9 <= t < 9.4: text(c, "HA HA!", AX + 40, 625, 70, seg(t, 7.9, 8.2), fill=(255, 220, 90))
     if 18.9 <= t < 21.0: text(c, "EMPTY!", AD - 30, 1085, 70, seg(t, 18.9, 19.2), fill=(255, 130, 110))

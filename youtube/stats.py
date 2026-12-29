@@ -16,6 +16,7 @@ for v in get("https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" 
         r = a.get("rows")
         line += f"; গড় দেখা {r[0][0]} সে. ({r[0][1]}%), নতুন সাব {r[0][2]}" if r else "; গড় দেখার তথ্য এখনো আসেনি"
     except Exception as e:
-        line += f"; বিশ্লেষণ পাওয়া যায়নি ({e})"
+        why = e.read().decode()[:300].replace("\n", " ") if hasattr(e, "read") else ""
+        line += f"; বিশ্লেষণ পাওয়া যায়নি ({e}) {why}"
     out.append(line); print("::notice::" + line.replace("%", "%25"))
 open("youtube/stats.md", "a", encoding="utf-8").write("\n".join(out) + "\n")
