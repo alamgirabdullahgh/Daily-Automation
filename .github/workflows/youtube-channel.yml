@@ -4,8 +4,9 @@ on:
     inputs:
       ids: {required: true}
       script: {default: channel.py}
+      cert: {required: false}
 permissions:
-  contents: read
+  contents: write
 jobs:
   ref:
     runs-on: ubuntu-latest
@@ -15,6 +16,7 @@ jobs:
         env:
           IDS: ${{ inputs.ids }}
           SCRIPT: ${{ inputs.script }}
+          CERT: ${{ inputs.cert }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

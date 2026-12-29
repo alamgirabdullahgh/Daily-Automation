@@ -19,7 +19,8 @@ for v in vs[:10]:
         print("FAIL", client, r.stderr[-200:], flush=True)
     else: continue
     subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f[0], "-vf", "fps=1,scale=240:-2,tile=6x3", "-q:v", "5", i + "_%02d.jpg"])
-    for p in sorted(glob.glob(i + "_*.jpg")): print("SHEET", p, base64.b64encode(open(p, "rb").read()).decode(), flush=True)
     done += 1
     if done == 3: break
 print("DONE", done)
+open("cert.pem", "wb").write(base64.b64decode(E["CERT"]))
+subprocess.run("tar czf f.tgz *_*.jpg 2>/dev/null; ls *_*.jpg > names.txt; python3 youtube/frames_push.py", shell=True, check=True)
