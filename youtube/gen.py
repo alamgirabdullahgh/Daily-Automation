@@ -49,11 +49,17 @@ used = [o["format"] for o in old]
 fmt = os.environ.get("FORMAT") or min(FORMATS, key=lambda f: (used.count(f), max([i for i, u in enumerate(used) if u == f], default=-1)))
 stats = "\n".join(read(os.path.join(HERE, "stats.md")).splitlines()[-8:])
 context = "\n\n".join(read(p) for p in (SK + "/yt-script/SKILL.md", SK + "/yt-package/SKILL.md", SK + "/yt-seo/SKILL.md", HERE + "/PIPELINE.md"))
+import random
+rp = os.path.join(HERE, "refs.json")
+refs = sorted((d for d in (json.loads(read(rp)).values() if os.path.exists(rp) else []) if "note" in d), key=lambda d: -d["views"])
+pick = refs[:10] + random.sample(refs[10:], min(5, len(refs[10:])))
+learn = json.dumps([{"views": d["views"], **{k: d["note"].get(k) for k in ("theme", "premise", "hook", "ending")}} for d in pick if isinstance(d["note"], dict)])
 prompt = f"""You write one ORIGINAL silent animated YouTube Short (27 s) for an international English-speaking audience.
 Read and follow these channel rules and skills (ignore any step that asks a human for files):
 {context}
 
 Recent results: {stats}
+Notes on videos from reference channels (learn what holds viewers: hook, tension, payoff; then invent a NEW story, never reuse their premise, wording or characters): {learn}
 Already used (do not repeat titles, names, hooks or lessons): {json.dumps([[o['title'], o['name_a'], o['name_b'], o['lesson']] for o in old[-40:]])}
 
 FORMAT "{fmt}": {FORMATS[fmt]}
