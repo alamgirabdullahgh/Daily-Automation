@@ -112,12 +112,13 @@ def habit(t):
         x = key(t, [(16.4, SLOT[5] - 70), (17.0, 260), (19.4, 930), (20.4, 930)])[0]
         carry = True; k.update(x=x, mood="happy" if t > 19.4 else "calm", face=1 if t < 19.6 else -1, feet=walk(t * 12) if 16.4 < t < 19.4 and t > 17 else None)
         return k, carry
-    k.update(x=900, face=-1, mood="strain")
-    if t < 21.4: k.update(hip=60, lean=.6, hands=((60, 22), (44, 22)))               # দড়ি তোলে
-    elif t < 22.2: k.update(lean=-.2 + .6 * seg(t, 21.8, 22.2), hands=((-30, 215) if t < 21.9 else (90, 160), (30, 90)))
-    elif t < 25.4: k.update(x=900 + 55 * seg(t, 22.8, 25.0), hip=72, lean=-.45, feet=((48, 0), (-8, 0)), hands=((74, 100), (50, 96)))
+    k.update(x=880, face=-1, mood="strain")
+    if t < 21.0: k.update(mood="fear")
+    elif t < 22.6: k.update(hip=56, lean=.9, hands=((88, 6), (76, 4)))                 # হাত বাড়ায়
+    elif t < 24.8:
+        u = seg(t, 22.6, 24.6); k.update(x=880 + 180 * u, hip=56 + 28 * u, lean=.9 - 1.3 * u, hands=((88, 6 + 90 * u), (76, 4 + 90 * u)))
     else:
-        k.update(x=935, mood="happy")
+        k.update(x=1060, mood="happy")
         if t > 27.0: k.update(hands=((88, 108), (-30, 78))); carry = t < 28.0
     return k, carry
 
@@ -133,13 +134,16 @@ def excuse(t):
     elif t < 11.4: k.update(x=190, hip=34, lean=.25, mood="sad", feet=((72, 0), (50, 0)), hands=((40, 42), (20, 46)))  # ছাউনিতে বৃষ্টি এড়ানো
     elif t < 14.4: k.update(x=250, mood="sad", hands=((88, 128 + 14 * math.sin(t * 9)), (-30, 78)), lean=.1)          # অন্যকে দোষ
     elif t < 16.6: k.update(x=215, hip=28, lean=-.3, mood="smug", feet=((88, 6), (66, 2)), hands=((30, 150), (-20, 148)))
-    elif t < 22.2:
-        k.update(x=key(t, [(16.6, 215), (17.4, 170), (22.2, 215)])[0], mood="fear", hands=((50, 165 + 25 * math.sin(t * 13)), (-45, 160 - 25 * math.sin(t * 13))), lean=-.1)
-    elif t < 22.8: k.update(x=260, mood="strain", hands=((80, 150), (64, 140)), lean=.2)                              # দড়ি ধরে
-    elif t < 25.4:                               # দড়িতে ঝুলে পার
-        u = seg(t, 22.8, 25.0); k.update(x=lerp(270, 860, u), y=TOP + 250 * math.sin(math.pi * u), mood="fear", hip=80, lean=.3, hands=((34, 225), (12, 222)), feet=((-6, -4), (-40, 10)))
+    elif t < 19.6:
+        k.update(x=key(t, [(16.6, 215), (17.4, 170), (19.6, 195)])[0], mood="fear", hands=((50, 165 + 25 * math.sin(t * 13)), (-45, 160 - 25 * math.sin(t * 13))), lean=-.1)
+    elif t < 20.8:                              # পড়ে যায়
+        u = clamp((t - 19.6) / 1.2); k.update(x=lerp(195, 720, u), y=lerp(TOP, BOT + 360, u * u), mood="fear", hands=((60, 225), (-50, 215)))
+    elif t < 22.6:                              # সেতুর ধার আঁকড়ে
+        k.update(x=720, y=BOT + 360 + 8 * math.sin(t * 9), mood="fear", hands=((20, 262), (8, 258)))
+    elif t < 24.8:
+        u = seg(t, 22.6, 24.6); k.update(x=lerp(720, 860, u), y=lerp(BOT + 360, BOT, u), mood="strain", hands=((lerp(20, 70, u), lerp(262, 110, u)), (lerp(8, 50, u), lerp(258, 100, u))))
     else:
-        k.update(x=858, face=1, mood="sad" if t < 27 else "calm", hip=52 if t < 26.4 else 92, lean=.5 if t < 26.4 else .08, hands=((60, 24), (40, 20)) if t < 26.4 else None)
+        k.update(x=860, y=BOT, mood="sad" if t < 27 else "calm", hip=52 if t < 26.4 else 92, lean=.5 if t < 26.4 else .08, hands=((60, 24), (40, 20)) if t < 26.4 else None)
         if t > 28.6: k.update(hands=((56, 112), (36, 108)), mood="happy" if t > 29 else "calm")
     return k, t > 28.6
 
@@ -147,7 +151,7 @@ def camera(t):
     """(কেন্দ্র x, কেন্দ্র y, জুম)"""
     return key(t, [(0, 440, 1150, 1.0), (.9, 440, 1150, 1.08), (2.6, 540, 1060, 1.0), (4.2, 430, 1270, 1.16), (6.4, 520, 1100, 1.02),
                    (7.6, 450, 800, 1.18), (9.0, 500, 1300, 1.2), (10.8, 540, 1080, 1.0), (14.4, 540, 1080, 1.0), (15.9, 570, 1380, 1.12),
-                   (17.4, 420, 900, 1.12), (19.4, 540, 1180, 1.0), (21.0, 545, 1050, 1.0), (23.8, 560, 950, 1.05), (25.8, 720, 1080, 1.1), (30, 760, 1080, 1.18), (31, 760, 1080, 1.18)])
+                   (17.4, 420, 900, 1.12), (19.4, 540, 1180, 1.0), (20.8, 600, 1320, 1.1), (21.8, 770, 1400, 1.35), (24.4, 880, 1360, 1.35), (26.0, 920, 1320, 1.22), (31, 920, 1320, 1.26)])
 
 rng = random.Random(6)
 RAIN = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(.7, 1.3)) for _ in range(260)]
@@ -170,10 +174,13 @@ def frame(c, t):
     # ঘর: দুই লেনের ওপারে আশ্রয়
     box(c, 940, TOP - 190, 190, 190, "6b4a63"); c.move_to(915, TOP - 185); c.line_to(1035, TOP - 285); c.line_to(1155, TOP - 185); col(c, "a0465a"); c.fill()
     glow(c, 1000, TOP - 80, 120, "ffc25e", .55); box(c, 975, TOP - 125, 52, 125, "ffd27a")
+    box(c, 940, BOT - 190, 190, 190, "6b4a63"); c.move_to(915, BOT - 185); c.line_to(1035, BOT - 285); c.line_to(1155, BOT - 185); col(c, "a0465a"); c.fill()
+    glow(c, 1000, BOT - 80, 120, "ffc25e", .55); box(c, 975, BOT - 125, 52, 125, "ffd27a")
     water = key(t, [(0, 1780), (8, 1780), (11.5, 1730), (16.4, 1720), (21, 1600), (31, 1600)])[0]
     # ওপরের বাঁ ধার: শুরু থেকেই ফাটল, ঝড়ে ভাঙে
     broke = seg(t, 17.0, 17.5) + seg(t, 19.6, 20.1)
-    cliff(c, -200, L - 62 * broke, TOP, 190); cliff(c, R, 1300, TOP, 190)
+    fall = 1500 * max(0, t - 19.6) ** 2
+    cliff(c, -200, L - 62 * broke, TOP + fall, 190); cliff(c, R, 1300, TOP, 190)
     line(c, [(205, TOP + 8), (228, TOP + 55), (212, TOP + 92), (236, TOP + 150)], 5, "05070f") if broke < 1 else None
     for i, (a, x) in enumerate(((17.0, 310), (19.6, 248))):
         if a < t < a + 1.2: box(c, x, TOP + 600 * (t - a) ** 2, 60, 150, "333d61")
@@ -189,29 +196,21 @@ def frame(c, t):
     if 8.4 < t < 9.8: plank(c, SLOT[2] - 10, BOT - 90 + 700 * (t - 8.4) ** 2, (t - 8.4) * 7)
     # অভ্যাসীর তক্তার স্তূপ ও দড়ি; অজুহাতকারীর অব্যবহৃত তক্তা
     for i in range(max(0, 8 - sum(t > a - 1.0 for a in PLACE) - (t > 8.2))): plank(c, 100, BOT - 28 - 24 * i, 0, 90)
-    if t < 21.0:
-        for r in (30, 21, 12): c.set_line_width(7); col(c, "d8b27a"); c.arc(1010, BOT - 16 if t < 19 else TOP - 16, r, 0, 7); c.stroke()
-    if t < 10.0 or t >= 11.8:
+    if t < 10.0 or 11.8 <= t < 19.6:
         for i in range(4): plank(c, 100, TOP - 28 - 24 * i, 0, 90)
-    else:                                        # তক্তা দিয়ে সেতু নয়, ছাউনি বানায়
+    elif t < 11.8:                               # তক্তা দিয়ে সেতু নয়, ছাউনি বানায়
         for px in (135, 255): line(c, [(px, TOP - 6), (px, TOP - 195)], 16, "c98a4b")
         plank(c, 195, TOP - 215, -.08, 190)
     a, ha = excuse(t); b, hb = habit(t)
     for k, kind in ((a, "excuse"), (b, "habit")):
         x, y = k.pop("x"), k.pop("y"); k["_p"] = (x, y)
-        glow(c, x, y - 110, 130, "ffffff" if kind == "habit" else "7fa0ff", .10); man(c, x, y, kind, s=1.3, **{n: v for n, v in k.items() if n != "_p" and v is not None})
+        glow(c, x, y - 110, 130, "ffffff" if kind == "habit" else "7fa0ff", .10); man(c, x, y, kind, s=1.5, **{n: v for n, v in k.items() if n != "_p" and v is not None})
     (ax, ay), (bx, by) = a["_p"], b["_p"]
-    if hb: plank(c, bx + 52 * b["face"], by - (168 if t < 20 else 150), 0, 110) if not (b.get("hip") == 56) else plank(c, bx + 100, by - 30, 0, 82)
+    if hb: plank(c, bx + 60 * b["face"], by - (195 if t < 20 else 172), 0, 110) if not (b.get("hip") == 56) else plank(c, bx + 100, by - 30, 0, 82)
     if 20.4 <= t < 27.0: plank(c, 1070, BOT - 28, 0, 100)
     if 28.0 <= t < 28.6:                          # শেষ তক্তাটি ওপরে ছুড়ে দেয়
-        u = (t - 28.0) / .6; plank(c, lerp(bx - 60, ax + 62, u), lerp(by - 150, ay - 150, u) - 260 * math.sin(math.pi * u), 6.28 * u, 110)
-    if t >= 28.6: plank(c, ax + 62, ay - 150, 0, 110)
-    if 21.0 <= t < 25.2:                          # দড়ি
-        hand = (bx - 90, by - 130); post = (R + 6, TOP - 150)
-        line(c, [(R + 6, TOP), post], 14, "7a4a22")
-        u = seg(t, 21.9, 22.3); end = (lerp(hand[0], ax + 60, u), lerp(hand[1], ay - 140, u)) if t < 22.8 else (ax + 25, ay - 222)
-        end = (lerp(hand[0], ax + 70, u), lerp(hand[1], ay - 190, u)) if t < 22.8 else (ax + 32, ay - 290)
-        if t > 21.6: line(c, [hand, post, end], 8, "d8b27a")
+        u = (t - 28.0) / .6; plank(c, lerp(bx - 70, ax + 72, u), lerp(by - 172, ay - 172, u) - 260 * math.sin(math.pi * u), 6.28 * u, 110)
+    if t >= 28.6: plank(c, ax + 72, ay - 172, 0, 110)
     if 5.4 < t < 8.0:
         for i in range(3):
             p = (t * .8 + i / 3) % 1; text(c, "z", ax + 40 + 60 * p, TOP - 130 - 120 * p, 34 + 30 * p, "cdd8ff", 5)
@@ -220,15 +219,17 @@ def frame(c, t):
     c.move_to(-300, 2300)
     for i in range(-10, 56): c.line_to(i * 30, water + 14 * math.sin(i * .7 + t * (3 + 3 * storm)) * (1 + storm))
     c.line_to(1700, 2300); col(c, "2a6fb0", .82); c.fill()
-    text(c, "EXCUSES", ax, ay - (345 if a.get("hip", 92) > 60 else 265), 46)
-    text(c, "ONE A DAY", bx, by - 345 if b.get("hip", 92) > 60 else by - 265, 46, "ffd166")
+    high = 470 if 20.8 <= t < 22.6 else (395 if a.get("hip", 92) > 60 else 300)
+    if t < 20.8: text(c, "EXCUSES", ax, ay - high, 54)
+    else: text(c, "EXCUSES", min(ax, 850) - 40, BOT + 80 if t >= 24.8 else BOT + 190, 54)
+    text(c, "ONE A DAY", bx, by - (395 if b.get("hip", 92) > 60 else 300), 54, "ffd166")
     c.restore()
     if storm > 0:
         for x, y, s in RAIN:
             yy = (y + t * 1500 * s) % H; xx = (x - t * 260) % W; line(c, [(xx, yy), (xx - 8, yy + 42 * s)], 2.5, "bcd4ff", .45 * storm)
     n = 1 + sum(t > a for a in PLACE[:-1])        # দিন গোনা
     if 3.0 < t < 16.4: text(c, "DAY %d" % [1, 4, 9, 15, 22, 30][n - 1], W / 2, 250, 96)
-    if t > 29.2: text(c, "DAY 1", W / 2, 860, 130 * (1 + .25 * (1 - seg(t, 29.2, 29.6))), "ffd166", 14)
+    if t > 29.2: text(c, "DAY 1", W / 2, 330, 130 * (1 + .25 * (1 - seg(t, 29.2, 29.6))), "ffd166", 14)
 
 def render(t):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); frame(cairo.Context(s), t); s.flush(); return s
@@ -236,7 +237,7 @@ def render(t):
 def soundtrack(path):
     beds = [(0, 31, "water", .025), (0, 8, "wind", .03), (7.8, 11.8, "rain", .09), (16.2, 25.5, "rain", .1), (16.2, 25.5, "wind", .07), (25.5, 31, "wind", .025)]
     cues = [(.75, "foot1", .9), (.95, "gasp", .5), (8.25, "gasp", .6), (9.6, "drops", .6), (17.0, "bag", .9), (19.6, "bag", .9), (17.2, "gasp", .5),
-            (21.9, "breath", .5), (22.8, "gasp", .5), (25.1, "foot2", .8), (26.0, "breath", .5), (29.2, "step", .7)]
+            (20.0, "gasp", .6), (20.8, "drops", .9), (22.8, "breath", .5), (24.6, "foot2", .8), (26.0, "breath", .5), (29.2, "step", .7)]
     cues += [(a, "step", .9) for a in PLACE] + [(a, "foot2", .35) for a in (17.3, 17.8, 18.3, 18.8, 19.3)] + [(t, "breath", .18) for t in (5.8, 7.0)]
     nature.mix(path, T, beds, cues)
 
