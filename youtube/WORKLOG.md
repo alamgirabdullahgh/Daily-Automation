@@ -42,3 +42,4 @@
 - ২০২৬-১২-৩১: স্কিল .claude/skills/channel-style (খসড়া ১, refs.json থেকে)। এই পরিবেশে YouTube বন্ধ। বাকি: মালিক ৬টি সেরা ভিডিওর ফ্রেম ZIP দিলে ছবির ধরন অংশ ভরা।
 - ২০২৬-১২-৩১: channel-style খসড়া ২ (frames-1.zip দেখে ছবির ধরন)। বাকি: মালিক চাইলে এই ধরনে নতুন গল্পের ১০ সে. নমুনা; আরও ভিডিওর ফ্রেম।
 - ২০২৬-১২-৩১: @innermindanimation যোগ (channel-style নমুনা ২, refs.py)। youtube-refs চালানো হলো; ভিউ সংখ্যা স্কিলে লেখা হলো (১৭ ভিডিও, ৭৩.৬ লাখ)। বাকি: মালিক বললে এই ধরনে ১০ সে. নমুনা।
+- ২০২৬-১২-৩১: ভিডিও ৬ (story6.py, videos/006-bridge) ও ০০১, ০০২, ০০৬-এর নতুন থাম্বনেইল (thumbs_v2.py) তৈরি। আপলোড হয়নি। বাকি: মালিক 'হ্যাঁ' বললে youtube-stick (story=story6.py, folder=006-bridge) ও youtube-channel thumb_set.py (ids=001-dad, 002-water)।
