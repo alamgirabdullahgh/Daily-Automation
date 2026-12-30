@@ -39,3 +39,4 @@
 - ২০২৬-১২-৩০: youtube/CHANNEL_GUIDE.md লেখা হলো (নীতি, ভুলের তালিকা, গল্পের খাতা)। বাকি: মালিক লং ভিডিওর গল্প বাছবেন ও কণ্ঠের ভাষা নিশ্চিত করবেন।
 - ২০২৬-১২-৩০: ভিডিও ৫ (story5.py, লং 4:27) ৬ পার্টে রেন্ডার: python3 story5.py --part N → videos/005-bakery/parts/ (wip-long005)। সব পার্টের পর python3 story5.py জোড়ে।
 - ২০২৬-১২-৩০: ভিডিও ৫ পুরো তৈরি (৬ পার্ট জোড়া, 266.5 সে.), script/meta/thumb প্রস্তুত। আপলোড হয়নি; মালিক দেখে "হ্যাঁ" বললে youtube-stick (story=story5.py, folder=005-bakery)।
+- ২০২৬-১২-৩১: স্কিল .claude/skills/channel-style (খসড়া ১, refs.json থেকে)। এই পরিবেশে YouTube বন্ধ। বাকি: মালিক ৬টি সেরা ভিডিওর ফ্রেম ZIP দিলে ছবির ধরন অংশ ভরা।
