@@ -1,0 +1,27 @@
+name: youtube-story
+# CharAI দিয়ে গল্পের নমুনা; youtube-preview-story ব্রাঞ্চে রাখে, কিছু প্রকাশ করে না।
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install -q pillow numpy
+          git clone -q https://github.com/riponcm/CharAI.git /tmp/charai
+          cd /tmp/charai && git checkout -q 38bd47317887a1b106c1c333009668cbe50b7596 && npm install --silent
+          sed -i 's/deviceScaleFactor: 1 }/deviceScaleFactor: 1.5 }/' tools/export.cjs
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 youtube/story/make.py /tmp/charai > /tmp/log.txt 2>&1 || { echo "::error::$(tail -c 1200 /tmp/log.txt | tr '\n' ' ')"; exit 1; }
+      - run: |
+          mkdir /tmp/r && cp out/video.mp4 out/sheet.jpg /tmp/r/
+          git checkout -q --orphan tmp && git rm -rfq --cached . && git clean -fdxq
+          cp /tmp/r/* . && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "story preview [skip ci]"
+          git push -qf origin HEAD:youtube-preview-story
