@@ -2,7 +2,7 @@
 # আগে দেখা ভিডিও বাদ; সময় বা কোটা শেষ হলে পরের বার বাকিগুলো।
 import json, os, re, time, urllib.parse, urllib.request
 E = os.environ; HERE = os.path.dirname(os.path.abspath(__file__)); DB = os.path.join(HERE, "refs.json")
-CHANNELS = ["@simply_mindset", "@unbentanimated"]
+CHANNELS = ["@simply_mindset", "@unbentanimated", "@innermindanimation"]
 def get(url, data=None, h={}):
     with urllib.request.urlopen(urllib.request.Request(url, data, h), timeout=300) as r: return json.load(r)
 tok = get("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": E["YOUTUBE_CLIENT_ID"], "client_secret": E["YOUTUBE_CLIENT_SECRET"], "refresh_token": E["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())["access_token"]
