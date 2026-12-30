@@ -27,17 +27,19 @@ def models():
     return sorted([n for n in names if re.fullmatch(r"gemini-[\d.]+-flash(-lite)?", n)], key=lambda n: (-float(n.split("-")[1]), len(n)))
 MS = models(); start = time.time(); fails = 0
 todo = sorted([k for k, d in db.items() if "note" not in d and d["secs"] <= 600 and d.get("tries", 0) < 3], key=lambda k: -db[k]["views"])
-for vid in todo:
-    if time.time() - start > 1500 or fails >= 4 or not MS: break
+while todo and MS:
+    vid = todo[0]
+    if time.time() - start > 1500 or fails >= 6: break
     body = json.dumps({"contents": [{"parts": [{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + vid}}, {"text": ASK}]}], "generationConfig": {"responseMimeType": "application/json"}}).encode()
     try:
         r = get(f"https://generativelanguage.googleapis.com/v1beta/models/{MS[0]}:generateContent", body, {"x-goog-api-key": E["GEMINI_API_KEY"], "Content-Type": "application/json"})
-        db[vid]["note"] = json.loads(r["candidates"][0]["content"]["parts"][0]["text"]); fails = 0; time.sleep(5)
+        db[vid]["note"] = json.loads(r["candidates"][0]["content"]["parts"][0]["text"]); fails = 0; todo.pop(0); time.sleep(5)
     except urllib.error.HTTPError as e:
-        if e.code == 429: print("কোটা:", MS.pop(0)); time.sleep(20)   # পরের মডেল
-        else: db[vid]["tries"] = db[vid].get("tries", 0) + 1; fails += 1; print(vid, e.code)
+        msg = e.read().decode()[:300].replace("\n", " "); print(f"::warning::{MS[0]} {vid} {e.code} {msg}")
+        if e.code in (404, 429): MS.pop(0); time.sleep(20)   # পরের মডেল
+        else: fails += 1; todo.pop(0)
     except Exception as e:
-        db[vid]["tries"] = db[vid].get("tries", 0) + 1; fails += 1; print(vid, e)
+        db[vid]["tries"] = db[vid].get("tries", 0) + 1; fails += 1; todo.pop(0); print(f"::warning::{vid} {e}")
     json.dump(db, open(DB, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(db, open(DB, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 done = sum("note" in d for d in db.values())
