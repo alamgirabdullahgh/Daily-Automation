@@ -2,7 +2,7 @@
 # চালানো: python3 youtube/story/make.py <CharAI ফোল্ডার>  | --chars <ফোল্ডার> শুধু .char লেখে (যাচাইয়ের জন্য)
 import base64, glob, json, math, os, subprocess, sys, time, urllib.request, wave
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import bg, nature
 FPS, W, H = 24, 1920, 1080
@@ -13,8 +13,8 @@ SHOTS = [
   BOYS.format(a=330, af="", s=190, sf="") + "prop box as b1\nprop box as b2\n0.0 Arman: hold(prop=b1, how=front, weight=1, quick=1), mood(sad, 1)\n0.0 Sami: hold(prop=b2, how=front, weight=1, quick=1)\n0.2 Arman: walk(to=930, gait=carry, speed=0.8)\n0.5 Sami: walk(to=640, gait=carry, speed=0.9)\n",
   (1.0, 640, 360), (1.12, 640, 380), [(f, "foot1" if i % 2 else "foot2", .25) for i, f in enumerate(np.linspace(.1, .8, 9))]),
  ("night", "সেই রাতে একজন শান্তিতে ঘুমাল। আরেকজন চোখের পাতা এক করতে পারল না।", "That night, one slept well. The other could not sleep at all.",
-  BOYS.format(a=330, af="", s=960, sf=" facing left") + "0.0 Arman: sit(), mood(sad, 1)\n1.0 Arman: facepalm()\n+0.4 Arman: sigh()\n0.0 Sami: mood(happy)\n0.3 Sami: yawn()\n+0.3 Sami: sit(), face(happy)\n",
-  (1.0, 640, 360), (1.18, 420, 420), [(.25, "breath", .5), (.7, "breath", .4)]),
+  "actor Arman = skin stickcool at 330\n0.0 Arman: sit(), mood(sad, 1)\n1.0 Arman: facepalm()\n+0.4 Arman: sigh()\n",
+  (1.0, 640, 360), (1.08, 640, 390), [(.25, "breath", .5), (.7, "breath", .4)]),
  ("pay", "অথচ পাঁচ বছর আগে দুজনের বেতন ছিল একদম সমান। মাসে দুই হাজার ডলার।", "Five years earlier, they earned the same: two thousand dollars a month.",
   BOYS.format(a=-120, af="", s=1400, sf=" facing left") + "0.0 Arman: walk(to=400, speed=1.3), mood(happy)\n0.0 Sami: walk(to=880, speed=1.3), mood(happy)\n+0.1 Arman: cheer()\n+0.4 Sami: thumbsup()\n",
   (1.08, 640, 380), (1.0, 640, 360), [(.05, "foot1", .3), (.15, "foot2", .3), (.25, "foot1", .3), (.6, "paper1", .7), (.68, "paper2", .7)]),
@@ -29,6 +29,41 @@ SHOTS = [
 def char_file(i, shot, dur):
     body = shot[3]
     return f'film "s{i}" {dur:.2f}s\nstage width=1280 ground=610 scale=80\n' + body
+
+def sleeper(charai, films):
+    # CharAI-তে মানুষের শোয়া নেই: সামনে-ফেরা একটা ফ্রেম নিয়ে চোখ বুজিয়ে কাত করা হয়
+    path = f"{films}/z.char"; open(path, "w").write('film "z" 2s\nstage width=1280 ground=610 scale=80\nactor Sami = skin stickman at 640\n0.0 Sami: turn(to=front), mood(happy)\n')
+    subprocess.run(["node", "tools/export.cjs", path, "films/story/z", "--format=png", "--fps=8"], cwd=charai, check=True)
+    im = Image.open(f"{films}/z/frame_00008.png").convert("RGBA"); k = im.width / 1280; d = ImageDraw.Draw(im)
+    for x in (616.5, 663):
+        d.ellipse([(x - 18) * k, 240 * k, (x + 18) * k, 284 * k], fill=(255, 255, 255, 255))
+        d.arc([(x - 14) * k, 246 * k, (x + 14) * k, 272 * k], 20, 160, fill=(28, 26, 34, 255), width=int(5 * k))
+    box = im.getbbox(); man = im.crop(box).rotate(90, expand=True, resample=Image.BICUBIC)
+    head = (277 * k - box[1], box[3] - box[1])  # ঘোরানোর পর মাথার কেন্দ্র: (উপর থেকে দূরত্ব, প্রস্থ)
+    f = .85 * 1.5 / k; man = man.resize((int(man.width * f), int(man.height * f)), Image.LANCZOS)
+    man = man.crop((0, 0, int(head[0] * f) + 95, man.height))  # ঘাড়ের নিচের সব কম্বলের ভেতরে
+    return man, int(head[0] * f), man.height // 2
+
+def asleep(im, sl, t):
+    man, hx, hy = sl; S = lambda *v: [x * 1.5 for x in v]
+    breathe = 3 * math.sin(t * 1.9)
+    im.alpha_composite(man, (int(805 * 1.5) - hx, int(482 * 1.5) - hy))
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rounded_rectangle(S(852, 468 - breathe, 1078, 588), 46 * 1.5, fill=(120, 90, 160), outline=(45, 35, 50), width=5)
+    d.rounded_rectangle(S(852, 474 - breathe, 882, 584), 14 * 1.5, fill=(236, 232, 246), outline=(45, 35, 50), width=4)
+    for i in range(3):
+        p = (t * .45 + i / 3) % 1; x, y, r = 850 + 70 * p, 420 - 110 * p, 8 + 12 * p
+        d.line(S(x - r, y - r, x + r, y - r, x - r, y + r, x + r, y + r), fill=(235, 240, 255, int(255 * (1 - p))), width=7, joint="curve")
+
+def shadows(im, fr):
+    # পায়ের নিচে ছায়া: মেঝের কাছের অস্বচ্ছ পিক্সেল থেকে
+    a = np.asarray(fr)[int(560 * 1.5):int(618 * 1.5), :, 3] > 128
+    cols = np.where(a.any(axis=0))[0]
+    if not len(cols): return
+    lay = Image.new("RGBA", (W // 3, H // 3), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for g in np.split(cols, np.where(np.diff(cols) > 90)[0] + 1):
+        d.ellipse([(g[0] - 20) / 3, 600 * .5, (g[-1] + 20) / 3, 622 * .5], fill=(20, 10, 30, 90))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR))
 
 def tts(text, path):
     key = os.environ["GEMINI_API_KEY"]; base = "https://generativelanguage.googleapis.com/v1beta/"
@@ -66,17 +101,20 @@ def main():
         for i, s in enumerate(SHOTS): open(f"{films}/s{i}.char", "w").write(char_file(i, s, 7))
         return
     os.makedirs("out", exist_ok=True)
+    sl = sleeper(charai, films)
     font = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", 46)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "out/silent.mp4"], stdin=subprocess.PIPE)
     voice, cues, start = [], [], 0.0
     for i, (scene, bn, en, _, c0, c1, sfx) in enumerate(SHOTS):
-        tts(bn, f"out/v{i}.wav")
+        if os.environ.get("NO_TTS"):  # ছবি যাচাই: নীরব কণ্ঠ
+            with wave.open(f"out/v{i}.wav", "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(24000); f.writeframes(bytes(48000 * 5))
+        else: tts(bn, f"out/v{i}.wav")
         with wave.open(f"out/v{i}.wav") as f: vlen = f.getnframes() / f.getframerate()
         n = round(max(5.0, vlen + 1.4) * FPS); dur = n / FPS
         path = f"{films}/s{i}.char"; open(path, "w").write(char_file(i, SHOTS[i], dur))
         subprocess.run(["node", "tools/export.cjs", path, f"films/story/f{i}", "--format=png", f"--fps={FPS}"], cwd=charai, check=True)
-        frames = sorted(glob.glob(f"{films}/f{i}/*.png")); back = bg.SCENES[scene]().resize((W, H), Image.LANCZOS)
+        frames = sorted(glob.glob(f"{films}/f{i}/*.png")); back = bg.scene(scene).resize((W, H), Image.LANCZOS)
         rows, probe = [""], ImageDraw.Draw(back)
         for w in en.split():
             t_ = (rows[-1] + " " + w).strip()
@@ -85,7 +123,10 @@ def main():
         for k in range(n):
             t = k / FPS; im = back.copy()
             if scene == "home": jar(ImageDraw.Draw(im, "RGBA"), t, dur)
-            im.alpha_composite(Image.open(frames[min(k, len(frames) - 1)]).convert("RGBA").resize((W, H), Image.LANCZOS))
+            fr = Image.open(frames[min(k, len(frames) - 1)]).convert("RGBA").resize((W, H), Image.LANCZOS)
+            if scene != "night": shadows(im, fr)
+            im.alpha_composite(fr)
+            if scene == "night": asleep(im, sl, t)
             e = k / (n - 1); e = e * e * (3 - 2 * e)
             z, cx, cy = (a + (b - a) * e for a, b in zip(c0, c1))
             vw, vh = W / z, H / z; x = min(max(cx * 1.5 - vw / 2, 0), W - vw); y = min(max(cy * 1.5 - vh / 2, 0), H - vh)

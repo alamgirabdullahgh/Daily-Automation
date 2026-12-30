@@ -1,5 +1,6 @@
 # দৃশ্যপট (Pillow, ২ গুণ বড় এঁকে ছোট করা): street, night, pay, shop, home। স্থানাঙ্ক ১২৮০x৭২০, মেঝে y=610।
 import math, random
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 W, H, K = 1920, 1080, 3.0   # K: ১২৮০ স্থানাঙ্ক -> ৩৮৪০ পিক্সেল
 
@@ -72,18 +73,51 @@ def night():
     for x in (60, 704):
         box(d, x, 500, 46, 100, (110, 72, 60)); box(d, x + 40, 520, 330, 70, (226, 224, 236), 18); box(d, x + 56, 488, 80, 40, (250, 250, 252), 16)
         box(d, x + 140, 510, 232, 74, (120, 90, 160) if x > 600 else (176, 82, 90), 20)
+    for x0 in (0, 644):
+        beam(im, [(x0 + 410, 120), (x0 + 580, 120), (x0 + 420, 660), (x0 + 120, 660)], (170, 190, 255), 46)
+        box(d, x0 + 378, 92, 26, 200, (150, 92, 130), 10); box(d, x0 + 586, 92, 26, 200, (150, 92, 130), 10)
+    d = ImageDraw.Draw(im, "RGBA"); oval(d, 300, 215, 30, 30, (235, 232, 245)); d.line(S(300, 215, 300, 195), fill=(45, 35, 50), width=int(4 * K)); d.line(S(300, 215, 314, 222), fill=(45, 35, 50), width=int(4 * K))
     glow(im, 1180, 420, 130, (255, 200, 120), 130); d = ImageDraw.Draw(im, "RGBA"); poly(d, [(1156, 420), (1204, 420), (1220, 462), (1140, 462)], (246, 190, 100)); box(d, 1176, 462, 8, 100, (60, 45, 50), 2, None)
     return im
 
+def texture(im, amt=7, seed=3):
+    n = np.random.default_rng(seed).normal(0, amt, (im.height // 3, im.width // 3))
+    n = Image.fromarray(np.uint8(np.clip(128 + n, 0, 255))).resize(im.size, Image.BILINEAR)
+    a = np.asarray(im).astype(np.int16); a[..., :3] += (np.asarray(n).astype(np.int16) - 128)[..., None]
+    return Image.fromarray(np.uint8(np.clip(a, 0, 255)), "RGBA")
+
+def beam(im, pts, col, a):
+    lay = Image.new("RGBA", (im.width // 4, im.height // 4), (0, 0, 0, 0)); f = K / 4
+    ImageDraw.Draw(lay).polygon([(x * f, y * f) for x, y in pts], fill=col + (a,))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(9)).resize(im.size, Image.BILINEAR))
+
+def vignette(im, a=120):
+    y, x = np.mgrid[0:180, 0:320]
+    r = np.clip((np.hypot((x - 160) / 190, (y - 80) / 130) - .45) * a * 1.4, 0, a)
+    lay = Image.new("RGBA", (320, 180), (20, 10, 35, 0)); lay.putalpha(Image.fromarray(np.uint8(r)))
+    im.alpha_composite(lay.resize(im.size, Image.BILINEAR)); return im
+
+def rug(d, x, w, col):
+    d.ellipse(S(x - w / 2, 592, x + w / 2, 668), fill=col, outline=(45, 35, 50), width=int(2 * K))
+    d.ellipse(S(x - w / 2 + 22, 601, x + w / 2 - 22, 659), outline=(255, 240, 214), width=int(3 * K))
+
+def lamp(im, x, col=(255, 214, 140)):
+    glow(im, x, 190, 150, col, 120); d = ImageDraw.Draw(im, "RGBA")
+    d.line(S(x, 0, x, 130), fill=(45, 35, 50), width=int(3 * K)); poly(d, [(x - 20, 130), (x + 20, 130), (x + 46, 168), (x - 46, 168)], (232, 150, 90)); oval(d, x, 170, 18, 7, (255, 240, 190))
+
 def room(wall, trim):
     im = grad(wall, tuple(max(0, c - 22) for c in wall)); d = ImageDraw.Draw(im, "RGBA")
-    for x in range(0, 1281, 80): d.line(S(x, 0, x, 560), fill=(255, 255, 255, 28), width=int(22 * K))
+    for x in range(30, 1281, 64):
+        for y in range(40 + (x // 64 % 2) * 32, 420, 64): poly(d, [(x, y - 7), (x + 5, y), (x, y + 7), (x - 5, y)], (255, 255, 255, 46))
+    box(d, -10, 440, 1300, 112, tuple(max(0, c - 38) for c in wall), 0, None)
+    for x in range(16, 1280, 128): box(d, x, 456, 104, 80, None, 6, tuple(max(0, c - 70) for c in wall), 2)
+    d.line(S(0, 440, 1280, 440), fill=(255, 250, 240), width=int(7 * K)); box(d, -10, -10, 1300, 34, trim, 0)
     box(d, -10, 552, 1300, 30, trim, 0)
     floor(d, (176, 124, 86), (150, 100, 68))
     return im, d
 
 def pay():
-    im, d = room((246, 210, 170), (160, 110, 90)); window(d, 545, 130, (150, 206, 240))
+    im, d = room((246, 210, 170), (160, 110, 90)); window(d, 545, 130, (150, 206, 240)); rug(d, 640, 620, (188, 92, 86))
     for x in (130, 990):
         box(d, x, 150, 150, 110, (255, 250, 240), 6, (90, 60, 45), 7); oval(d, x + 75, 205, 30, 30, (240, 190, 80))
     box(d, 470, 440, 340, 120, (90, 140, 160), 30); box(d, 455, 500, 370, 80, (104, 156, 176), 24); plant(d, 70, 592); plant(d, 1215, 592)
@@ -104,7 +138,20 @@ def home():
     box(d, 860, 150, 300, 14, (140, 100, 80), 3); box(d, 860, 260, 300, 14, (140, 100, 80), 3)
     for i in range(16): box(d, 872 + i * 17, 100 + (i % 3) * 6, 14, 50 - (i % 3) * 6, ((228, 82, 60), (66, 138, 216), (240, 190, 80))[i % 3], 2)
     plant(d, 1120, 260); plant(d, 80, 592)
+    rug(d, 600, 640, (92, 130, 160))
     box(d, 690, 478, 210, 18, (150, 104, 74), 5); box(d, 704, 496, 16, 110, (120, 82, 58), 3); box(d, 870, 496, 16, 110, (120, 82, 58), 3)
     return im
+
+def finish(name, im):
+    d = ImageDraw.Draw(im, "RGBA")
+    if name in ("pay", "home"):
+        wx = 545 if name == "pay" else 150
+        beam(im, [(wx + 10, 140), (wx + 180, 140), (wx + 420, 700), (wx + 90, 700)], (255, 244, 200), 55)
+    if name == "shop":
+        for x in (240, 520): lamp(im, x, (210, 230, 255))
+    if name == "home": lamp(im, 520)
+    return vignette(texture(im), 150 if name == "night" else 105)
+
+def scene(name): return finish(name, SCENES[name]())
 
 SCENES = {"street": street, "night": night, "pay": pay, "shop": shop, "home": home}
