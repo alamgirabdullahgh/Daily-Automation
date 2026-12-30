@@ -65,12 +65,14 @@ def shadows(im, fr):
         d.ellipse([(g[0] - 20) / 3, 600 * .5, (g[-1] + 20) / 3, 622 * .5], fill=(20, 10, 30, 90))
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR))
 
+USED = set()  # কোন TTS মডেল কাজ করল
+# বলার ধরনের নির্দেশ text-এর সাথে জুড়বে না: মডেল সেটাও পড়ে ফেলে
 def tts(text, path):
     key = os.environ["GEMINI_API_KEY"]; base = "https://generativelanguage.googleapis.com/v1beta/"
     def get(u, data=None):
         with urllib.request.urlopen(urllib.request.Request(u, data, {"x-goog-api-key": key, "Content-Type": "application/json"}), timeout=180) as r: return json.load(r)
     models = sorted((m["name"] for m in get(base + "models?pageSize=200")["models"] if "tts" in m["name"]), key=lambda n: ("flash" not in n, -float("".join(c for c in n.split("-")[1] if c.isdigit() or c == ".") or 0)))
-    body = json.dumps({"contents": [{"parts": [{"text": "গল্প বলার উষ্ণ, স্পষ্ট বাংলা কণ্ঠে, স্বাভাবিক গতিতে পড়ুন: " + text}]}],
+    body = json.dumps({"contents": [{"parts": [{"text": text}]}],
         "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}}).encode()
     last = ""
     for attempt in range(8):
@@ -78,7 +80,7 @@ def tts(text, path):
         try:
             d = get(f"{base}{m}:generateContent", body)["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
             with wave.open(path, "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(24000); f.writeframes(base64.b64decode(d))
-            return
+            USED.add(m); return
         except Exception as e:
             last = f"{m} {e}"; print(last, file=sys.stderr); time.sleep(25)
     sys.exit("কণ্ঠ তৈরি হয়নি: " + last)
@@ -144,7 +146,7 @@ def main():
     for _, p in voice: cmd += ["-i", p]
     flt = "".join(f"[{i + 2}]aresample=44100,adelay={int(at * 1000)}:all=1,volume=1.8[v{i}];" for i, (at, _) in enumerate(voice))
     flt += "[1]volume=0.6[s];[s]" + "".join(f"[v{i}]" for i in range(len(voice))) + f"amix=inputs={len(voice) + 1}:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5[a]"
-    subprocess.run(cmd + ["-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", "out/video.mp4"], check=True)
+    subprocess.run(cmd + ["-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", "-metadata", "comment=tts: " + ", ".join(sorted(USED)) + " / Charon", "out/video.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "out/video.mp4", "-vf", f"fps=15/{start},scale=480:-2,tile=3x5", "-frames:v", "1", "out/sheet.jpg"], check=True)
 
 main()
