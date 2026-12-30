@@ -270,6 +270,7 @@ shot(13, s14, cap=[(0, 2.8, "HOW DID HE KNOW?", GOLD), (9.6, 13, "MY SON HAD TOL
 def s15(c, t):
     street(c, t, price="BREAD: 3 COINS")
     actor(c, t, "sam", 1225, [(0, "stand"), (1.5, "give"), (4, "stand")], -1, "happy")
+    table(c, 850, 220)
     jar(c, 850, 700, int(lerp(2, 16, seg(t, 2, 9))), "SCHOOL")
     q = (t * 1.3) % 1
     if t < 9: circle(c, lerp(1120, 850, q), 600 - 180 * math.sin(math.pi * q) , 16, GOLD, 4)
@@ -332,7 +333,7 @@ LENGTH = START[-1]
 def frame(t):
     i = max(k for k in range(len(SHOTS)) if START[k] <= t); s = SHOTS[i]; u = t - START[i]
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
-    z0, z1, cx, cy = s["zoom"]; z = lerp(z0, z1, ease(u / s["d"]))
+    z0, z1, cx, cy = s["zoom"]; z = lerp(z0, z1, ease(u / s["d"])); cy = min(cy, 340)  # ওপরের লেখা যেন সাইনবোর্ড না ঢাকে
     c.save(); c.translate(cx, cy); c.scale(z, z); c.translate(-cx, -cy); s["draw"](c, u)
     for a, b, (x, y), line in s["say"]:
         if a <= u < b: bubble(c, x, y, line, seg(u, a, a + .3))
@@ -361,6 +362,25 @@ def thumb():
     c.identity_matrix(); text(c, "I WAS WRONG", 1180, 150, 170, fill=GOLD, width=18); surf.flush()
     Image.frombuffer("RGBA", (W, H), bytes(surf.get_data()), "raw", "BGRA", 0, 1).convert("RGB").resize((1280, 720)).save(os.path.join(FOLDER, "thumb.jpg"), quality=90)
 
+# ---------- ভাগে ভাগে রেন্ডার ----------
+PARTS = 6
+def bounds():
+    """শটের সীমা ধরে প্রায় সমান PARTS ভাগের ফ্রেম-সীমা"""
+    cut = [0] + [min(START, key=lambda x: abs(x - LENGTH * i / PARTS)) for i in range(1, PARTS)] + [LENGTH]
+    return [round(x * FPS) for x in cut]
+
+def encode(path, a, b):
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", path + ".tmp.mp4"], stdin=subprocess.PIPE)
+    for k in range(a, b): ff.stdin.write(bytes(frame(k / FPS).get_data()))
+    ff.stdin.close(); assert ff.wait() == 0; os.replace(path + ".tmp.mp4", path)
+
+def join():
+    soundtrack("out/a.wav")
+    open("out/list.txt", "w").write("".join(f"file '{os.path.join(FOLDER, 'parts', f'part{i}.mp4')}'\n" for i in range(1, PARTS + 1)))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "out/list.txt", "-i", "out/a.wav", "-c:v", "copy",
+        "-af", "volume=10dB,alimiter=limit=0.85:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "out/video.mp4"], check=True)
+
 if __name__ == "__main__":
     os.makedirs("out", exist_ok=True); os.makedirs(FOLDER, exist_ok=True)
     if "--sheet" in sys.argv:
@@ -371,9 +391,13 @@ if __name__ == "__main__":
             for i, t in enumerate(times[n:n + 12]): sh.paste(image(t).resize((640, 360)), (i % 3 * 640, i // 3 * 360))
             sh.save(f"out/sheet{n // 12}.jpg", quality=85)
         print(len(SHOTS), "shots", LENGTH, "sec")
-    else:
-        soundtrack("out/a.wav")
-        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-            "-i", "out/a.wav", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-af", "volume=10dB,alimiter=limit=0.85:level=false", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "out/video.mp4"], stdin=subprocess.PIPE)
-        for k in range(round(LENGTH * FPS)): ff.stdin.write(bytes(frame(k / FPS).get_data()))
-        ff.stdin.close(); assert ff.wait() == 0
+    elif "--part" in sys.argv:
+        n = int(sys.argv[sys.argv.index("--part") + 1]); B = bounds()
+        os.makedirs(os.path.join(FOLDER, "parts"), exist_ok=True)
+        encode(os.path.join(FOLDER, "parts", f"part{n}.mp4"), B[n - 1], B[n])
+    else:  # যে পার্ট নেই শুধু সেটা বানিয়ে, সব জোড়া
+        B = bounds(); os.makedirs(os.path.join(FOLDER, "parts"), exist_ok=True)
+        for n in range(1, PARTS + 1):
+            path = os.path.join(FOLDER, "parts", f"part{n}.mp4")
+            if not os.path.exists(path): encode(path, B[n - 1], B[n])
+        join()
