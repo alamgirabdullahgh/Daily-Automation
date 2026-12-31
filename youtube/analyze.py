@@ -9,12 +9,14 @@ def rep(**q):
     q = {"ids": "channel==MINE", "startDate": "2026-12-28", "endDate": f"{datetime.date.today():%Y-%m-%d}", **q}
     try: return get("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(q), h=h).get("rows")
     except Exception as e: return str(e)
-print("CHANNEL", get("https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true", h=h)["items"][0]["statistics"])
+def note(t): print("::notice::" + t.replace("%", "%25").replace("\n", "%0A"))
+note("CHANNEL " + str(get("https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true", h=h)["items"][0]["statistics"]))
 for v in get("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=" + E["IDS"], h=h)["items"]:
-    i = v["id"]; f = "video==" + i
-    print("VIDEO", i, v["snippet"]["title"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["statistics"])
-    for m in ("views,averageViewDuration,averageViewPercentage,subscribersGained,shares", "engagedViews,views"):
-        print("  ", m, rep(metrics=m, filters=f))
-    print("   traffic", rep(metrics="views", dimensions="insightTrafficSourceType", filters=f))
+    i = v["id"]; f = "video==" + i; st = v["statistics"]
+    out = [f"{i} | {v['snippet']['title']} | {v['snippet']['publishedAt']} | {v['contentDetails']['duration']} | views {st.get('viewCount')} likes {st.get('likeCount')}"]
+    out.append(f"views,avgSec,avgPct,subs,shares {rep(metrics='views,averageViewDuration,averageViewPercentage,subscribersGained,shares', filters=f)}")
+    out.append(f"engaged,views {rep(metrics='engagedViews,views', filters=f)}")
+    out.append(f"traffic {rep(metrics='views', dimensions='insightTrafficSourceType', filters=f)}")
     r = rep(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio", filters=f)
-    print("   retention", r[::5] if isinstance(r, list) else r)
+    out.append(f"retention {[(a, round(b, 2)) for a, b in r[::5]] if isinstance(r, list) else r}")
+    note("\n".join(out))
