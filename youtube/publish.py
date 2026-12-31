@@ -7,8 +7,12 @@ miss = [f for f in ("script.md", "meta.json", "thumb.jpg") if not os.path.exists
 if not os.path.exists("out/video.mp4"): miss.append("out/video.mp4")
 if miss: sys.exit("থামানো হলো, বাকি ধাপ: " + ", ".join(miss))
 script = open(p("script.md"), encoding="utf-8").read()
-for h in ("## কেন এই টপিক", "## আগের ভিডিও থেকে শেখা", "## স্কিল যাচাই", "## দৃশ্য", "## শব্দ"):
+for h in ("## কেন এই টপিক", "## আগের ভিডিও থেকে শেখা", "## ট্রেন্ড যাচাই", "## স্কিল যাচাই", "## দৃশ্য", "## শব্দ"):
     if h not in script: sys.exit("থামানো হলো, script.md-তে নেই: " + h)
+import re
+learn = script.split("## আগের ভিডিও থেকে শেখা")[1].split("\n## ")[0]
+ids = [open(f).read().strip() for f in __import__("glob").glob(os.path.join(os.path.dirname(os.path.abspath(d)), "*", "published.txt"))]
+if ids and not any(i in learn for i in ids): sys.exit("থামানো হলো: 'আগের ভিডিও থেকে শেখা'-তে কোনো প্রকাশিত ভিডিওর আইডি ও ফল নেই")
 meta = json.load(open(p("meta.json"), encoding="utf-8"))
 meta["snippet"].setdefault("defaultLanguage", "en"); meta["snippet"].setdefault("defaultAudioLanguage", "en")
 if "--check" in sys.argv: sys.exit(0)

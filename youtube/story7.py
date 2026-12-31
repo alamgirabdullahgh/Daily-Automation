@@ -166,7 +166,7 @@ def frame(c, t):
     if storm > 0:
         for x, y, q in RAIN:
             yy = (y + t * 1500 * q) % H; xx = (x - t * 220) % W; line(c, [(xx, yy), (xx - 7, yy + 40 * q)], 2.5, "e6efff", .45 * storm)
-    if t < 2.9: text(c, "He gave $50 by mistake", W / 2, 260, 68, "ffffff", 12)
+    if t < 2.9: text(c, "You got $50 by mistake.", W / 2, 170, 70, "ffffff", 12); text(c, "Now what?", W / 2, 265, 80, "ffd166", 12)
     if t >= 28.2: text(c, "Would you go back?", W / 2, 300, 88, "ffd166", 14)
 
 def render(t):
