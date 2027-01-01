@@ -20,3 +20,11 @@ for v in get("https://www.googleapis.com/youtube/v3/videos?part=snippet,statisti
     r = rep(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio", filters=f)
     out.append(f"retention {[(a, round(b, 2)) for a, b in r[::5]] if isinstance(r, list) else r}")
     note("\n".join(out))
+# সাবস্ক্রাইবার কেন বাড়ছে না: চ্যানেল পাতা, দর্শকের ধরন ও দিনওয়ারি সাব
+c = get("https://www.googleapis.com/youtube/v3/channels?part=snippet,brandingSettings&mine=true", h=h)["items"][0]
+s, b = c["snippet"], c.get("brandingSettings", {})
+note("PAGE " + json.dumps({"name": s["title"], "handle": s.get("customUrl"), "desc": s.get("description", "")[:300], "icon": s["thumbnails"]["default"]["url"], "banner": bool(b.get("image")), "trailer": b.get("channel", {}).get("unsubscribedTrailer")}, ensure_ascii=False))
+note(f"SUBSTATUS views,avgPct {rep(metrics='views,averageViewPercentage', dimensions='subscribedStatus')}")
+note(f"DAILY day,views,subsGained,subsLost {rep(metrics='views,subscribersGained,subscribersLost', dimensions='day')}")
+note(f"COUNTRY {rep(metrics='views,subscribersGained', dimensions='country', sort='-views', maxResults='8')}")
+note(f"SUBSRC page {rep(metrics='subscribersGained', dimensions='video', sort='-subscribersGained', maxResults='10')}")
