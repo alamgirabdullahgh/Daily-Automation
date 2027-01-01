@@ -21,3 +21,11 @@
 - cough2.ogg: sounds/lavender-cc0-sounds/80-CC0-creature-SFX/cough_02.ogg (CC0, github.com/Robj1925/free-sfx-library)
 - laugh.ogg: sounds/sound-cc0/wahaha.wav (CC0, github.com/Robj1925/free-sfx-library)
 - room.ogg: sounds/barty-motion-graphics/ambience/fs-329569-roomtone-bedroom-yew.ogg (CC0, github.com/Robj1925/free-sfx-library)
+
+## ভিডিও ৯ (story9.py)
+- glass.ogg: sounds/lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_03.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- ball.ogg: sounds/lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Bouncy Ball 1.wav (CC0, github.com/Robj1925/free-sfx-library)
+- knock.ogg: sounds/lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_wood_03.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- creak.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- door.ogg: sounds/lavender-cc0-sounds/100-CC0-SFX/door_open.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- tap.ogg: sounds/lavender-cc0-sounds/100-CC0-SFX/glass_05.ogg (CC0, github.com/Robj1925/free-sfx-library)
