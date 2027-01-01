@@ -13,6 +13,10 @@ import re
 learn = script.split("## আগের ভিডিও থেকে শেখা")[1].split("\n## ")[0]
 ids = [open(f).read().strip() for f in __import__("glob").glob(os.path.join(os.path.dirname(os.path.abspath(d)), "*", "published.txt"))]
 if ids and not any(i in learn for i in ids): sys.exit("থামানো হলো: 'আগের ভিডিও থেকে শেখা'-তে কোনো প্রকাশিত ভিডিওর আইডি ও ফল নেই")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude", "skills", "yt-script"))
+import hookscore
+hook = json.load(open(p("variety.json"), encoding="utf-8")).get("hook", "") if os.path.exists(p("variety.json")) else ""
+if not hook or hookscore.score(hook)[1] < 55: sys.exit("থামানো হলো: variety.json-এর hook নেই বা দুর্বল (hookscore ৫৫-এর কম)")
 import variety
 bad = variety.check(d)
 if bad: sys.exit("থামানো হলো, একই ছাঁচ: " + "; ".join(bad))

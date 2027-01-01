@@ -37,9 +37,9 @@ def figure(c, x, y, s, shirt, old=False, mood="calm", walk=0.0, arm=(70, -150), 
     line(c, [(45, top + 25), arm], 24, shirt); disc(c, arm[0], arm[1], 17, "e8b48c", 3)
     hy = top - 70
     disc(c, 0, hy, 78, "e8b48c")
-    if old:
-        paper(c, [(-82, hy), (-70, hy - 45), (-46, hy - 20), (-66, hy + 30)], "e9e6e2", 3, 4)
-        paper(c, [(-44, hy + 28), (44, hy + 28), (24, hy + 52), (-24, hy + 52)], "e9e6e2", 3, 4)
+    if old:  # বাবা: কালো চুল ও গোঁফ
+        paper(c, [(-80, hy - 20), (-66, hy - 74), (0, hy - 90), (68, hy - 70), (80, hy - 30), (40, hy - 52), (-50, hy - 50)], "2b1a16", 4, 5)
+        paper(c, [(-18, hy + 20), (42, hy + 20), (36, hy + 34), (-12, hy + 34)], "2b1a16", 2, 3)
     else:
         paper(c, [(-82, hy - 6), (-58, hy - 76), (10, hy - 96), (72, hy - 62), (80, hy - 24), (20, hy - 50)], "4a2b22", 4, 5)
     for ex in (-18, 34): disc(c, ex, hy - 4, 9, "2a1420", 0)
@@ -99,8 +99,8 @@ def tag(c, a, k=1.0):
 def cam(c, cx, cy, z): c.translate(540, 960); c.scale(z, z); c.translate(-cx, -cy)
 
 # (শুরু, লেখা)
-TEXT = [(0, "ONE KICK."), (3.2, "EVERYONE|RAN."), (7.0, "SHOULD HE|RUN TOO?"), (11.0, "HE KNOCKED."),
-        (15.0, "HE HAD ONLY|3 COINS."), (19.2, "“KEEP THEM.|HELP ME FIX IT.”"), (23.6, "“60 YEARS AGO,|I RAN.”"),
+TEXT = [(0, "YOU BROKE|DAD’S WINDOW."), (1.8, "RUN?|OR KNOCK?"), (3.2, "HIS FRIENDS|RAN."), (7.0, "SHOULD HE|RUN TOO?"), (11.0, "HE KNOCKED ON|DAD’S DOOR."),
+        (15.0, "HE HAD ONLY|3 COINS."), (19.2, "“KEEP THEM, SON.|HELP ME FIX IT.”"), (23.6, "“30 YEARS AGO,|I RAN.”"),
         (28.0, "WOULD YOU|HAVE KNOCKED?"), (30.8, "SUBSCRIBE FOR|THE NEXT STORY")]
 
 def frame(c, t):

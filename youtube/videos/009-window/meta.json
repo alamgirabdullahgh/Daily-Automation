@@ -1,9 +1,20 @@
 {
  "snippet": {
-  "title": "He Broke The Window. Then He Knocked.",
+  "title": "He Broke Dad's Window. Then He Knocked.",
   "categoryId": "1",
-  "description": "His friends ran. He stayed, with only three coins.\n\nWould you have knocked?\n\n#shorts #courage #honesty",
-  "tags": ["broken window story", "honesty", "courage", "life lesson animation", "moral story", "paper cut animation", "shorts"]
+  "description": "His friends ran. He stayed to face his dad, with only three coins.\n\nWould you have knocked?\n\n#shorts #fatherandson #honesty",
+  "tags": [
+   "father and son",
+   "honesty",
+   "courage",
+   "life lesson animation",
+   "moral story",
+   "paper cut animation",
+   "shorts"
+  ]
  },
- "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": false}
+ "status": {
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false
+ }
 }
