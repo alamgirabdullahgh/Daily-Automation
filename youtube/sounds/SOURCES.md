@@ -29,3 +29,10 @@
 - creak.ogg: sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg (CC0, github.com/Robj1925/free-sfx-library)
 - door.ogg: sounds/lavender-cc0-sounds/100-CC0-SFX/door_open.ogg (CC0, github.com/Robj1925/free-sfx-library)
 - tap.ogg: sounds/lavender-cc0-sounds/100-CC0-SFX/glass_05.ogg (CC0, github.com/Robj1925/free-sfx-library)
+
+## ভিডিও ১০ (story10.py)
+- snow1.ogg: sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_000.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- snow2.ogg: sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_002.ogg (CC0, github.com/Robj1925/free-sfx-library)
+- thud.ogg: sounds/lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Beefy Thud 1.wav (CC0, github.com/Robj1925/free-sfx-library)
+- sled.ogg: sounds/lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 2.wav (CC0, github.com/Robj1925/free-sfx-library); ধীর করে নেওয়া
+- cloth.ogg: sounds/jinglescript-sfx/cloth-1.wav (CC0, github.com/Robj1925/free-sfx-library)
